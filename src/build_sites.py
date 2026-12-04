@@ -42,7 +42,7 @@ NC_STATUS_ROLE = {
     "raleigh_ax0926": ("withdrawn", "not_analyzable"),
     "enovum_nc1_madison": ("operating", "watch"),
     "enovum_nc2_nc3_yadkin": ("announced", "not_analyzable"),
-    "ironspur_forsyth": ("denied", "negative_control"),
+    "ironspur_forsyth": ("rezoning pending", "negative_control"),
     "impactdata_greensboro": ("announced", "not_analyzable"),
     "dcblox_highpoint": ("unknown", "not_analyzable"),
     "project_delta_stokes": ("rezoned", "announced"),
@@ -56,7 +56,7 @@ NC_STATUS_ROLE = {
     "core_scientific_marble": ("operating", "watch"),
     "powerhouse_charlotte": ("rezoned", "announced"),
     "compass_statesville": ("rezoned", "announced"),
-    "tract_mooresville": ("withdrawn", "negative_control"),
+    "tract_mooresville": ("unknown", "negative_control"),
     "digitalrealty_moores_chapel": ("rezoned", "announced"),
     "digitalrealty_clt16": ("unknown", "not_analyzable"),
     "edged_long_ferry_rowan": ("rezoned", "announced"),
@@ -93,8 +93,27 @@ NC_OVERRIDES = {
         "notes": "Positive control. Construction start March 2024 is Microsoft's own statement, not a permit. The Conover action report of 2022-10-03 names PIN 374207698666 among the rezoned tracts but does not name the applicant; four other PINs in that ordinance no longer exist in OneMap (recombination inferred, not recorded). Log: docs/site_search_2026-12-03/catawba_parcels.md and docs/site_search_2026-12-02/catawba_west.md",
     },
     "ironspur_forsyth": {
-        "developer": "petitioners: Wall Family of North Carolina, LLC and four individual landowners named in docket F-1669 (names withheld here); Drox Group named only in news"
+        "developer": "petitioners: Wall Family of North Carolina, LLC and four individual landowners named in docket F-1669 (names withheld here); Drox Group named only in news",
+        "status_detail": "Planning Board recommended denial 2026-06-11 (record); the commissioners' denial of 2026-07-30 is news only, so the controlled status is rezoning pending; negative control because no approval is on record",
     },
+    "tract_mooresville": {
+        "status_detail": "no approval on record: Planning Board recommended approval 2025-04-22, the item never reached the Town Board; withdrawal (Aug 2025) is news only, so the controlled status is unknown",
+    },
+    "flexential_salisbury": {
+        "mw_stated": "55 (developer Q&A posted by the City: 'The facility is designed for a total utility draw of 55 megawatts.')",
+    },
+}
+
+# Substring fixes from the 2026-12-04 cross-check of the table against the
+# logs (docs/site_search_2026-12-03/crosscheck_2026-12-04.md). Each pair must
+# match exactly one cell or the build stops.
+NC_TEXT_FIXES = {
+    "amazon_richmond": [("first foundations 2026-01-15 (county manager reports in minutes)",
+                         "foundations for the first building 'will begin on January 15th' per the county manager's report in the minutes (a plan, not a completed event)")],
+    "newhill_apex": [("Apex adopted a 12-month data-center moratorium effective 2026-04-28.",
+                      "Apex considered a 12-month data-center moratorium at its 2026-04-14 meeting (packet opened); the adoption vote is news only.")],
+    "edged_long_ferry_rowan": [("exempt from the county's one-year moratorium (Apr 2026)",
+                                "exempt from the county's one-year moratorium (hearing notice dated 2026-04-06 for 2026-04-20; a July 2026 notice confirms adoption without dating the vote)")],
 }
 
 
@@ -117,6 +136,11 @@ def build():
         out["construction_by_date"] = ""
         out["permit_date"] = ""
         out.update(NC_OVERRIDES.get(sid, {}))
+        for old, new in NC_TEXT_FIXES.get(sid, []):
+            hits = [c for c in COLUMNS if old in out[c]]
+            if len(hits) != 1:
+                raise SystemExit(f"{sid}: text fix {old[:40]!r} matched {len(hits)} cells, expected 1")
+            out[hits[0]] = out[hits[0]].replace(old, new)
         rows.append(out)
 
     if OUT_OF_STATE.exists():

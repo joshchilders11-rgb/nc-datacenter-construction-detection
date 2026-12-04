@@ -51,7 +51,7 @@ The final table is `data/sites.csv`, 54 rows, written by `src/build_sites.py` fr
 
 Rules applied to every row: `source_url` is a county, city, town, state, court or SEC record, a county permit portal, or a developer's own page, that was opened and read; news is a lead only; dates are left blank where the record is silent and carry only the precision the record gives (YYYY, YYYY-MM or YYYY-MM-DD); `mw_stated` is blank unless a primary record states it; no date is estimated. No geometry has been built yet (the `geometry_used` column says what will be built, from NC OneMap parcels or the named county parcel layer).
 
-**Date columns and what they mean.** `groundbreaking_date` is a record that construction began on that date (minutes, a developer's own construction update, or a release). `permit_date` is a dated lower bound: the issue date of a land-disturbance permit, grading bond, early-grading plan approval or state construction-stormwater coverage, after which clearing could legally start. `construction_by_date` is a dated upper bound: a record that construction was under way by that date. `operational_date` is the first certificate of occupancy, finaled new-construction permit, or a developer statement that the site is open. Section 7 says how each is scored.
+**Date columns and what they mean.** `groundbreaking_date` is a record that construction began on that date (minutes, a developer's own construction update, or a release). `permit_date` is a dated lower bound: the issue date of a land-disturbance permit or state construction-stormwater coverage, the approval date of an early-grading plan, or the date a grading bond was applied for (the Loudoun LandMARC portal shows the application date and the bond's status, not an issue date), each a county or state record that precedes clearing. `construction_by_date` is a dated upper bound: a record that construction was under way by that date. `operational_date` is the first certificate of occupancy, finaled new-construction permit, or a developer statement that the site is open. Section 7 says how each is scored.
 
 **Counts.**
 
@@ -61,8 +61,8 @@ Rules applied to every row: `source_url` is a county, city, town, state, court o
 | positive_control | 3 | 2 | 9 | 2 | 16 |
 | negative_control | 4 | 0 | 0 | 0 | 4 |
 | announced | 7 | 0 | 0 | 0 | 7 |
-| watch | 3 | 3 | 4 | 4 | 14 |
-| not_analyzable | 11 | 0 | 0 | 2 | 13 |
+| watch | 3 | 3 | 3 | 5 | 14 |
+| not_analyzable | 11 | 0 | 1 | 1 | 13 |
 
 Location confidence: 29 parcel, 14 address, 9 town, 2 county. Analyzable (parcel or address): 41 rows; not analyzable: 13.
 
@@ -76,26 +76,26 @@ Location confidence: 29 parcel, 14 address, 9 town, 2 county. Analyzable (parcel
 | dcblox_greenville | SC, Greenville | groundbreaking 2021-04-01 (developer release); stormwater coverage 2021-02-04 (via EPA ECHO) | day | open 2022-01-04 (developer release) | small footprint (6 to 8.5 acres); address, not parcel |
 | dcblox_north_augusta | SC, Aiken | stormwater coverage issued 2025-05-15 (via EPA ECHO) | permit lower bound | none | lower bound only; small footprint; address, not parcel |
 | iron_mountain_manassas_va2 | VA, Prince William | construction 'underway' per the developer release of 2020-01-03, as copied by county economic development | construction_by upper bound | none in the table (developer page lists it as operational) | upper bound only; address, not parcel |
-| microsoft_compass_creek_leesburg | VA, Loudoun | early grading plan approved 2019-12-03; grading bond 2019-12-09 (LandMARC) | permit lower bound | first permit finaled 2021-10-22 | 311 acre parcel is much larger than the pads; phased 2019 to 2024 |
-| microsoft_arcola_business_park | VA, Loudoun | grading bond 2021-04-30 (LandMARC) | permit lower bound | CO 2024-01-31 | none beyond the lower-bound date |
-| waterside_north_sterling | VA, Loudoun | grading bond 2019-03-13 (LandMARC) | permit lower bound | finaled 2020-11-05 | several grading bonds 2019 to 2020; developer not on county cards |
-| project_nova_sdc_ashburn | VA, Loudoun | grading bond 2020-01-23 (LandMARC) | permit lower bound | finaled 2021-04-02 | developer not on county cards |
-| loudoun_gateway_amazon_iad214 | VA, Loudoun | grading bond 2022-08-22 (LandMARC) | permit lower bound | CO 2024-10-25 | none beyond the lower-bound date |
-| aligned_iad03_sterling | VA, Loudoun | grading bond 2022-05-17 (LandMARC); announced 2022-07-25 (developer) | permit lower bound | finaled 2024-05-16 | 10 acre campus; rezoning completed after the permit |
+| microsoft_compass_creek_leesburg | VA, Loudoun | early grading plan approved 2019-12-03; grading bond applied 2019-12-09 (LandMARC) | permit lower bound | first permit finaled 2021-10-22 | 311 acre parcel is much larger than the pads; phased 2019 to 2024 |
+| microsoft_arcola_business_park | VA, Loudoun | grading bond applied 2021-04-30 (LandMARC) | permit lower bound | CO 2024-01-31 | none beyond the lower-bound date |
+| waterside_north_sterling | VA, Loudoun | grading bond applied 2019-03-13 (LandMARC) | permit lower bound | finaled 2020-11-05 | several grading bond applications 2019 to 2020; developer not on county cards |
+| project_nova_sdc_ashburn | VA, Loudoun | grading bond applied 2020-01-23 (LandMARC) | permit lower bound | finaled 2021-04-02 | developer not on county cards |
+| loudoun_gateway_amazon_iad214 | VA, Loudoun | grading bond applied 2022-08-22 (LandMARC) | permit lower bound | CO 2024-10-25 | none beyond the lower-bound date |
+| aligned_iad03_sterling | VA, Loudoun | grading bond applied 2022-05-17 (LandMARC); announced 2022-07-26 (developer release dateline) | permit lower bound | finaled 2024-05-16 | 10 acre campus; rezoning completed after the permit |
 | true_north_compass_leesburg | VA, Loudoun | construction began 2019-05-14 (developer release); land disturbance permit 2019-04-02 (LandMARC) | day (and permit lower bound) | CO of a later building, 2026-07-20 | the release says pad preparation preceded the start date; the 2019 building's own permit record was not found |
-| quarry_commerce_center_chantilly | VA, Loudoun | grading bond 2018-02-07 (LandMARC) | permit lower bound | finaled 2019-01-02 | prior MR-HI zoning suggests quarry land; a bare site gives no vegetation-loss break |
-| switch_douglas_the_keep | GA, Douglas | 'began construction in the fourth quarter of 2017' (Switch 10-K), recorded as under construction by 2017-12-31 | construction_by upper bound | first data center opened Q1 2020 (10-K), recorded as 2020 | upper bound only; year-level operational date |
+| quarry_commerce_center_chantilly | VA, Loudoun | grading bond applied 2018-02-07 (LandMARC) | permit lower bound | finaled 2019-01-02 | prior MR-HI zoning suggests quarry land; a bare site gives no vegetation-loss break |
+| switch_douglas_the_keep | GA, Douglas | 'began construction in the fourth quarter of 2017' (Switch 10-K), recorded as under construction by 2017-12-31, the last day of that quarter | construction_by upper bound | first data center opened Q1 2020 (10-K), recorded as 2020 | upper bound only; year-level operational date |
 | meta_newton_stanton_springs | GA, Newton | '2018 Broke ground' (developer info sheet, year only) | year | operating per developer info sheet, no date | year precision only; address, not parcel |
 
 Josh's Step 0 review asked for 8 to 12 out-of-state controls; the table has 13 (2 SC, 9 VA, 2 GA), of which the eight Loudoun County rows are the only ones with both a dated county lower bound and a dated completion record. No record for any control states the land cover before clearing; where the prior zoning hints at it (Quarry Commerce Center) the note says so.
 
-**Negative controls (4, all NC).** newhill_apex (Wake; pending per the town, withdrawn per news), tarboro_netzero (Edgecombe; SUP denied 2025-09-08), ironspur_forsyth (Forsyth; Planning Board recommended denial 2026-06-11), tract_mooresville (Iredell; withdrawn). Their parcels or addresses come from the record; two (Tarboro, Ironspur) still need the parcel fixed from the docket map or packet site plan before the polygon is built. The random-parcel controls of Section 3 are drawn at build time, not stored in this table.
+**Negative controls (4, all NC).** Sites with no approval on record: newhill_apex (Wake; pending per the town, withdrawn per news), tarboro_netzero (Edgecombe; SUP denied 2025-09-08, the one final denial on record), ironspur_forsyth (Forsyth; Planning Board recommended denial 2026-06-11; the commissioners' denial is news only, so its controlled status is rezoning pending), tract_mooresville (Iredell; never heard by the Town Board; the withdrawal is news only, so its controlled status is unknown). Their parcels or addresses come from the record; two (Tarboro, Ironspur) still need the parcel fixed from the docket map or packet site plan before the polygon is built. The random-parcel controls of Section 3 are drawn at build time, not stored in this table.
 
 **Watch sites (14).** Sites with a parcel or address from a record but no usable construction date, or a date outside the window, or a reason they cannot score as a positive control: natelli_vance, enovum_nc1_madison (conversion of an existing plant), core_scientific_marble (existing mill, operating since 2018) in NC; google_dorchester_st_george, google_dorchester_ridgeville and qts_york_rock_hill in SC (under construction, upper-bound dates only, no completion); ntt_gainesville_i66_rt29 (rezoned 2021-12-07, opening 2027), amazon_icsp_arcola (graded 2015 to 2016, before the Sentinel-2 window; infill since) and vantage_va2_sterling (redevelopment of a built business park) in VA; dcblox_rockdale_atlanta_east, microsoft_douglas_fty01, microsoft_fulton_atl06_east_point, dcblox_douglas_atlanta_west and flexential_douglas_douglasville_1 in GA. They get time series and a yes/no/uncertain call, but they do not enter the detection-rate or false-alarm denominators.
 
 **Announced sites (7, all NC).** ecotip_chatham, project_delta_stokes, powerhouse_charlotte, compass_statesville, digitalrealty_moores_chapel, edged_long_ferry_rowan, flexential_salisbury: rezoned or contested, parcel-level, no construction record. These are the sites the project question is about.
 
-**Not analyzable (13).** Town- or county-level locations, or no primary record: kingsboro_netzero, raleigh_ax0926, enovum_nc2_nc3_yadkin, impactdata_greensboro, dcblox_highpoint, apple_maiden, digipowerx_hildebran, microsoft_person, google_lenoir, meta_forest_city, digitalrealty_clt16 in NC; meta_henrico_white_oak (town; groundbreaking 2017 but no parcel record opened, Henrico hosts returned 403) and microsoft_fulton_cco06_palmetto in GA. They stay in the table so the map can show them by status, with no imagery analysis.
+**Not analyzable (13).** Town- or county-level locations, or no primary record: kingsboro_netzero, raleigh_ax0926, enovum_nc2_nc3_yadkin, impactdata_greensboro, dcblox_highpoint, apple_maiden, digipowerx_hildebran, microsoft_person, google_lenoir, meta_forest_city, digitalrealty_clt16 in NC; meta_henrico_white_oak in VA (town; groundbreaking 2017 but no parcel record opened, Henrico hosts returned 403); microsoft_fulton_cco06_palmetto in GA. They stay in the table so the map can show them by status, with no imagery analysis.
 
 ### Step 0 draft notes, kept for the record
 
@@ -194,7 +194,7 @@ These numbers are fixed now and will not be changed after results are seen. If r
 
 **Correct detection on a positive control.** All of: the site is reported `cleared: yes`; the estimated break date is within 92 days (three months) of the sourced construction-start or groundbreaking date; and, where a NAIP flight exists within 18 months after that date, the cleared area is within 25 percent of the area digitized from that NAIP image. A site reported `uncertain` counts as a miss. A site with no post-clearing NAIP within 18 months is scored on the date rule only, and the README says which sites those are.
 
-Date precision, because the records differ: where the record gives a day (Amazon Richmond, Microsoft Boyd Farms, DC BLOX Greenville, True North), the 92-day rule applies as written and the site enters the date-error table. Where the record gives only a month (Microsoft Lyle Creek, March 2024), the 92 days run from the first and last day of that month. Where the record gives only a year (Meta Stanton Springs, 2018) or only a bound, a date by which construction was under way (Iron Mountain VA-2 by 2020-01-03; Switch by 2017-12-31), the detection counts if the break date falls inside that year, or inside the 12 months before the bound, plus 92 days on each side; these sites do not enter the date-error table. Where the only date is a land-disturbance permit, grading bond, early-grading plan approval or stormwater coverage issue date (DC BLOX North Augusta, 2025-05-15; the seven Loudoun County controls other than True North), a lower bound, the detection counts if the break date falls between 30 days before the permit date and the earlier of the operational date or 12 months after the permit date. The README lists which rule each site was scored under.
+Date precision, because the records differ: where the record gives a day (Amazon Richmond, Microsoft Boyd Farms, DC BLOX Greenville, True North), the 92-day rule applies as written and the site enters the date-error table. Where the record gives only a month (Microsoft Lyle Creek, March 2024), the 92 days run from the first and last day of that month. Where the record gives only a year (Meta Stanton Springs, 2018) or only a bound, a date by which construction was under way (Iron Mountain VA-2 by 2020-01-03; Switch by 2017-12-31, the end of the quarter its 10-K names), the detection counts if the break date falls inside that year, or inside the 12 months before the bound, plus 92 days on each side; these sites do not enter the date-error table. Where the only date is a land-disturbance permit issue date, a grading bond application date, an early-grading plan approval or a stormwater coverage issue date (DC BLOX North Augusta, 2025-05-15; the seven Loudoun County controls other than True North), a lower bound, the detection counts if the break date falls between 30 days before the permit date and the earlier of the operational date or 12 months after the permit date. The README lists which rule each site was scored under.
 
 **False alarm on a negative control.** The site is reported `cleared: yes`. Negative controls are the withdrawn or denied North Carolina sites (Tract Mooresville, New Hill Apex, Tarboro NetZero, Iron Spur Forsyth if its parcels can be fixed) and the random matched parcels. An `uncertain` on a negative control is not a false alarm but is counted and reported.
 
@@ -206,6 +206,8 @@ Date precision, because the records differ: where the record gives a day (Amazon
 | False-alarm rate on negative controls | at most 10 percent | farm rotation and timber harvest are common in these counties; a method that flags more than one parcel in ten is not separating construction from land use |
 | Date error, where a groundbreaking date exists | median absolute error at most 45 days; at most 92 days for 80 percent of detected positives | the Sentinel-2 revisit is 5 days but winter cloud gaps of 4 to 8 weeks are usual in the Carolinas |
 | Area error, where NAIP exists | within 25 percent for at least two thirds of scored positives | NAIP hand digitizing and 10 m pixels each carry edge error |
+
+**Decisions of 2026-12-04 on how the targets are reported (no threshold changed).** The date-error row is reported on the four day-precision controls only (Amazon Richmond, Microsoft Boyd Farms, DC BLOX Greenville, True North) and labelled indicative, n = 4. Quarry Commerce Center is scored under its rule but reported separately and left out of the headline detection rate, because its prior zoning suggests it may have had no vegetation to clear. The Loudoun permit-portal status dates count as lower bounds under the rule above.
 
 **Threshold setting, to keep the test honest.** The random parcels are split in two by a fixed random seed recorded in the repo: a calibration half and an evaluation half. The series thresholds (minimum NDVI drop, minimum BSI rise) are set as the 95th percentile of the step sizes found on the calibration half, and the pixel thresholds the same way. Thresholds are then frozen and written to a file in the repo before any positive control or announced site is run. The false-alarm rate is reported on the evaluation half plus the withdrawn sites, never on the calibration half. A sensitivity band (thresholds at the 90th and 97.5th percentiles) is reported alongside, and if the detection or false-alarm result flips inside that band the README calls the result fragile.
 
@@ -227,6 +229,15 @@ Assumptions, each stated so it can be corrected: analysis window = parcel boundi
 | Annual NLCD, NC clip for one or two years | under 100 MB | 2 | under 0.2 GB |
 
 Total: roughly 9 to 36 GB of transient reads, of which nothing but the derived series, thresholds, chips and tables (well under 100 MB) is kept. These are COG range reads over HTTPS, not file downloads, but they are bytes pulled over the network and the cap is read as applying to them. Ways to cut, for the Step 1 decision: 5 random parcels per site instead of 10 (halves the largest line), a 300 m ring instead of 500 m (about 40 percent less per site), Sentinel-1 only for sites whose Sentinel-2 series has a gap longer than 60 days near the expected date, and a hard per-site cap with the run stopping and reporting if it is reached. The first site run will measure the real bytes and the memo will be corrected to the measurement.
+
+**Decision of 2026-12-04 on the budget.** Transient streamed reads are allowed up to 40 GB in total. Stored data (cache plus outputs) stays under 5 GB, and each site's cache is cleared when that site finishes. Reads are windowed to each site's analysis polygon plus its control ring. For positive and negative controls the time window is 18 months before to 12 months after the event date (or the bound date); for North Carolina announced and watch sites, monthly composites from 2017 to the present. The bytes actually read and stored are measured per site and recorded in the table below the run (filled in at Step 2).
+
+| Measured | Value |
+|---|---|
+| Sentinel-2 bytes read, all sites | to be filled at Step 2 |
+| Sentinel-1 bytes read, all sites | to be filled at Step 2 |
+| Random parcels, bytes read | to be filled at Step 2 |
+| Peak stored (cache plus outputs) | to be filled at Step 2 |
 
 **Run time (estimate, to be measured on the first site).** One site is 500 to 1,500 HTTP range reads per sensor; at 5 to 10 reads per second that is 2 to 5 minutes per sensor per site on a laptop, so about 2 to 5 hours for 30 sites and both sensors, plus 1 to 3 hours for 300 random parcels. The break search is seconds per site. Everything is cached to disk after the first read so re-runs are minutes.
 
@@ -295,7 +306,7 @@ Added from the third Virginia round (Loudoun County, `controls_virginia_round3.m
 | LandMARC backend (loudouncountyvaeg.tylerhost.net .../api/energov/search/search) | the same search results as JSON | a direct POST was refused by the session's permission layer; not retried. Every LandMARC value in the table was read from the public web interface in the browser pane, with no login |
 | dhcd.virginia.gov, petersoncos.com, loudoun.gov FAQ 1800, aligneddc.com ?p=14163, vantage-dc.com location page | supporting records | HTTP 404 (not blocked; listed as not found) |
 
-Three points of method to note. The Loudoun dates come from a county permit portal (Tyler EnerGov "LandMARC") read page by page; they are county records, but the portal shows status dates (issued, finaled, CO) rather than the permit documents, and the rows record what the portal shows. One Catawba County agenda packet (Dec 16, 2024) that returns 404 on the live site was read from an Internet Archive snapshot; it was used only to confirm that the "Project Star" sewer item names no site, and nothing in the table rests on it. The South Carolina stormwater coverage dates were read from the EPA ECHO REST service, which mirrors state-issued NPDES construction coverages (facility name, address, coordinates, issue and inspection dates); it is a federal copy of the state record, and the table labels those values as "via EPA ECHO".
+Three points of method to note, each accepted on 2026-12-04 (the ECHO dates are labelled as ECHO's copy of the state record; the Internet Archive read stands because nothing rests on it; the Loudoun portal status dates count as lower bounds). The Loudoun dates come from a county permit portal (Tyler EnerGov "LandMARC") read page by page; they are county records, but the portal shows status dates (issued, finaled, CO) rather than the permit documents, and the rows record what the portal shows. One Catawba County agenda packet (Dec 16, 2024) that returns 404 on the live site was read from an Internet Archive snapshot; it was used only to confirm that the "Project Star" sewer item names no site, and nothing in the table rests on it. The South Carolina stormwater coverage dates were read from the EPA ECHO REST service, which mirrors state-issued NPDES construction coverages (facility name, address, coordinates, issue and inspection dates); it is a federal copy of the state record, and the table labels those values as "via EPA ECHO".
 
 Hosts that returned 404 for guessed URLs are not blocked; they are listed in the logs as not found.
 
@@ -312,6 +323,12 @@ Steps from the brief, with the three changes from the review:
 7. README: question, data, method, validation results, limits.
 
 Commit locally after each step; never push; blocked sources stay blocked.
+
+### Amendments of 2026-12-04 (Step 1 approved)
+
+1. Before step 2, a fresh session reads Section 2 and `data/sites.csv` against the search logs and lists mismatches; those are fixed and committed first.
+2. Steps 2 to 4 then run under the budget rule in Section 8 and the reporting rules in Section 7. The build stops after step 4 with the detection rate, false-alarm rate, date error (indicative, n = 4) and anything that missed a target.
+3. Commit locally after each step. Nothing is pushed.
 
 ## Sources read for this memo
 
