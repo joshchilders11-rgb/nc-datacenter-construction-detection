@@ -1,0 +1,366 @@
+{
+ "frozen": "2026-12-04T18:01:18",
+ "code_commit": "2d5dd6d17185014b97779465c140e75eadff36b9",
+ "rule": "memo Section 7: thresholds = percentile of step magnitudes on the calibration half of the random parcels; 95 is the operating threshold, 90 and 97.5 the sensitivity band",
+ "series": "monthly clearest-day site-minus-ring medians, single-step seasonal regression (breaks.fit_step, min_side 8)",
+ "n_calibration_parcels_with_series": 30,
+ "calibration_parcels_without_series": [
+  "loudoun_gateway_amazon_iad214_r0",
+  "aligned_iad03_sterling_r0"
+ ],
+ "parcels_too_short": [],
+ "thresholds": {
+  "95": {
+   "ndvi_drop": 0.03834117916490183,
+   "bsi_rise": 0.03068269991289956,
+   "percentile": 95,
+   "n_calibration": 30
+  },
+  "90": {
+   "ndvi_drop": 0.030813653958927833,
+   "bsi_rise": 0.025976069222163955,
+   "percentile": 90,
+   "n_calibration": 30
+  },
+  "97.5": {
+   "ndvi_drop": 0.04656540999169578,
+   "bsi_rise": 0.03658624137413045,
+   "percentile": 97.5,
+   "n_calibration": 30
+  }
+ },
+ "operating_percentile": "95",
+ "steps": [
+  {
+   "random_id": "amazon_richmond_r0",
+   "plan": "monthly",
+   "n_kept_days": 29,
+   "n_ndvi": 29,
+   "ndvi_step": 0.004633463892777222,
+   "ndvi_break": "2026-03-01",
+   "n_bsi": 29,
+   "bsi_step": -0.00784669156601771,
+   "bsi_break": "2026-03-01"
+  },
+  {
+   "random_id": "amazon_richmond_r1",
+   "plan": "monthly",
+   "n_kept_days": 30,
+   "n_ndvi": 30,
+   "ndvi_step": -0.029655584091930844,
+   "ndvi_break": "2025-04-30",
+   "n_bsi": 30,
+   "bsi_step": 0.024712138919177964,
+   "bsi_break": "2025-04-30"
+  },
+  {
+   "random_id": "newhill_apex_r0",
+   "plan": "monthly",
+   "n_kept_days": 120,
+   "n_ndvi": 120,
+   "ndvi_step": -0.04427445362619812,
+   "ndvi_break": "2026-03-30",
+   "n_bsi": 120,
+   "bsi_step": 0.03293187033241216,
+   "bsi_break": "2020-07-30"
+  },
+  {
+   "random_id": "newhill_apex_r1",
+   "plan": "monthly",
+   "n_kept_days": 120,
+   "n_ndvi": 120,
+   "ndvi_step": 0.016436637877620213,
+   "ndvi_break": "2018-10-30",
+   "n_bsi": 120,
+   "bsi_step": -0.01465965619109856,
+   "bsi_break": "2019-05-30"
+  },
+  {
+   "random_id": "microsoft_boyd_farms_r0",
+   "plan": "monthly",
+   "n_kept_days": 30,
+   "n_ndvi": 30,
+   "ndvi_step": -0.0034130445618707587,
+   "ndvi_break": "2024-02-29",
+   "n_bsi": 30,
+   "bsi_step": -0.004006840520315347,
+   "bsi_break": "2023-07-30"
+  },
+  {
+   "random_id": "microsoft_boyd_farms_r1",
+   "plan": "monthly",
+   "n_kept_days": 28,
+   "n_ndvi": 28,
+   "ndvi_step": 0.0053358459599382,
+   "ndvi_break": "2023-11-30",
+   "n_bsi": 28,
+   "bsi_step": -0.005775180790427489,
+   "bsi_break": "2024-01-30"
+  },
+  {
+   "random_id": "microsoft_lyle_creek_r0",
+   "plan": "monthly",
+   "n_kept_days": 30,
+   "n_ndvi": 30,
+   "ndvi_step": -0.021938337633356723,
+   "ndvi_break": "2023-08-30",
+   "n_bsi": 30,
+   "bsi_step": 0.02159153249054801,
+   "bsi_break": "2023-08-30"
+  },
+  {
+   "random_id": "microsoft_lyle_creek_r1",
+   "plan": "monthly",
+   "n_kept_days": 31,
+   "n_ndvi": 31,
+   "ndvi_step": 0.011531496753929126,
+   "ndvi_break": "2023-04-30",
+   "n_bsi": 31,
+   "bsi_step": 0.010385086583832956,
+   "bsi_break": "2023-12-30"
+  },
+  {
+   "random_id": "tract_mooresville_r0",
+   "plan": "monthly",
+   "n_kept_days": 119,
+   "n_ndvi": 119,
+   "ndvi_step": 0.01901077727184321,
+   "ndvi_break": "2017-09-30",
+   "n_bsi": 119,
+   "bsi_step": -0.02038660115630063,
+   "bsi_break": "2017-09-30"
+  },
+  {
+   "random_id": "tract_mooresville_r1",
+   "plan": "monthly",
+   "n_kept_days": 119,
+   "n_ndvi": 119,
+   "ndvi_step": 0.020574913412518783,
+   "ndvi_break": "2019-05-30",
+   "n_bsi": 119,
+   "bsi_step": -0.019546637438660017,
+   "bsi_break": "2021-07-30"
+  },
+  {
+   "random_id": "dcblox_greenville_r0",
+   "plan": "monthly",
+   "n_kept_days": 31,
+   "n_ndvi": 31,
+   "ndvi_step": 0.07723926737468995,
+   "ndvi_break": "2020-10-30",
+   "n_bsi": 31,
+   "bsi_step": -0.056694397762518174,
+   "bsi_break": "2020-10-30"
+  },
+  {
+   "random_id": "dcblox_greenville_r1",
+   "plan": "monthly",
+   "n_kept_days": 31,
+   "n_ndvi": 31,
+   "ndvi_step": -0.05260520404618968,
+   "ndvi_break": "2021-06-30",
+   "n_bsi": 31,
+   "bsi_step": 0.02793371384460641,
+   "bsi_break": "2021-06-30"
+  },
+  {
+   "random_id": "iron_mountain_manassas_va2_r0",
+   "plan": "monthly",
+   "n_kept_days": 30,
+   "n_ndvi": 30,
+   "ndvi_step": 0.022385013527280315,
+   "ndvi_break": "2019-05-30",
+   "n_bsi": 30,
+   "bsi_step": -0.02203003599289617,
+   "bsi_break": "2019-05-30"
+  },
+  {
+   "random_id": "iron_mountain_manassas_va2_r1",
+   "plan": "monthly",
+   "n_kept_days": 30,
+   "n_ndvi": 30,
+   "ndvi_step": -0.020017021061423546,
+   "ndvi_break": "2019-04-30",
+   "n_bsi": 30,
+   "bsi_step": -0.028546360851308086,
+   "bsi_break": "2020-03-30"
+  },
+  {
+   "random_id": "switch_douglas_the_keep_r0",
+   "plan": "monthly",
+   "n_kept_days": 25,
+   "n_ndvi": 25,
+   "ndvi_step": 0.01160018281784957,
+   "ndvi_break": "2017-06-14",
+   "n_bsi": 25,
+   "bsi_step": -0.0230549169751531,
+   "bsi_break": "2017-06-14"
+  },
+  {
+   "random_id": "switch_douglas_the_keep_r1",
+   "plan": "monthly",
+   "n_kept_days": 23,
+   "n_ndvi": 23,
+   "ndvi_step": -0.014765862450915244,
+   "ndvi_break": "2017-09-30",
+   "n_bsi": 23,
+   "bsi_step": 0.025443661913589346,
+   "bsi_break": "2017-09-30"
+  },
+  {
+   "random_id": "microsoft_compass_creek_leesburg_r0",
+   "plan": "monthly",
+   "n_kept_days": 30,
+   "n_ndvi": 30,
+   "ndvi_step": 0.014160716949327289,
+   "ndvi_break": "2019-03-30",
+   "n_bsi": 30,
+   "bsi_step": 0.009564396724832823,
+   "bsi_break": "2019-09-30"
+  },
+  {
+   "random_id": "microsoft_compass_creek_leesburg_r1",
+   "plan": "monthly",
+   "n_kept_days": 26,
+   "n_ndvi": 26,
+   "ndvi_step": 0.02471679249880346,
+   "ndvi_break": "2019-08-30",
+   "n_bsi": 26,
+   "bsi_step": -0.03638130113781656,
+   "bsi_break": "2019-08-30"
+  },
+  {
+   "random_id": "microsoft_arcola_business_park_r0",
+   "plan": "monthly",
+   "n_kept_days": 28,
+   "n_ndvi": 28,
+   "ndvi_step": -0.03078301559127959,
+   "ndvi_break": "2021-04-30",
+   "n_bsi": 28,
+   "bsi_step": -0.029522156196822445,
+   "bsi_break": "2020-07-30"
+  },
+  {
+   "random_id": "microsoft_arcola_business_park_r1",
+   "plan": "monthly",
+   "n_kept_days": 28,
+   "n_ndvi": 28,
+   "ndvi_step": 0.033676447045583875,
+   "ndvi_break": "2020-10-30",
+   "n_bsi": 28,
+   "bsi_step": -0.04969962532978717,
+   "bsi_break": "2021-06-30"
+  },
+  {
+   "random_id": "waterside_north_sterling_r0",
+   "plan": "monthly",
+   "n_kept_days": 31,
+   "n_ndvi": 31,
+   "ndvi_step": -0.02070865535362135,
+   "ndvi_break": "2018-04-30",
+   "n_bsi": 31,
+   "bsi_step": 0.02575855315300368,
+   "bsi_break": "2018-04-30"
+  },
+  {
+   "random_id": "waterside_north_sterling_r1",
+   "plan": "monthly",
+   "n_kept_days": 31,
+   "n_ndvi": 31,
+   "ndvi_step": -0.01793634013334508,
+   "ndvi_break": "2018-06-30",
+   "n_bsi": 31,
+   "bsi_step": 0.013659247881474788,
+   "bsi_break": "2018-06-30"
+  },
+  {
+   "random_id": "project_nova_sdc_ashburn_r0",
+   "plan": "monthly",
+   "n_kept_days": 31,
+   "n_ndvi": 31,
+   "ndvi_step": -0.02328774649494912,
+   "ndvi_break": "2020-03-30",
+   "n_bsi": 31,
+   "bsi_step": -0.02392919443597414,
+   "bsi_break": "2019-04-30"
+  },
+  {
+   "random_id": "project_nova_sdc_ashburn_r1",
+   "plan": "monthly",
+   "n_kept_days": 31,
+   "n_ndvi": 31,
+   "ndvi_step": -0.009616309142325922,
+   "ndvi_break": "2019-03-30",
+   "n_bsi": 31,
+   "bsi_step": -0.006549908927399053,
+   "bsi_break": "2019-10-30"
+  },
+  {
+   "random_id": "loudoun_gateway_amazon_iad214_r1",
+   "plan": "monthly",
+   "n_kept_days": 31,
+   "n_ndvi": 31,
+   "ndvi_step": 0.011056358248163924,
+   "ndvi_break": "2022-07-30",
+   "n_bsi": 31,
+   "bsi_step": -0.014558593312605473,
+   "bsi_break": "2022-07-30"
+  },
+  {
+   "random_id": "aligned_iad03_sterling_r1",
+   "plan": "monthly",
+   "n_kept_days": 29,
+   "n_ndvi": 29,
+   "ndvi_step": 0.009368575666862406,
+   "ndvi_break": "2021-10-30",
+   "n_bsi": 29,
+   "bsi_step": -0.01963472084470577,
+   "bsi_break": "2021-07-30"
+  },
+  {
+   "random_id": "true_north_compass_leesburg_r0",
+   "plan": "monthly",
+   "n_kept_days": 27,
+   "n_ndvi": 27,
+   "ndvi_step": -0.011663850481674913,
+   "ndvi_break": "2018-07-30",
+   "n_bsi": 27,
+   "bsi_step": -0.01718565815107375,
+   "bsi_break": "2019-03-01"
+  },
+  {
+   "random_id": "true_north_compass_leesburg_r1",
+   "plan": "monthly",
+   "n_kept_days": 31,
+   "n_ndvi": 31,
+   "ndvi_step": 0.006144800165240497,
+   "ndvi_break": "2019-03-01",
+   "n_bsi": 31,
+   "bsi_step": 0.007875453084928884,
+   "bsi_break": "2019-06-30"
+  },
+  {
+   "random_id": "quarry_commerce_center_chantilly_r0",
+   "plan": "monthly",
+   "n_kept_days": 29,
+   "n_ndvi": 29,
+   "ndvi_step": -0.031089399267762,
+   "ndvi_break": "2017-12-30",
+   "n_bsi": 29,
+   "bsi_step": 0.0462204923022969,
+   "bsi_break": "2017-12-30"
+  },
+  {
+   "random_id": "quarry_commerce_center_chantilly_r1",
+   "plan": "monthly",
+   "n_kept_days": 23,
+   "n_ndvi": 23,
+   "ndvi_step": -0.007892654391282429,
+   "ndvi_break": "2017-08-30",
+   "n_bsi": 23,
+   "bsi_step": 0.007802049933584974,
+   "bsi_break": "2017-08-30"
+  }
+ ],
+ "pixel": null
+}
