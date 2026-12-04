@@ -1,0 +1,61 @@
+{
+ "site_id": "ntt_gainesville_i66_rt29",
+ "plan": "monthly",
+ "read_rule": "one tile per solar day where one tile covers the window; else all tiles mosaicked",
+ "code_commit": "b4b2996",
+ "bytes_prior_runs": 0,
+ "epsg": 32618,
+ "window": [
+  "2017-01-01",
+  "2026-12-04"
+ ],
+ "geobox_shape": [
+  159,
+  172
+ ],
+ "site_pixels": 1500,
+ "ring_pixels": 15517,
+ "ring_pixels_after_landcover": 3039,
+ "lulc_year": 2017,
+ "lulc_items": [
+  "18S-2017"
+ ],
+ "site_area_ha": 17.331218081764543,
+ "analysis_polygon_ha": 14.991930467884066,
+ "ring_area_ha": 155.118834920602,
+ "parcel_file": "data/raw/parcels/va/ntt_gainesville_i66_rt29.geojson",
+ "ring_note": "fewer than 20 percent of ring pixels survive the land-cover rule",
+ "s2": {
+  "solar_days_in_window": 990,
+  "days_read": 134,
+  "days_kept": 116,
+  "baselines": [
+   "02.12",
+   "03.00",
+   "04.00",
+   "05.09",
+   "05.10",
+   "05.11",
+   "05.12",
+   "05.13"
+  ],
+  "offsets_by_baseline": {
+   "02.12": 0,
+   "03.00": 0,
+   "04.00": -1000,
+   "05.10": -1000,
+   "05.09": -1000,
+   "05.11": -1000,
+   "05.12": -1000,
+   "05.13": -1000
+  },
+  "metadata_reads": 8,
+  "errors": 2,
+  "bytes": 2036539392
+ },
+ "bytes_machine_wide": 2303377408,
+ "bytes_total": 2303377408,
+ "bytes_method": "psutil, machine-wide (upper bound)",
+ "seconds_total": 2133.0,
+ "finished": "2026-12-04T15:52:14"
+}

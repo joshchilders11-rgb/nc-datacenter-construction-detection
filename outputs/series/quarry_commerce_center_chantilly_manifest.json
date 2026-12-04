@@ -1,0 +1,19 @@
+{
+ "site_id": "quarry_commerce_center_chantilly",
+ "plan": null,
+ "read_rule": "one tile per solar day where one tile covers the window; else all tiles mosaicked",
+ "code_commit": "b4b2996",
+ "status": "failed: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+ "bytes_prior_runs": 0,
+ "seconds_total": 806.4,
+ "finished": "2026-12-04T17:23:23",
+ "s2": {
+  "days_read": 0,
+  "days_kept": 0,
+  "baselines": [],
+  "bytes": 0
+ },
+ "bytes_machine_wide": 101323776,
+ "bytes_total": 101323776,
+ "bytes_method": "psutil, machine-wide (upper bound)"
+}

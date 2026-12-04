@@ -1,0 +1,58 @@
+{
+ "site_id": "microsoft_arcola_business_park",
+ "role": "positive_control",
+ "state": "VA",
+ "county": "Loudoun",
+ "status": "ok",
+ "plan": "all",
+ "window": [
+  "2019-10-30",
+  "2022-04-30"
+ ],
+ "kept_days": 149,
+ "detection_obs": 149,
+ "thresholds_used": {
+  "ndvi_drop": 0.03834117916490183,
+  "bsi_rise": 0.03068269991289956,
+  "percentile": 95,
+  "n_calibration": 30
+ },
+ "operating_percentile": "95",
+ "cleared": "uncertain",
+ "reason": "both indices pass but windows do not overlap",
+ "break_date": null,
+ "window_break": null,
+ "ndvi_step": -0.3482827397711664,
+ "bsi_step": 0.1114324772378654,
+ "ndvi_break": "2021-09-13",
+ "bsi_break": "2020-12-18",
+ "ndvi_window": [
+  "2021-09-07",
+  "2021-09-20"
+ ],
+ "bsi_window": [
+  "2020-12-01",
+  "2021-01-10"
+ ],
+ "first_obs": "2019-11-02",
+ "last_obs": "2022-04-28",
+ "break_window": null,
+ "sensitivity": {
+  "90": "uncertain",
+  "97.5": "uncertain"
+ },
+ "fragile": false,
+ "s1": {
+  "agreement": "agree",
+  "n_obs": 69,
+  "vh_step": -1.0302852677604437,
+  "vh_break": "2021-08-23",
+  "vh_window": [
+   "2021-06-06",
+   "2021-09-22"
+  ],
+  "orbit_state": "ascending"
+ },
+ "cleared_ha": null,
+ "detected_at": "2026-12-04T18:08:53"
+}

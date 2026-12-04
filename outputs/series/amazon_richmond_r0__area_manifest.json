@@ -1,0 +1,13 @@
+{
+ "site_id": "amazon_richmond_r0__area",
+ "kind": "area_step composites",
+ "bytes_total": 53526528,
+ "runs": 1,
+ "last_run_bytes": 53526528,
+ "bytes_method": "machine-wide",
+ "window": [
+  "2024-12-15",
+  "2026-03-15"
+ ],
+ "finished": "2026-12-04T18:05:40"
+}

@@ -3,6 +3,9 @@ Section 6), set thresholds from the calibration half (Section 7), report
 Sentinel-1 agreement, and make results JSON-safe. Tested in
 tests/test_detect_core.py on synthetic series."""
 
+import json
+from pathlib import Path
+
 import numpy as np
 
 from breaks import decide, fit_step
@@ -114,3 +117,21 @@ def jsonable(obj):
     if isinstance(obj, (np.bool_,)):
         return bool(obj)
     return obj
+
+
+def site_result_files(results_dir):
+    """The per-site result files in outputs/results, sorted by name. score.py
+    writes validation.json into the same folder; it has no site_id and is
+    skipped, as is anything else that is not a site result."""
+    out = []
+    for p in sorted(Path(results_dir).glob("*.json")):
+        try:
+            if "site_id" in json.loads(p.read_text()):
+                out.append(p)
+        except (ValueError, OSError):
+            continue
+    return out
+
+
+def site_results(results_dir):
+    return [json.loads(p.read_text()) for p in site_result_files(results_dir)]

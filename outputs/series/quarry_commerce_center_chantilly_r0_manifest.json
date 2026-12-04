@@ -1,0 +1,45 @@
+{
+ "site_id": "quarry_commerce_center_chantilly_r0",
+ "plan": "monthly",
+ "epsg": 32618,
+ "window": [
+  "2016-08-07",
+  "2019-02-07"
+ ],
+ "geobox_shape": [
+  141,
+  174
+ ],
+ "site_pixels": 1149,
+ "ring_pixels": 15320,
+ "ring_pixels_after_landcover": 14995,
+ "lulc_year": 2017,
+ "lulc_items": [
+  "18S-2017"
+ ],
+ "site_area_ha": 13.51760609126841,
+ "analysis_polygon_ha": 11.430729400164983,
+ "ring_area_ha": 153.20578409313313,
+ "parcel_file": "data/raw/parcels/random/quarry_commerce_center_chantilly_r0.geojson",
+ "s2": {
+  "solar_days_in_window": 159,
+  "days_read": 30,
+  "days_kept": 29,
+  "baselines": [
+   "02.12"
+  ],
+  "offsets_by_baseline": {
+   "02.12": 0
+  },
+  "metadata_reads": 1,
+  "errors": 0,
+  "bytes": 353117184
+ },
+ "bytes_machine_wide": 412615680,
+ "bytes_total": 54471848,
+ "bytes_method": "nettop, this process only",
+ "seconds_total": 94.8,
+ "finished": "2026-12-04T14:23:53",
+ "read_rule": "one tile per solar day where one tile covers the window; else all tiles mosaicked",
+ "code_commit": "57e2735 (recorded after the run from the runner log; the field was added in ca0a519)"
+}

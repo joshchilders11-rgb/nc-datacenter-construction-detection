@@ -1,0 +1,59 @@
+{
+ "site_id": "digitalrealty_moores_chapel",
+ "plan": "monthly",
+ "epsg": 32617,
+ "window": [
+  "2017-01-01",
+  "2026-12-04"
+ ],
+ "geobox_shape": [
+  213,
+  218
+ ],
+ "site_pixels": 5813,
+ "ring_pixels": 23405,
+ "ring_pixels_after_landcover": 8736,
+ "lulc_year": 2017,
+ "lulc_items": [
+  "17S-2017"
+ ],
+ "site_area_ha": 62.66139992239334,
+ "analysis_polygon_ha": 58.17383237539928,
+ "ring_area_ha": 234.11814296601153,
+ "parcel_file": "data/raw/parcels/nc/digitalrealty_moores_chapel.geojson",
+ "s2": {
+  "solar_days_in_window": 1028,
+  "days_read": 126,
+  "days_kept": 117,
+  "baselines": [
+   "02.12",
+   "03.00",
+   "04.00",
+   "05.09",
+   "05.10",
+   "05.11",
+   "05.12",
+   "05.13"
+  ],
+  "offsets_by_baseline": {
+   "02.12": 0,
+   "03.00": 0,
+   "04.00": -1000,
+   "05.10": -1000,
+   "05.09": -1000,
+   "05.11": -1000,
+   "05.12": -1000,
+   "05.13": -1000
+  },
+  "metadata_reads": 8,
+  "errors": 0,
+  "bytes": 1271365632
+ },
+ "bytes_machine_wide": 1438174208,
+ "bytes_total": 1438174208,
+ "bytes_method": "psutil, machine-wide (upper bound)",
+ "seconds_total": 296.7,
+ "finished": "2026-12-04T14:38:11",
+ "read_rule": "one tile per solar day where one tile covers the window; else all tiles mosaicked",
+ "code_commit": "57e2735 (recorded after the run from the runner log; the field was added in ca0a519)"
+}

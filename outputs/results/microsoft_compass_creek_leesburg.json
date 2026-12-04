@@ -1,0 +1,58 @@
+{
+ "site_id": "microsoft_compass_creek_leesburg",
+ "role": "positive_control",
+ "state": "VA",
+ "county": "Loudoun",
+ "status": "ok",
+ "plan": "all",
+ "window": [
+  "2018-06-03",
+  "2020-12-03"
+ ],
+ "kept_days": 146,
+ "detection_obs": 146,
+ "thresholds_used": {
+  "ndvi_drop": 0.03834117916490183,
+  "bsi_rise": 0.03068269991289956,
+  "percentile": 95,
+  "n_calibration": 30
+ },
+ "operating_percentile": "95",
+ "cleared": "no",
+ "reason": "neither index passes its threshold",
+ "break_date": null,
+ "window_break": null,
+ "ndvi_step": -0.03758981525393237,
+ "bsi_step": -0.030806502804846855,
+ "ndvi_break": "2020-07-06",
+ "bsi_break": "2018-12-14",
+ "ndvi_window": [
+  "2020-06-09",
+  "2020-07-12"
+ ],
+ "bsi_window": [
+  "2018-08-24",
+  "2019-05-24"
+ ],
+ "first_obs": "2018-06-15",
+ "last_obs": "2020-11-29",
+ "break_window": null,
+ "sensitivity": {
+  "90": "uncertain",
+  "97.5": "no"
+ },
+ "fragile": true,
+ "s1": {
+  "agreement": "disagree",
+  "n_obs": 67,
+  "vh_step": 0.34302686459314063,
+  "vh_break": "2019-07-29",
+  "vh_window": [
+   "2018-11-25",
+   "2019-10-03"
+  ],
+  "orbit_state": "ascending"
+ },
+ "cleared_ha": null,
+ "detected_at": "2026-12-04T18:08:53"
+}

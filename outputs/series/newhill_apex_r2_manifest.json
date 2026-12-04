@@ -1,0 +1,60 @@
+{
+ "site_id": "newhill_apex_r2",
+ "plan": "monthly",
+ "read_rule": "one tile per solar day where one tile covers the window; else all tiles mosaicked",
+ "code_commit": "dcd70db",
+ "bytes_prior_runs": 0,
+ "epsg": 32617,
+ "window": [
+  "2017-01-01",
+  "2026-12-04"
+ ],
+ "geobox_shape": [
+  221,
+  190
+ ],
+ "site_pixels": 5603,
+ "ring_pixels": 22550,
+ "ring_pixels_after_landcover": 15099,
+ "lulc_year": 2017,
+ "lulc_items": [
+  "17S-2017"
+ ],
+ "site_area_ha": 60.56616802708684,
+ "analysis_polygon_ha": 56.03721433138812,
+ "ring_area_ha": 225.60405180787424,
+ "parcel_file": "data/raw/parcels/random/newhill_apex_r2.geojson",
+ "s2": {
+  "solar_days_in_window": 917,
+  "days_read": 121,
+  "days_kept": 119,
+  "baselines": [
+   "02.12",
+   "03.00",
+   "04.00",
+   "05.09",
+   "05.10",
+   "05.11",
+   "05.12",
+   "05.13"
+  ],
+  "offsets_by_baseline": {
+   "02.12": 0,
+   "03.00": 0,
+   "04.00": -1000,
+   "05.10": -1000,
+   "05.09": -1000,
+   "05.11": -1000,
+   "05.12": -1000,
+   "05.13": -1000
+  },
+  "metadata_reads": 8,
+  "errors": 0,
+  "bytes": 1952879616
+ },
+ "bytes_machine_wide": 2056535040,
+ "bytes_total": 432998315,
+ "bytes_method": "nettop, this process only",
+ "seconds_total": 270.6,
+ "finished": "2026-12-04T15:01:44"
+}

@@ -1,0 +1,57 @@
+{
+ "site_id": "iron_mountain_manassas_va2",
+ "plan": "all",
+ "read_rule": "one tile per solar day where one tile covers the window; else all tiles mosaicked",
+ "code_commit": "ca0a519",
+ "epsg": 32618,
+ "window": [
+  "2018-07-03",
+  "2021-01-03"
+ ],
+ "geobox_shape": [
+  156,
+  178
+ ],
+ "site_pixels": 1191,
+ "ring_pixels": 15824,
+ "ring_pixels_after_landcover": 3470,
+ "lulc_year": 2019,
+ "lulc_items": [
+  "18S-2019"
+ ],
+ "site_area_ha": 14.520721604414009,
+ "analysis_polygon_ha": 11.944566689993096,
+ "ring_area_ha": 158.2056167019702,
+ "parcel_file": "data/raw/parcels/va/iron_mountain_manassas_va2.geojson",
+ "s2": {
+  "solar_days_in_window": 245,
+  "days_read": 245,
+  "days_kept": 135,
+  "baselines": [
+   "02.12",
+   "03.00"
+  ],
+  "offsets_by_baseline": {
+   "02.12": 0,
+   "03.00": 0
+  },
+  "metadata_reads": 2,
+  "errors": 0,
+  "bytes": 1899403264
+ },
+ "s1": {
+  "orbit_state": "ascending",
+  "days_by_state": {
+   "ascending": 70,
+   "descending": 2
+  },
+  "days_read": 70,
+  "errors": 0,
+  "bytes": 816647168
+ },
+ "bytes_machine_wide": 2784632832,
+ "bytes_total": 241770056,
+ "bytes_method": "nettop, this process only",
+ "seconds_total": 596.1,
+ "finished": "2026-12-04T14:25:10"
+}

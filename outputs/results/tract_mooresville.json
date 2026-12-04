@@ -1,0 +1,6 @@
+{
+ "site_id": "tract_mooresville",
+ "role": "negative_control",
+ "state": "NC",
+ "status": "failed: HTTPSConnectionPool(host='<redacted>', port=443): Max retries exceeded with url: /api/stac/v1/search (Caused by NameResolutionError(\"HTTPSConnection(host='<redacted>', port=443): Failed to resolve '<r"
+}

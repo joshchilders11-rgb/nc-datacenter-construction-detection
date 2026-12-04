@@ -1,0 +1,47 @@
+{
+ "site_id": "amazon_icsp_arcola",
+ "plan": "monthly",
+ "read_rule": "one tile per solar day where one tile covers the window; else all tiles mosaicked",
+ "code_commit": "b4b2996",
+ "bytes_prior_runs": 0,
+ "epsg": 32618,
+ "window": [
+  "2017-01-01",
+  "2026-12-04"
+ ],
+ "geobox_shape": [
+  167,
+  175
+ ],
+ "site_pixels": 2335,
+ "ring_pixels": 16397,
+ "ring_pixels_after_landcover": 11743,
+ "lulc_year": 2017,
+ "lulc_items": [
+  "18S-2017"
+ ],
+ "site_area_ha": 25.748528844516315,
+ "analysis_polygon_ha": 23.29627705394519,
+ "ring_area_ha": 163.9554032805115,
+ "parcel_file": "data/raw/parcels/va/amazon_icsp_arcola.geojson",
+ "s2": {
+  "solar_days_in_window": 866,
+  "days_read": 259,
+  "days_kept": 50,
+  "baselines": [
+   "02.12"
+  ],
+  "offsets_by_baseline": {
+   "02.12": 0
+  },
+  "metadata_reads": 1,
+  "errors": 198,
+  "bytes": 491041792
+ },
+ "status": "incomplete: 198 of 259 reads failed",
+ "bytes_machine_wide": 880819200,
+ "bytes_total": 880819200,
+ "bytes_method": "psutil, machine-wide (upper bound)",
+ "seconds_total": 5703.6,
+ "finished": "2026-12-04T17:27:18"
+}

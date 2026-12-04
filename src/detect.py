@@ -22,7 +22,7 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from detect_core import analyze, detection_series, jsonable, s1_agreement  # noqa: E402
+from detect_core import analyze, detection_series, jsonable, s1_agreement, site_results  # noqa: E402
 from run_series import load_sites, random_rows  # noqa: E402
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -105,7 +105,7 @@ def main(argv):
               f"ndvi {res.get('ndvi_step')} bsi {res.get('bsi_step')} S1 {res.get('s1', {}).get('agreement')} "
               f"{'FRAGILE' if res.get('fragile') else ''}", flush=True)
     # one table across every result file, not just this run
-    allres = [json.loads(p.read_text()) for p in sorted(RESULTS.glob("*.json"))]
+    allres = site_results(RESULTS)
     cols = ["site_id", "role", "state", "county", "status", "plan", "kept_days", "detection_obs", "cleared", "reason", "break_date",
             "break_window", "ndvi_step", "bsi_step", "ndvi_window", "bsi_window", "fragile", "sensitivity", "cleared_ha"]
     with open(RESULTS / "results.csv", "w", newline="", encoding="utf-8") as f:

@@ -1,0 +1,58 @@
+{
+ "site_id": "iron_mountain_manassas_va2",
+ "role": "positive_control",
+ "state": "VA",
+ "county": "Prince William",
+ "status": "ok",
+ "plan": "all",
+ "window": [
+  "2018-07-03",
+  "2021-01-03"
+ ],
+ "kept_days": 135,
+ "detection_obs": 135,
+ "thresholds_used": {
+  "ndvi_drop": 0.03834117916490183,
+  "bsi_rise": 0.03068269991289956,
+  "percentile": 95,
+  "n_calibration": 30
+ },
+ "operating_percentile": "95",
+ "cleared": "no",
+ "reason": "neither index passes its threshold",
+ "break_date": null,
+ "window_break": null,
+ "ndvi_step": 0.18105961625875744,
+ "bsi_step": -0.09841769200169703,
+ "ndvi_break": "2020-03-21",
+ "bsi_break": "2020-03-21",
+ "ndvi_window": [
+  "2020-03-04",
+  "2020-04-08"
+ ],
+ "bsi_window": [
+  "2020-03-01",
+  "2020-04-03"
+ ],
+ "first_obs": "2018-07-03",
+ "last_obs": "2020-12-29",
+ "break_window": null,
+ "sensitivity": {
+  "90": "no",
+  "97.5": "no"
+ },
+ "fragile": false,
+ "s1": {
+  "agreement": "disagree",
+  "n_obs": 70,
+  "vh_step": 1.7991227630686628,
+  "vh_break": "2019-04-30",
+  "vh_window": [
+   "2019-04-18",
+   "2019-05-12"
+  ],
+  "orbit_state": "ascending"
+ },
+ "cleared_ha": null,
+ "detected_at": "2026-12-04T18:08:53"
+}

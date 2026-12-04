@@ -1,0 +1,51 @@
+{
+ "site_id": "project_nova_sdc_ashburn_r1",
+ "role": "random_control",
+ "state": "VA",
+ "county": "Loudoun",
+ "status": "ok",
+ "plan": "monthly",
+ "window": [
+  "2018-07-23",
+  "2021-01-23"
+ ],
+ "kept_days": 31,
+ "detection_obs": 31,
+ "thresholds_used": {
+  "ndvi_drop": 0.03834117916490183,
+  "bsi_rise": 0.03068269991289956,
+  "percentile": 95,
+  "n_calibration": 30
+ },
+ "operating_percentile": "95",
+ "cleared": "no",
+ "reason": "neither index passes its threshold",
+ "break_date": null,
+ "window_break": null,
+ "ndvi_step": -0.009616309142325922,
+ "bsi_step": -0.006549908927399053,
+ "ndvi_break": "2019-03-30",
+ "bsi_break": "2019-10-30",
+ "ndvi_window": [
+  "2019-02-15",
+  "2020-06-15"
+ ],
+ "bsi_window": [
+  "2019-02-15",
+  "2020-06-15"
+ ],
+ "first_obs": "2018-07-15",
+ "last_obs": "2021-01-15",
+ "break_window": null,
+ "sensitivity": {
+  "90": "no",
+  "97.5": "no"
+ },
+ "fragile": false,
+ "s1": {
+  "agreement": "no data",
+  "n_obs": 0
+ },
+ "cleared_ha": null,
+ "detected_at": "2026-12-04T18:08:53"
+}

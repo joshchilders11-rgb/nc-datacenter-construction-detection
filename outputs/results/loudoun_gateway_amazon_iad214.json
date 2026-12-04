@@ -1,0 +1,58 @@
+{
+ "site_id": "loudoun_gateway_amazon_iad214",
+ "role": "positive_control",
+ "state": "VA",
+ "county": "Loudoun",
+ "status": "ok",
+ "plan": "all",
+ "window": [
+  "2021-02-22",
+  "2023-08-22"
+ ],
+ "kept_days": 155,
+ "detection_obs": 155,
+ "thresholds_used": {
+  "ndvi_drop": 0.03834117916490183,
+  "bsi_rise": 0.03068269991289956,
+  "percentile": 95,
+  "n_calibration": 30
+ },
+ "operating_percentile": "95",
+ "cleared": "uncertain",
+ "reason": "one index passes, the other does not",
+ "break_date": null,
+ "window_break": null,
+ "ndvi_step": 0.3561310981188743,
+ "bsi_step": 0.21432868696913618,
+ "ndvi_break": "2022-02-05",
+ "bsi_break": "2022-12-05",
+ "ndvi_window": [
+  "2021-12-06",
+  "2022-03-14"
+ ],
+ "bsi_window": [
+  "2022-11-09",
+  "2022-12-21"
+ ],
+ "first_obs": "2021-02-24",
+ "last_obs": "2023-08-16",
+ "break_window": null,
+ "sensitivity": {
+  "90": "uncertain",
+  "97.5": "uncertain"
+ },
+ "fragile": false,
+ "s1": {
+  "agreement": "disagree",
+  "n_obs": 65,
+  "vh_step": -4.27550819337979,
+  "vh_break": "2022-10-05",
+  "vh_window": [
+   "2022-09-17",
+   "2022-10-23"
+  ],
+  "orbit_state": "ascending"
+ },
+ "cleared_ha": null,
+ "detected_at": "2026-12-04T18:08:53"
+}

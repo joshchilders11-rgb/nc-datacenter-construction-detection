@@ -1,4 +1,10 @@
 {
+ "aligned_iad03_sterling": {
+  "bytes_total": 2132866048,
+  "seconds": 496.4,
+  "plan": "all",
+  "finished": "2026-12-04T15:23:52"
+ },
  "aligned_iad03_sterling_r0": {
   "bytes_total": 0,
   "seconds": 6.7,
@@ -11,17 +17,155 @@
   "plan": "monthly",
   "finished": "2026-12-04T14:15:01"
  },
+ "aligned_iad03_sterling_r2": {
+  "bytes_total": 105590727,
+  "seconds": 93.5,
+  "plan": "monthly",
+  "finished": "2026-12-04T14:16:34"
+ },
+ "aligned_iad03_sterling_r3": {
+  "bytes_total": 0,
+  "seconds": 6.4,
+  "plan": "monthly",
+  "finished": "2026-12-04T14:16:41"
+ },
+ "amazon_icsp_arcola": {
+  "bytes_total": 880819200,
+  "seconds": 5703.6,
+  "plan": "monthly",
+  "finished": "2026-12-04T17:27:18"
+ },
+ "amazon_richmond": {
+  "bytes_total": 271342969,
+  "seconds": 1146.7,
+  "plan": "all",
+  "finished": "2026-12-04T14:34:21"
+ },
+ "amazon_richmond_r0": {
+  "bytes_total": 141138401,
+  "seconds": 313.6,
+  "plan": "monthly",
+  "finished": "2026-12-04T14:33:17"
+ },
+ "amazon_richmond_r1": {
+  "bytes_total": 106878979,
+  "seconds": 118.9,
+  "plan": "monthly",
+  "finished": "2026-12-04T14:35:15"
+ },
+ "amazon_richmond_r2": {
+  "bytes_total": 111241141,
+  "seconds": 113.2,
+  "plan": "monthly",
+  "finished": "2026-12-04T14:37:09"
+ },
+ "amazon_richmond_r3": {
+  "bytes_total": 70013066,
+  "seconds": 67.9,
+  "plan": "monthly",
+  "finished": "2026-12-04T14:38:17"
+ },
+ "compass_statesville": {
+  "bytes_total": 573980586,
+  "seconds": 479.3,
+  "plan": "monthly",
+  "finished": "2026-12-04T14:33:14"
+ },
+ "core_scientific_marble": {
+  "bytes_total": 328467124,
+  "seconds": 317.9,
+  "plan": "monthly",
+  "finished": "2026-12-04T14:20:45"
+ },
+ "dcblox_douglas_atlanta_west": {
+  "bytes_total": 405918190,
+  "seconds": 229.7,
+  "plan": "monthly",
+  "finished": "2026-12-04T15:12:54"
+ },
+ "dcblox_greenville": {
+  "bytes_total": 242117028,
+  "seconds": 501.6,
+  "plan": "all",
+  "finished": "2026-12-04T14:23:36"
+ },
+ "dcblox_greenville_r0": {
+  "bytes_total": 60641068,
+  "seconds": 86.1,
+  "plan": "monthly",
+  "finished": "2026-12-04T14:29:51"
+ },
+ "dcblox_greenville_r1": {
+  "bytes_total": 106925492,
+  "seconds": 105.0,
+  "plan": "monthly",
+  "finished": "2026-12-04T14:31:36"
+ },
+ "dcblox_greenville_r2": {
+  "bytes_total": 54895013,
+  "seconds": 84.4,
+  "plan": "monthly",
+  "finished": "2026-12-04T14:33:00"
+ },
+ "dcblox_greenville_r3": {
+  "bytes_total": 0,
+  "seconds": 8.6,
+  "plan": "monthly",
+  "finished": "2026-12-04T14:33:09"
+ },
+ "dcblox_rockdale_atlanta_east": {
+  "bytes_total": 260108991,
+  "seconds": 204.7,
+  "plan": "monthly",
+  "finished": "2026-12-04T15:00:38"
+ },
+ "digitalrealty_moores_chapel": {
+  "bytes_total": 1438174208,
+  "seconds": 296.7,
+  "plan": "monthly",
+  "finished": "2026-12-04T14:38:11"
+ },
  "ecotip_chatham": {
   "bytes_total": 318322317,
   "seconds": 966.1,
   "plan": "monthly",
   "finished": "2026-12-04T14:00:23"
  },
+ "edged_long_ferry_rowan": {
+  "bytes_total": 421326552,
+  "seconds": 642.8,
+  "plan": "monthly",
+  "finished": "2026-12-04T14:48:54"
+ },
  "enovum_nc1_madison": {
   "bytes_total": 375230123,
   "seconds": 310.8,
   "plan": "monthly",
   "finished": "2026-12-04T14:05:34"
+ },
+ "flexential_douglas_douglasville_1": {
+  "bytes_total": 403521119,
+  "seconds": 227.6,
+  "plan": "monthly",
+  "finished": "2026-12-04T15:16:41"
+ },
+ "flexential_salisbury": {
+  "bytes_total": 4598932,
+  "seconds": 172.1,
+  "plan": "monthly",
+  "finished": "2026-12-04T15:04:40"
+ },
+ "google_dorchester_ridgeville": {
+  "bytes_total": 197400469,
+  "seconds": 293.6,
+  "plan": "monthly",
+  "finished": "2026-12-04T14:44:17"
+ },
+ "iron_mountain_manassas_va2": {
+  "bytes_total": 241770056,
+  "seconds": 596.1,
+  "plan": "all",
+  "finished": "2026-12-04T14:25:10"
  },
  "iron_mountain_manassas_va2_r0": {
   "bytes_total": 195989814,
@@ -47,6 +191,12 @@
   "plan": "monthly",
   "finished": "2026-12-04T13:47:11"
  },
+ "loudoun_gateway_amazon_iad214": {
+  "bytes_total": 2850984960,
+  "seconds": 388.0,
+  "plan": "all",
+  "finished": "2026-12-04T15:15:36"
+ },
  "loudoun_gateway_amazon_iad214_r0": {
   "bytes_total": 0,
   "seconds": 6.0,
@@ -70,6 +220,12 @@
   "seconds": 99.2,
   "plan": "monthly",
   "finished": "2026-12-04T14:13:44"
+ },
+ "microsoft_arcola_business_park": {
+  "bytes_total": 2592442368,
+  "seconds": 560.9,
+  "plan": "all",
+  "finished": "2026-12-04T14:45:56"
  },
  "microsoft_arcola_business_park_r0": {
   "bytes_total": 69334221,
@@ -95,6 +251,42 @@
   "plan": "monthly",
   "finished": "2026-12-04T13:57:57"
  },
+ "microsoft_boyd_farms": {
+  "bytes_total": 3181889536,
+  "seconds": 4221.2,
+  "plan": "all",
+  "finished": "2026-12-04T16:25:49"
+ },
+ "microsoft_boyd_farms_r0": {
+  "bytes_total": 82352814,
+  "seconds": 74.3,
+  "plan": "monthly",
+  "finished": "2026-12-04T15:05:48"
+ },
+ "microsoft_boyd_farms_r1": {
+  "bytes_total": 101722028,
+  "seconds": 73.0,
+  "plan": "monthly",
+  "finished": "2026-12-04T15:07:01"
+ },
+ "microsoft_boyd_farms_r2": {
+  "bytes_total": 54962255,
+  "seconds": 47.3,
+  "plan": "monthly",
+  "finished": "2026-12-04T15:07:48"
+ },
+ "microsoft_boyd_farms_r3": {
+  "bytes_total": 97646213,
+  "seconds": 59.2,
+  "plan": "monthly",
+  "finished": "2026-12-04T15:08:48"
+ },
+ "microsoft_compass_creek_leesburg": {
+  "bytes_total": 34744300,
+  "seconds": 684.8,
+  "plan": "all",
+  "finished": "2026-12-04T14:36:35"
+ },
  "microsoft_compass_creek_leesburg_r0": {
   "bytes_total": 114922095,
   "seconds": 87.5,
@@ -119,17 +311,107 @@
   "plan": "monthly",
   "finished": "2026-12-04T13:52:13"
  },
+ "microsoft_douglas_fty01": {
+  "bytes_total": 377814624,
+  "seconds": 279.6,
+  "plan": "monthly",
+  "finished": "2026-12-04T15:05:18"
+ },
+ "microsoft_fulton_atl06_east_point": {
+  "bytes_total": 403600975,
+  "seconds": 226.2,
+  "plan": "monthly",
+  "finished": "2026-12-04T15:09:04"
+ },
+ "microsoft_lyle_creek": {
+  "bytes_total": 684995701,
+  "seconds": 208.7,
+  "plan": "all",
+  "finished": "2026-12-04T18:04:28"
+ },
+ "microsoft_lyle_creek_r0": {
+  "bytes_total": 91410711,
+  "seconds": 62.1,
+  "plan": "monthly",
+  "finished": "2026-12-04T15:09:50"
+ },
+ "microsoft_lyle_creek_r1": {
+  "bytes_total": 63698470,
+  "seconds": 51.7,
+  "plan": "monthly",
+  "finished": "2026-12-04T15:10:41"
+ },
+ "microsoft_lyle_creek_r2": {
+  "bytes_total": 110081033,
+  "seconds": 61.5,
+  "plan": "monthly",
+  "finished": "2026-12-04T15:11:43"
+ },
+ "microsoft_lyle_creek_r3": {
+  "bytes_total": 64014957,
+  "seconds": 49.0,
+  "plan": "monthly",
+  "finished": "2026-12-04T15:12:32"
+ },
  "natelli_vance": {
   "bytes_total": 233994502,
   "seconds": 273.1,
   "plan": "monthly",
   "finished": "2026-12-04T13:44:17"
  },
+ "newhill_apex": {
+  "bytes_total": 920792899,
+  "seconds": 1094.1,
+  "plan": "all",
+  "finished": "2026-12-04T15:15:28"
+ },
+ "newhill_apex_r0": {
+  "bytes_total": 75057630,
+  "seconds": 302.5,
+  "plan": "monthly",
+  "finished": "2026-12-04T14:43:19"
+ },
+ "newhill_apex_r1": {
+  "bytes_total": 10452015,
+  "seconds": 729.8,
+  "plan": "monthly",
+  "finished": "2026-12-04T14:55:29"
+ },
+ "newhill_apex_r2": {
+  "bytes_total": 432998315,
+  "seconds": 270.6,
+  "plan": "monthly",
+  "finished": "2026-12-04T15:01:44"
+ },
+ "newhill_apex_r3": {
+  "bytes_total": 17479945,
+  "seconds": 169.5,
+  "plan": "monthly",
+  "finished": "2026-12-04T15:04:34"
+ },
+ "ntt_gainesville_i66_rt29": {
+  "bytes_total": 2303377408,
+  "seconds": 2133.0,
+  "plan": "monthly",
+  "finished": "2026-12-04T15:52:14"
+ },
+ "powerhouse_charlotte": {
+  "bytes_total": 432613425,
+  "seconds": 274.3,
+  "plan": "monthly",
+  "finished": "2026-12-04T15:01:48"
+ },
  "project_delta_stokes": {
   "bytes_total": 681348984,
   "seconds": 593.0,
   "plan": "monthly",
   "finished": "2026-12-04T14:15:27"
+ },
+ "project_nova_sdc_ashburn": {
+  "bytes_total": 181308195,
+  "seconds": 333.1,
+  "plan": "all",
+  "finished": "2026-12-04T15:09:08"
  },
  "project_nova_sdc_ashburn_r0": {
   "bytes_total": 90213176,
@@ -155,6 +437,144 @@
   "plan": "monthly",
   "finished": "2026-12-04T14:08:21"
  },
+ "qts_york_rock_hill": {
+  "bytes_total": 145907321,
+  "seconds": 647.4,
+  "plan": "monthly",
+  "finished": "2026-12-04T14:55:04"
+ },
+ "quarry_commerce_center_chantilly": {
+  "bytes_total": 101323776,
+  "seconds": 806.4,
+  "plan": null,
+  "finished": "2026-12-04T17:23:23"
+ },
+ "quarry_commerce_center_chantilly_r0": {
+  "bytes_total": 54471848,
+  "seconds": 94.8,
+  "plan": "monthly",
+  "finished": "2026-12-04T14:23:53"
+ },
+ "quarry_commerce_center_chantilly_r1": {
+  "bytes_total": 284103680,
+  "seconds": 70.1,
+  "plan": "monthly",
+  "finished": "2026-12-04T14:25:03"
+ },
+ "quarry_commerce_center_chantilly_r2": {
+  "bytes_total": 70235777,
+  "seconds": 74.3,
+  "plan": "monthly",
+  "finished": "2026-12-04T14:26:18"
+ },
+ "quarry_commerce_center_chantilly_r3": {
+  "bytes_total": 66631270,
+  "seconds": 90.1,
+  "plan": "monthly",
+  "finished": "2026-12-04T14:27:48"
+ },
+ "switch_douglas_the_keep": {
+  "bytes_total": 59600355,
+  "seconds": 286.8,
+  "plan": "all",
+  "finished": "2026-12-04T14:28:23"
+ },
+ "switch_douglas_the_keep_r0": {
+  "bytes_total": 372914176,
+  "seconds": 73.6,
+  "plan": "monthly",
+  "finished": "2026-12-04T14:34:22"
+ },
+ "switch_douglas_the_keep_r1": {
+  "bytes_total": 19316366,
+  "seconds": 56.6,
+  "plan": "monthly",
+  "finished": "2026-12-04T14:35:19"
+ },
+ "switch_douglas_the_keep_r2": {
+  "bytes_total": 77569010,
+  "seconds": 114.7,
+  "plan": "monthly",
+  "finished": "2026-12-04T14:37:14"
+ },
+ "switch_douglas_the_keep_r3": {
+  "bytes_total": 24926379,
+  "seconds": 105.0,
+  "plan": "monthly",
+  "finished": "2026-12-04T14:38:59"
+ },
+ "tract_mooresville": {
+  "bytes_total": 446978048,
+  "seconds": 3609.0,
+  "plan": null,
+  "finished": "2026-12-04T17:27:19"
+ },
+ "tract_mooresville_r0": {
+  "bytes_total": 50145944,
+  "seconds": 281.9,
+  "plan": "monthly",
+  "finished": "2026-12-04T15:17:14"
+ },
+ "tract_mooresville_r1": {
+  "bytes_total": 326293718,
+  "seconds": 388.5,
+  "plan": "monthly",
+  "finished": "2026-12-04T15:23:42"
+ },
+ "tract_mooresville_r2": {
+  "bytes_total": 1717139456,
+  "seconds": 9169.9,
+  "plan": "monthly",
+  "finished": "2026-12-04T17:56:32"
+ },
+ "tract_mooresville_r3": {
+  "bytes_total": 223836232,
+  "seconds": 162.1,
+  "plan": "monthly",
+  "finished": "2026-12-04T17:59:14"
+ },
+ "true_north_compass_leesburg": {
+  "bytes_total": 1355268096,
+  "seconds": 6358.9,
+  "plan": null,
+  "finished": "2026-12-04T17:09:51"
+ },
+ "true_north_compass_leesburg_r0": {
+  "bytes_total": 108647742,
+  "seconds": 92.2,
+  "plan": "monthly",
+  "finished": "2026-12-04T14:18:13"
+ },
+ "true_north_compass_leesburg_r1": {
+  "bytes_total": 66998019,
+  "seconds": 85.0,
+  "plan": "monthly",
+  "finished": "2026-12-04T14:19:38"
+ },
+ "true_north_compass_leesburg_r2": {
+  "bytes_total": 88421012,
+  "seconds": 69.0,
+  "plan": "monthly",
+  "finished": "2026-12-04T14:20:47"
+ },
+ "true_north_compass_leesburg_r3": {
+  "bytes_total": 79077422,
+  "seconds": 91.6,
+  "plan": "monthly",
+  "finished": "2026-12-04T14:22:18"
+ },
+ "vantage_va2_sterling": {
+  "bytes_total": 14336,
+  "seconds": 5.1,
+  "plan": null,
+  "finished": "2026-12-04T17:27:23"
+ },
+ "waterside_north_sterling": {
+  "bytes_total": 551961605,
+  "seconds": 381.1,
+  "plan": "all",
+  "finished": "2026-12-04T15:03:35"
+ },
  "waterside_north_sterling_r0": {
   "bytes_total": 61804991,
   "seconds": 52.8,
@@ -179,5 +599,5 @@
   "plan": "monthly",
   "finished": "2026-12-04T14:02:20"
  },
- "_total_bytes": 3550312136
+ "_total_bytes": 33568269860
 }

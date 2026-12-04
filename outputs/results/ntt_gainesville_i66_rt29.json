@@ -1,0 +1,54 @@
+{
+ "site_id": "ntt_gainesville_i66_rt29",
+ "role": "watch",
+ "state": "VA",
+ "county": "Prince William",
+ "status": "ok",
+ "plan": "monthly",
+ "window": [
+  "2017-01-01",
+  "2026-12-04"
+ ],
+ "kept_days": 116,
+ "detection_obs": 116,
+ "thresholds_used": {
+  "ndvi_drop": 0.03834117916490183,
+  "bsi_rise": 0.03068269991289956,
+  "percentile": 95,
+  "n_calibration": 30
+ },
+ "operating_percentile": "95",
+ "cleared": "yes",
+ "reason": "both indices pass, windows overlap",
+ "break_date": "2023-03-01",
+ "window_break": null,
+ "ndvi_step": -0.24739524544293542,
+ "bsi_step": 0.04082788115694786,
+ "ndvi_break": "2023-04-30",
+ "bsi_break": "2022-12-30",
+ "ndvi_window": [
+  "2023-04-15",
+  "2023-06-15"
+ ],
+ "bsi_window": [
+  "2022-08-15",
+  "2023-05-15"
+ ],
+ "first_obs": "2017-01-15",
+ "last_obs": "2026-12-15",
+ "break_window": [
+  "2023-04-15",
+  "2023-05-15"
+ ],
+ "sensitivity": {
+  "90": "yes",
+  "97.5": "yes"
+ },
+ "fragile": false,
+ "s1": {
+  "agreement": "no data",
+  "n_obs": 0
+ },
+ "cleared_ha": null,
+ "detected_at": "2026-12-04T18:08:53"
+}

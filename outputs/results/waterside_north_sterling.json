@@ -1,0 +1,61 @@
+{
+ "site_id": "waterside_north_sterling",
+ "role": "positive_control",
+ "state": "VA",
+ "county": "Loudoun",
+ "status": "ok",
+ "plan": "all",
+ "window": [
+  "2017-09-13",
+  "2020-03-13"
+ ],
+ "kept_days": 120,
+ "detection_obs": 120,
+ "thresholds_used": {
+  "ndvi_drop": 0.03834117916490183,
+  "bsi_rise": 0.03068269991289956,
+  "percentile": 95,
+  "n_calibration": 30
+ },
+ "operating_percentile": "95",
+ "cleared": "yes",
+ "reason": "both indices pass, windows overlap",
+ "break_date": "2019-06-19",
+ "window_break": null,
+ "ndvi_step": -0.2286353528000102,
+ "bsi_step": 0.13369477306229122,
+ "ndvi_break": "2019-06-17",
+ "bsi_break": "2019-06-21",
+ "ndvi_window": [
+  "2019-06-15",
+  "2019-06-28"
+ ],
+ "bsi_window": [
+  "2019-05-31",
+  "2019-06-23"
+ ],
+ "first_obs": "2017-09-16",
+ "last_obs": "2020-03-09",
+ "break_window": [
+  "2019-06-15",
+  "2019-06-23"
+ ],
+ "sensitivity": {
+  "90": "yes",
+  "97.5": "yes"
+ },
+ "fragile": false,
+ "s1": {
+  "agreement": "disagree",
+  "n_obs": 67,
+  "vh_step": -0.8273101903555088,
+  "vh_break": "2019-05-24",
+  "vh_window": [
+   "2019-05-12",
+   "2019-06-05"
+  ],
+  "orbit_state": "ascending"
+ },
+ "cleared_ha": null,
+ "detected_at": "2026-12-04T18:08:53"
+}

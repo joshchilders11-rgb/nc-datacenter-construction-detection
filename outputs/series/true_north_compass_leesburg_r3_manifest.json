@@ -1,0 +1,46 @@
+{
+ "site_id": "true_north_compass_leesburg_r3",
+ "plan": "monthly",
+ "epsg": 32618,
+ "window": [
+  "2017-11-14",
+  "2020-05-14"
+ ],
+ "geobox_shape": [
+  196,
+  184
+ ],
+ "site_pixels": 3768,
+ "ring_pixels": 19418,
+ "ring_pixels_after_landcover": 19316,
+ "lulc_year": 2018,
+ "lulc_items": [
+  "18S-2018",
+  "17S-2018"
+ ],
+ "site_area_ha": 40.85274019016308,
+ "analysis_polygon_ha": 37.70662211103031,
+ "ring_area_ha": 194.09687020308897,
+ "parcel_file": "data/raw/parcels/random/true_north_compass_leesburg_r3.geojson",
+ "s2": {
+  "solar_days_in_window": 202,
+  "days_read": 33,
+  "days_kept": 31,
+  "baselines": [
+   "02.12"
+  ],
+  "offsets_by_baseline": {
+   "02.12": 0
+  },
+  "metadata_reads": 1,
+  "errors": 0,
+  "bytes": 360922112
+ },
+ "bytes_machine_wide": 435128320,
+ "bytes_total": 79077422,
+ "bytes_method": "nettop, this process only",
+ "seconds_total": 91.6,
+ "finished": "2026-12-04T14:22:18",
+ "read_rule": "one tile per solar day where one tile covers the window; else all tiles mosaicked",
+ "code_commit": "57e2735 (recorded after the run from the runner log; the field was added in ca0a519)"
+}

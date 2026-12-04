@@ -1,0 +1,53 @@
+{
+ "site_id": "dcblox_greenville_r0",
+ "plan": "monthly",
+ "read_rule": "one tile per solar day where one tile covers the window; else all tiles mosaicked",
+ "code_commit": "ebcd05d",
+ "bytes_prior_runs": 0,
+ "epsg": 32617,
+ "window": [
+  "2019-10-01",
+  "2022-04-01"
+ ],
+ "geobox_shape": [
+  117,
+  134
+ ],
+ "site_pixels": 292,
+ "ring_pixels": 11014,
+ "ring_pixels_after_landcover": 195,
+ "lulc_year": 2020,
+ "lulc_items": [
+  "17S-2020"
+ ],
+ "site_area_ha": 3.7760837162098295,
+ "analysis_polygon_ha": 2.9444741934626375,
+ "ring_area_ha": 110.08213000092118,
+ "parcel_file": "data/raw/parcels/random/dcblox_greenville_r0.geojson",
+ "ring_note": "fewer than 20 percent of ring pixels survive the land-cover rule",
+ "s2": {
+  "solar_days_in_window": 143,
+  "days_read": 33,
+  "days_kept": 31,
+  "baselines": [
+   "02.12",
+   "03.00",
+   "04.00",
+   "05.10"
+  ],
+  "offsets_by_baseline": {
+   "02.12": 0,
+   "03.00": 0,
+   "04.00": -1000,
+   "05.10": -1000
+  },
+  "metadata_reads": 4,
+  "errors": 0,
+  "bytes": 275096576
+ },
+ "bytes_machine_wide": 328279040,
+ "bytes_total": 60641068,
+ "bytes_method": "nettop, this process only",
+ "seconds_total": 86.1,
+ "finished": "2026-12-04T14:29:51"
+}

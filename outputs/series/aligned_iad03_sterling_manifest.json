@@ -1,0 +1,64 @@
+{
+ "site_id": "aligned_iad03_sterling",
+ "plan": "all",
+ "read_rule": "one tile per solar day where one tile covers the window; else all tiles mosaicked",
+ "code_commit": "b4b2996",
+ "bytes_prior_runs": 0,
+ "epsg": 32618,
+ "window": [
+  "2020-11-17",
+  "2023-05-17"
+ ],
+ "geobox_shape": [
+  131,
+  124
+ ],
+ "site_pixels": 299,
+ "ring_pixels": 10125,
+ "ring_pixels_after_landcover": 176,
+ "lulc_year": 2021,
+ "lulc_items": [
+  "18S-2021"
+ ],
+ "site_area_ha": 3.7252081517522346,
+ "analysis_polygon_ha": 2.978064775236484,
+ "ring_area_ha": 101.24638398971025,
+ "parcel_file": "data/raw/parcels/va/aligned_iad03_sterling.geojson",
+ "ring_note": "fewer than 20 percent of ring pixels survive the land-cover rule",
+ "s2": {
+  "solar_days_in_window": 228,
+  "days_read": 228,
+  "days_kept": 153,
+  "baselines": [
+   "02.12",
+   "03.00",
+   "04.00",
+   "05.09",
+   "05.10"
+  ],
+  "offsets_by_baseline": {
+   "02.12": 0,
+   "03.00": 0,
+   "04.00": -1000,
+   "05.10": -1000,
+   "05.09": -1000
+  },
+  "metadata_reads": 5,
+  "errors": 0,
+  "bytes": 1408749568
+ },
+ "s1": {
+  "orbit_state": "ascending",
+  "days_by_state": {
+   "ascending": 67
+  },
+  "days_read": 67,
+  "errors": 0,
+  "bytes": 643774464
+ },
+ "bytes_machine_wide": 2132866048,
+ "bytes_total": 2132866048,
+ "bytes_method": "psutil, machine-wide (upper bound)",
+ "seconds_total": 496.4,
+ "finished": "2026-12-04T15:23:52"
+}

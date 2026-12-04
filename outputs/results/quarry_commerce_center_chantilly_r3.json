@@ -1,0 +1,51 @@
+{
+ "site_id": "quarry_commerce_center_chantilly_r3",
+ "role": "random_control",
+ "state": "VA",
+ "county": "Loudoun",
+ "status": "ok",
+ "plan": "monthly",
+ "window": [
+  "2016-08-07",
+  "2019-02-07"
+ ],
+ "kept_days": 28,
+ "detection_obs": 28,
+ "thresholds_used": {
+  "ndvi_drop": 0.03834117916490183,
+  "bsi_rise": 0.03068269991289956,
+  "percentile": 95,
+  "n_calibration": 30
+ },
+ "operating_percentile": "95",
+ "cleared": "no",
+ "reason": "neither index passes its threshold",
+ "break_date": null,
+ "window_break": null,
+ "ndvi_step": -0.0016893537474756929,
+ "bsi_step": -0.006982163895649449,
+ "ndvi_break": "2017-07-30",
+ "bsi_break": "2017-11-30",
+ "ndvi_window": [
+  "2017-06-15",
+  "2018-07-15"
+ ],
+ "bsi_window": [
+  "2017-06-15",
+  "2018-07-15"
+ ],
+ "first_obs": "2016-08-15",
+ "last_obs": "2019-02-15",
+ "break_window": null,
+ "sensitivity": {
+  "90": "no",
+  "97.5": "no"
+ },
+ "fragile": false,
+ "s1": {
+  "agreement": "no data",
+  "n_obs": 0
+ },
+ "cleared_ha": null,
+ "detected_at": "2026-12-04T18:08:53"
+}

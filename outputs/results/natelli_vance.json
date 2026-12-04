@@ -1,0 +1,54 @@
+{
+ "site_id": "natelli_vance",
+ "role": "watch",
+ "state": "NC",
+ "county": "Vance",
+ "status": "ok",
+ "plan": "monthly",
+ "window": [
+  "2017-01-01",
+  "2026-12-04"
+ ],
+ "kept_days": 119,
+ "detection_obs": 119,
+ "thresholds_used": {
+  "ndvi_drop": 0.03834117916490183,
+  "bsi_rise": 0.03068269991289956,
+  "percentile": 95,
+  "n_calibration": 30
+ },
+ "operating_percentile": "95",
+ "cleared": "yes",
+ "reason": "both indices pass, windows overlap",
+ "break_date": "2025-04-16",
+ "window_break": null,
+ "ndvi_step": -0.04110981056680388,
+ "bsi_step": 0.0476053818049906,
+ "ndvi_break": "2025-11-30",
+ "bsi_break": "2024-08-30",
+ "ndvi_window": [
+  "2024-07-15",
+  "2026-01-15"
+ ],
+ "bsi_window": [
+  "2024-04-15",
+  "2026-01-15"
+ ],
+ "first_obs": "2017-02-15",
+ "last_obs": "2026-12-15",
+ "break_window": [
+  "2024-07-15",
+  "2026-01-15"
+ ],
+ "sensitivity": {
+  "90": "yes",
+  "97.5": "uncertain"
+ },
+ "fragile": true,
+ "s1": {
+  "agreement": "no data",
+  "n_obs": 0
+ },
+ "cleared_ha": null,
+ "detected_at": "2026-12-04T18:08:52"
+}

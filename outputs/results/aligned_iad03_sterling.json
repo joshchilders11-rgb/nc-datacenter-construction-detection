@@ -1,0 +1,58 @@
+{
+ "site_id": "aligned_iad03_sterling",
+ "role": "positive_control",
+ "state": "VA",
+ "county": "Loudoun",
+ "status": "ok",
+ "plan": "all",
+ "window": [
+  "2020-11-17",
+  "2023-05-17"
+ ],
+ "kept_days": 153,
+ "detection_obs": 153,
+ "thresholds_used": {
+  "ndvi_drop": 0.03834117916490183,
+  "bsi_rise": 0.03068269991289956,
+  "percentile": 95,
+  "n_calibration": 30
+ },
+ "operating_percentile": "95",
+ "cleared": "uncertain",
+ "reason": "one index passes, the other does not",
+ "break_date": null,
+ "window_break": null,
+ "ndvi_step": 0.26069048129322936,
+ "bsi_step": 0.30504313665982674,
+ "ndvi_break": "2021-10-29",
+ "bsi_break": "2022-10-06",
+ "ndvi_window": [
+  "2021-10-02",
+  "2021-11-26"
+ ],
+ "bsi_window": [
+  "2022-09-20",
+  "2022-11-19"
+ ],
+ "first_obs": "2020-11-24",
+ "last_obs": "2023-05-15",
+ "break_window": null,
+ "sensitivity": {
+  "90": "uncertain",
+  "97.5": "uncertain"
+ },
+ "fragile": false,
+ "s1": {
+  "agreement": "disagree",
+  "n_obs": 67,
+  "vh_step": -5.030047966272769,
+  "vh_break": "2022-09-23",
+  "vh_window": [
+   "2022-09-17",
+   "2022-09-29"
+  ],
+  "orbit_state": "ascending"
+ },
+ "cleared_ha": null,
+ "detected_at": "2026-12-04T18:08:53"
+}

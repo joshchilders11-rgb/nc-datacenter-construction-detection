@@ -1,0 +1,54 @@
+{
+ "site_id": "microsoft_fulton_atl06_east_point",
+ "role": "watch",
+ "state": "GA",
+ "county": "Fulton",
+ "status": "ok",
+ "plan": "monthly",
+ "window": [
+  "2017-01-01",
+  "2026-12-04"
+ ],
+ "kept_days": 111,
+ "detection_obs": 111,
+ "thresholds_used": {
+  "ndvi_drop": 0.03834117916490183,
+  "bsi_rise": 0.03068269991289956,
+  "percentile": 95,
+  "n_calibration": 30
+ },
+ "operating_percentile": "95",
+ "cleared": "yes",
+ "reason": "both indices pass, windows overlap",
+ "break_date": "2022-09-15",
+ "window_break": null,
+ "ndvi_step": -0.39550222618999065,
+ "bsi_step": 0.19613835843837,
+ "ndvi_break": "2022-09-30",
+ "bsi_break": "2022-08-30",
+ "ndvi_window": [
+  "2022-08-15",
+  "2022-10-15"
+ ],
+ "bsi_window": [
+  "2022-08-15",
+  "2022-10-15"
+ ],
+ "first_obs": "2017-02-15",
+ "last_obs": "2026-11-15",
+ "break_window": [
+  "2022-08-15",
+  "2022-10-15"
+ ],
+ "sensitivity": {
+  "90": "yes",
+  "97.5": "yes"
+ },
+ "fragile": false,
+ "s1": {
+  "agreement": "no data",
+  "n_obs": 0
+ },
+ "cleared_ha": null,
+ "detected_at": "2026-12-04T18:08:53"
+}

@@ -1,0 +1,58 @@
+{
+ "site_id": "dcblox_greenville",
+ "role": "positive_control",
+ "state": "SC",
+ "county": "Greenville",
+ "status": "ok",
+ "plan": "all",
+ "window": [
+  "2019-10-01",
+  "2022-04-01"
+ ],
+ "kept_days": 98,
+ "detection_obs": 98,
+ "thresholds_used": {
+  "ndvi_drop": 0.03834117916490183,
+  "bsi_rise": 0.03068269991289956,
+  "percentile": 95,
+  "n_calibration": 30
+ },
+ "operating_percentile": "95",
+ "cleared": "uncertain",
+ "reason": "one index passes, the other does not",
+ "break_date": null,
+ "window_break": null,
+ "ndvi_step": -0.20821412160263517,
+ "bsi_step": -0.09579505623254411,
+ "ndvi_break": "2021-04-03",
+ "bsi_break": "2021-11-24",
+ "ndvi_window": [
+  "2021-03-22",
+  "2021-04-21"
+ ],
+ "bsi_window": [
+  "2021-11-12",
+  "2021-12-22"
+ ],
+ "first_obs": "2019-10-04",
+ "last_obs": "2022-04-01",
+ "break_window": null,
+ "sensitivity": {
+  "90": "uncertain",
+  "97.5": "uncertain"
+ },
+ "fragile": false,
+ "s1": {
+  "agreement": "disagree",
+  "n_obs": 66,
+  "vh_step": 3.1373293278064005,
+  "vh_break": "2021-05-10",
+  "vh_window": [
+   "2021-04-22",
+   "2021-05-28"
+  ],
+  "orbit_state": "ascending"
+ },
+ "cleared_ha": null,
+ "detected_at": "2026-12-04T18:08:53"
+}

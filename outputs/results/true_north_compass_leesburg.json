@@ -1,0 +1,6 @@
+{
+ "site_id": "true_north_compass_leesburg",
+ "role": "positive_control",
+ "state": "VA",
+ "status": "failed: (\"Connection broken: BrokenPipeError(32, 'Broken pipe')\", BrokenPipeError(32, 'Broken pipe'))"
+}

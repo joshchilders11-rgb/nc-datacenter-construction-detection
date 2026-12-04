@@ -1,0 +1,46 @@
+{
+ "site_id": "switch_douglas_the_keep_r0",
+ "plan": "monthly",
+ "read_rule": "one tile per solar day where one tile covers the window; else all tiles mosaicked",
+ "code_commit": "240286d",
+ "bytes_prior_runs": 0,
+ "epsg": 32616,
+ "window": [
+  "2016-06-30",
+  "2018-12-31"
+ ],
+ "geobox_shape": [
+  197,
+  151
+ ],
+ "site_pixels": 2345,
+ "ring_pixels": 17936,
+ "ring_pixels_after_landcover": 14607,
+ "lulc_year": 2017,
+ "lulc_items": [
+  "16S-2017"
+ ],
+ "site_area_ha": 26.345281624676527,
+ "analysis_polygon_ha": 23.662735875586613,
+ "ring_area_ha": 179.24636433194115,
+ "parcel_file": "data/raw/parcels/random/switch_douglas_the_keep_r0.geojson",
+ "s2": {
+  "solar_days_in_window": 84,
+  "days_read": 30,
+  "days_kept": 25,
+  "baselines": [
+   "02.12"
+  ],
+  "offsets_by_baseline": {
+   "02.12": 0
+  },
+  "metadata_reads": 1,
+  "errors": 0,
+  "bytes": 310523904
+ },
+ "bytes_machine_wide": 372914176,
+ "bytes_total": 372914176,
+ "bytes_method": "psutil, machine-wide (upper bound)",
+ "seconds_total": 73.6,
+ "finished": "2026-12-04T14:34:22"
+}

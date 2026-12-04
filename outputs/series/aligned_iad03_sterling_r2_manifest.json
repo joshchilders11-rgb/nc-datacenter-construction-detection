@@ -1,0 +1,54 @@
+{
+ "site_id": "aligned_iad03_sterling_r2",
+ "plan": "monthly",
+ "epsg": 32618,
+ "window": [
+  "2020-11-17",
+  "2023-05-17"
+ ],
+ "geobox_shape": [
+  127,
+  124
+ ],
+ "site_pixels": 257,
+ "ring_pixels": 10583,
+ "ring_pixels_after_landcover": 236,
+ "lulc_year": 2021,
+ "lulc_items": [
+  "18S-2021"
+ ],
+ "site_area_ha": 3.3682938993443123,
+ "analysis_polygon_ha": 2.612585271850171,
+ "ring_area_ha": 105.73317302160957,
+ "parcel_file": "data/raw/parcels/random/aligned_iad03_sterling_r2.geojson",
+ "ring_note": "fewer than 20 percent of ring pixels survive the land-cover rule",
+ "s2": {
+  "solar_days_in_window": 228,
+  "days_read": 34,
+  "days_kept": 30,
+  "baselines": [
+   "02.12",
+   "03.00",
+   "04.00",
+   "05.09",
+   "05.10"
+  ],
+  "offsets_by_baseline": {
+   "02.12": 0,
+   "03.00": 0,
+   "04.00": -1000,
+   "05.10": -1000,
+   "05.09": -1000
+  },
+  "metadata_reads": 5,
+  "errors": 0,
+  "bytes": 387320832
+ },
+ "bytes_machine_wide": 439760896,
+ "bytes_total": 105590727,
+ "bytes_method": "nettop, this process only",
+ "seconds_total": 93.5,
+ "finished": "2026-12-04T14:16:34",
+ "read_rule": "one tile per solar day where one tile covers the window; else all tiles mosaicked",
+ "code_commit": "57e2735 (recorded after the run from the runner log; the field was added in ca0a519)"
+}

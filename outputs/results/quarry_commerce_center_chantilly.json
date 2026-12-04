@@ -1,0 +1,6 @@
+{
+ "site_id": "quarry_commerce_center_chantilly",
+ "role": "positive_control",
+ "state": "VA",
+ "status": "failed: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+}

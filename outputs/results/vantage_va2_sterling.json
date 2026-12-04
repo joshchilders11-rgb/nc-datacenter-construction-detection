@@ -1,0 +1,6 @@
+{
+ "site_id": "vantage_va2_sterling",
+ "role": "watch",
+ "state": "VA",
+ "status": "failed: HTTPSConnectionPool(host='<redacted>', port=443): Max retries exceeded with url: /api/stac/v1/search (Caused by NameResolutionError(\"HTTPSConnection(host='<redacted>', port=443): Failed to resolve '<r"
+}

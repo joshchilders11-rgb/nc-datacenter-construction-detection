@@ -1,0 +1,54 @@
+{
+ "site_id": "dcblox_douglas_atlanta_west",
+ "role": "watch",
+ "state": "GA",
+ "county": "Douglas",
+ "status": "ok",
+ "plan": "monthly",
+ "window": [
+  "2017-01-01",
+  "2026-12-04"
+ ],
+ "kept_days": 113,
+ "detection_obs": 113,
+ "thresholds_used": {
+  "ndvi_drop": 0.03834117916490183,
+  "bsi_rise": 0.03068269991289956,
+  "percentile": 95,
+  "n_calibration": 30
+ },
+ "operating_percentile": "95",
+ "cleared": "yes",
+ "reason": "both indices pass, windows overlap",
+ "break_date": "2024-03-15",
+ "window_break": null,
+ "ndvi_step": -0.5883329264622087,
+ "bsi_step": 0.30775118156779946,
+ "ndvi_break": "2024-02-29",
+ "bsi_break": "2024-03-30",
+ "ndvi_window": [
+  "2024-02-15",
+  "2024-03-15"
+ ],
+ "bsi_window": [
+  "2024-02-15",
+  "2024-04-15"
+ ],
+ "first_obs": "2017-02-15",
+ "last_obs": "2026-11-15",
+ "break_window": [
+  "2024-02-15",
+  "2024-03-15"
+ ],
+ "sensitivity": {
+  "90": "yes",
+  "97.5": "yes"
+ },
+ "fragile": false,
+ "s1": {
+  "agreement": "no data",
+  "n_obs": 0
+ },
+ "cleared_ha": null,
+ "detected_at": "2026-12-04T18:08:53"
+}

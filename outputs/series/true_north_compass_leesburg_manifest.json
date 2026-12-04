@@ -1,0 +1,19 @@
+{
+ "site_id": "true_north_compass_leesburg",
+ "plan": null,
+ "read_rule": "one tile per solar day where one tile covers the window; else all tiles mosaicked",
+ "code_commit": "b4b2996",
+ "status": "failed: (\"Connection broken: BrokenPipeError(32, 'Broken pipe')\", BrokenPipeError(32, 'Broken pipe'))",
+ "bytes_prior_runs": 0,
+ "seconds_total": 6358.9,
+ "finished": "2026-12-04T17:09:51",
+ "s2": {
+  "days_read": 0,
+  "days_kept": 0,
+  "baselines": [],
+  "bytes": 0
+ },
+ "bytes_machine_wide": 1355268096,
+ "bytes_total": 1355268096,
+ "bytes_method": "psutil, machine-wide (upper bound)"
+}

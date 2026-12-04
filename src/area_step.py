@@ -26,7 +26,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import imagery  # noqa: E402
 from area import cleared_hectares, cleared_mask  # noqa: E402
-from detect_core import jsonable  # noqa: E402
+from detect_core import jsonable, site_result_files  # noqa: E402
 from run_series import BUDGET_STOP_BYTES, budget_total, load_all_parcels, load_sites, random_rows, site_geometry  # noqa: E402
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -203,7 +203,7 @@ def main(argv):
         print("pixel thresholds not frozen; run --calibrate first", file=sys.stderr)
         return 1
     pt = th["pixel"]["thresholds"][th["pixel"]["operating_percentile"]]
-    for rp in sorted(RESULTS.glob("*.json")):
+    for rp in site_result_files(RESULTS):
         res = json.loads(rp.read_text())
         sid = res["site_id"]
         if a.site and sid not in a.site:

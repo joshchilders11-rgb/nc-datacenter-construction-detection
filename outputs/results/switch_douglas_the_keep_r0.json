@@ -1,0 +1,51 @@
+{
+ "site_id": "switch_douglas_the_keep_r0",
+ "role": "random_control",
+ "state": "GA",
+ "county": "Douglas",
+ "status": "ok",
+ "plan": "monthly",
+ "window": [
+  "2016-06-30",
+  "2018-12-31"
+ ],
+ "kept_days": 25,
+ "detection_obs": 25,
+ "thresholds_used": {
+  "ndvi_drop": 0.03834117916490183,
+  "bsi_rise": 0.03068269991289956,
+  "percentile": 95,
+  "n_calibration": 30
+ },
+ "operating_percentile": "95",
+ "cleared": "no",
+ "reason": "neither index passes its threshold",
+ "break_date": null,
+ "window_break": null,
+ "ndvi_step": 0.01160018281784957,
+ "bsi_step": -0.0230549169751531,
+ "ndvi_break": "2017-06-14",
+ "bsi_break": "2017-06-14",
+ "ndvi_window": [
+  "2017-05-15",
+  "2018-05-15"
+ ],
+ "bsi_window": [
+  "2017-05-15",
+  "2018-05-15"
+ ],
+ "first_obs": "2016-07-15",
+ "last_obs": "2018-12-15",
+ "break_window": null,
+ "sensitivity": {
+  "90": "no",
+  "97.5": "no"
+ },
+ "fragile": false,
+ "s1": {
+  "agreement": "no data",
+  "n_obs": 0
+ },
+ "cleared_ha": null,
+ "detected_at": "2026-12-04T18:08:53"
+}

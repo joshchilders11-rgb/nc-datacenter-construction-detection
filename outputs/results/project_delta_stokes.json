@@ -1,0 +1,51 @@
+{
+ "site_id": "project_delta_stokes",
+ "role": "announced",
+ "state": "NC",
+ "county": "Stokes",
+ "status": "ok",
+ "plan": "monthly",
+ "window": [
+  "2017-01-01",
+  "2026-12-04"
+ ],
+ "kept_days": 114,
+ "detection_obs": 114,
+ "thresholds_used": {
+  "ndvi_drop": 0.03834117916490183,
+  "bsi_rise": 0.03068269991289956,
+  "percentile": 95,
+  "n_calibration": 30
+ },
+ "operating_percentile": "95",
+ "cleared": "no",
+ "reason": "neither index passes its threshold",
+ "break_date": null,
+ "window_break": null,
+ "ndvi_step": 0.058966834811081156,
+ "bsi_step": -0.05186643856903496,
+ "ndvi_break": "2020-02-29",
+ "bsi_break": "2022-06-30",
+ "ndvi_window": [
+  "2019-11-15",
+  "2021-03-15"
+ ],
+ "bsi_window": [
+  "2021-02-15",
+  "2022-12-15"
+ ],
+ "first_obs": "2017-02-15",
+ "last_obs": "2026-12-15",
+ "break_window": null,
+ "sensitivity": {
+  "90": "no",
+  "97.5": "no"
+ },
+ "fragile": false,
+ "s1": {
+  "agreement": "no data",
+  "n_obs": 0
+ },
+ "cleared_ha": null,
+ "detected_at": "2026-12-04T18:08:53"
+}

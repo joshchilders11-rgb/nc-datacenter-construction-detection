@@ -1,0 +1,55 @@
+{
+ "site_id": "microsoft_compass_creek_leesburg",
+ "plan": "all",
+ "read_rule": "one tile per solar day where one tile covers the window; else all tiles mosaicked",
+ "code_commit": "48513d5",
+ "epsg": 32618,
+ "window": [
+  "2018-06-03",
+  "2020-12-03"
+ ],
+ "geobox_shape": [
+  308,
+  222
+ ],
+ "site_pixels": 11511,
+ "ring_pixels": 30305,
+ "ring_pixels_after_landcover": 23833,
+ "lulc_year": 2018,
+ "lulc_items": [
+  "18S-2018"
+ ],
+ "site_area_ha": 126.09684772974168,
+ "analysis_polygon_ha": 114.90783972815228,
+ "ring_area_ha": 302.96186619961463,
+ "parcel_file": "data/raw/parcels/va/microsoft_compass_creek_leesburg.geojson",
+ "s2": {
+  "solar_days_in_window": 211,
+  "days_read": 211,
+  "days_kept": 146,
+  "baselines": [
+   "02.12"
+  ],
+  "offsets_by_baseline": {
+   "02.12": 0
+  },
+  "metadata_reads": 1,
+  "errors": 0,
+  "bytes": 2267480064
+ },
+ "s1": {
+  "orbit_state": "ascending",
+  "days_by_state": {
+   "ascending": 67,
+   "descending": 2
+  },
+  "days_read": 67,
+  "errors": 0,
+  "bytes": 840151040
+ },
+ "bytes_machine_wide": 3165255680,
+ "bytes_total": 34744300,
+ "bytes_method": "nettop, this process only",
+ "seconds_total": 684.8,
+ "finished": "2026-12-04T14:36:35"
+}

@@ -1,0 +1,61 @@
+{
+ "site_id": "microsoft_boyd_farms",
+ "role": "positive_control",
+ "state": "NC",
+ "county": "Catawba",
+ "status": "ok",
+ "plan": "all",
+ "window": [
+  "2022-10-01",
+  "2025-04-01"
+ ],
+ "kept_days": 179,
+ "detection_obs": 179,
+ "thresholds_used": {
+  "ndvi_drop": 0.03834117916490183,
+  "bsi_rise": 0.03068269991289956,
+  "percentile": 95,
+  "n_calibration": 30
+ },
+ "operating_percentile": "95",
+ "cleared": "yes",
+ "reason": "both indices pass, windows overlap",
+ "break_date": "2024-04-17",
+ "window_break": null,
+ "ndvi_step": -0.35655397130031313,
+ "bsi_step": 0.2549051114372155,
+ "ndvi_break": "2024-04-20",
+ "bsi_break": "2024-04-13",
+ "ndvi_window": [
+  "2024-04-15",
+  "2024-04-25"
+ ],
+ "bsi_window": [
+  "2024-04-07",
+  "2024-04-25"
+ ],
+ "first_obs": "2022-10-05",
+ "last_obs": "2025-03-28",
+ "break_window": [
+  "2024-04-15",
+  "2024-04-25"
+ ],
+ "sensitivity": {
+  "90": "yes",
+  "97.5": "yes"
+ },
+ "fragile": false,
+ "s1": {
+  "agreement": "disagree",
+  "n_obs": 62,
+  "vh_step": -1.636541518180046,
+  "vh_break": "2024-05-31",
+  "vh_window": [
+   "2024-05-19",
+   "2024-06-12"
+  ],
+  "orbit_state": "ascending"
+ },
+ "cleared_ha": null,
+ "detected_at": "2026-12-04T18:08:53"
+}

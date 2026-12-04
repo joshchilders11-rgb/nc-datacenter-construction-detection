@@ -1,0 +1,19 @@
+{
+ "site_id": "tract_mooresville",
+ "plan": null,
+ "read_rule": "one tile per solar day where one tile covers the window; else all tiles mosaicked",
+ "code_commit": "b4b2996",
+ "status": "failed: HTTPSConnectionPool(host='<redacted>', port=443): Max retries exceeded with url: /api/stac/v1/search (Caused by NameResolutionError(\"HTTPSConnection(host='<redacted>', port=443): Failed to resolve '<r",
+ "bytes_prior_runs": 0,
+ "seconds_total": 3609.0,
+ "finished": "2026-12-04T17:27:19",
+ "s2": {
+  "days_read": 0,
+  "days_kept": 0,
+  "baselines": [],
+  "bytes": 0
+ },
+ "bytes_machine_wide": 446978048,
+ "bytes_total": 446978048,
+ "bytes_method": "psutil, machine-wide (upper bound)"
+}

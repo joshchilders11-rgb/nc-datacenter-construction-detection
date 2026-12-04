@@ -1,0 +1,60 @@
+{
+ "site_id": "microsoft_arcola_business_park",
+ "plan": "all",
+ "read_rule": "one tile per solar day where one tile covers the window; else all tiles mosaicked",
+ "code_commit": "0546694",
+ "epsg": 32618,
+ "window": [
+  "2019-10-30",
+  "2022-04-30"
+ ],
+ "geobox_shape": [
+  186,
+  158
+ ],
+ "site_pixels": 2388,
+ "ring_pixels": 16833,
+ "ring_pixels_after_landcover": 5902,
+ "lulc_year": 2020,
+ "lulc_items": [
+  "18S-2020"
+ ],
+ "site_area_ha": 26.21757856989595,
+ "analysis_polygon_ha": 23.842572714620072,
+ "ring_area_ha": 168.2597705801049,
+ "parcel_file": "data/raw/parcels/va/microsoft_arcola_business_park.geojson",
+ "s2": {
+  "solar_days_in_window": 211,
+  "days_read": 211,
+  "days_kept": 149,
+  "baselines": [
+   "02.12",
+   "03.00",
+   "04.00",
+   "05.10"
+  ],
+  "offsets_by_baseline": {
+   "02.12": 0,
+   "03.00": 0,
+   "04.00": -1000,
+   "05.10": -1000
+  },
+  "metadata_reads": 4,
+  "errors": 0,
+  "bytes": 1708269568
+ },
+ "s1": {
+  "orbit_state": "ascending",
+  "days_by_state": {
+   "ascending": 69
+  },
+  "days_read": 69,
+  "errors": 0,
+  "bytes": 821560320
+ },
+ "bytes_machine_wide": 2592442368,
+ "bytes_total": 2592442368,
+ "bytes_method": "psutil, machine-wide (upper bound)",
+ "seconds_total": 560.9,
+ "finished": "2026-12-04T14:45:56"
+}

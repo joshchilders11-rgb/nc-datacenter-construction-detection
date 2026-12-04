@@ -1,0 +1,60 @@
+{
+ "site_id": "tract_mooresville_r3",
+ "plan": "monthly",
+ "read_rule": "one tile per solar day where one tile covers the window; else all tiles mosaicked",
+ "code_commit": "b4b2996",
+ "bytes_prior_runs": 0,
+ "epsg": 32617,
+ "window": [
+  "2017-01-01",
+  "2026-12-04"
+ ],
+ "geobox_shape": [
+  281,
+  177
+ ],
+ "site_pixels": 10629,
+ "ring_pixels": 26526,
+ "ring_pixels_after_landcover": 24164,
+ "lulc_year": 2017,
+ "lulc_items": [
+  "17S-2017"
+ ],
+ "site_area_ha": 111.14100103223647,
+ "analysis_polygon_ha": 106.3554405092378,
+ "ring_area_ha": 265.24840056693114,
+ "parcel_file": "data/raw/parcels/random/tract_mooresville_r3.geojson",
+ "s2": {
+  "solar_days_in_window": 952,
+  "days_read": 121,
+  "days_kept": 119,
+  "baselines": [
+   "02.12",
+   "03.00",
+   "04.00",
+   "05.09",
+   "05.10",
+   "05.11",
+   "05.12",
+   "05.13"
+  ],
+  "offsets_by_baseline": {
+   "02.12": 0,
+   "03.00": 0,
+   "04.00": -1000,
+   "05.10": -1000,
+   "05.09": -1000,
+   "05.11": -1000,
+   "05.12": -1000,
+   "05.13": -1000
+  },
+  "metadata_reads": 8,
+  "errors": 0,
+  "bytes": 741685248
+ },
+ "bytes_machine_wide": 861800448,
+ "bytes_total": 223836232,
+ "bytes_method": "nettop, this process only",
+ "seconds_total": 162.1,
+ "finished": "2026-12-04T17:59:14"
+}

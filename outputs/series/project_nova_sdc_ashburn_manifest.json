@@ -1,0 +1,56 @@
+{
+ "site_id": "project_nova_sdc_ashburn",
+ "plan": "all",
+ "read_rule": "one tile per solar day where one tile covers the window; else all tiles mosaicked",
+ "code_commit": "b4b2996",
+ "bytes_prior_runs": 0,
+ "epsg": 32618,
+ "window": [
+  "2018-07-23",
+  "2021-01-23"
+ ],
+ "geobox_shape": [
+  144,
+  183
+ ],
+ "site_pixels": 1699,
+ "ring_pixels": 16143,
+ "ring_pixels_after_landcover": 11494,
+ "lulc_year": 2019,
+ "lulc_items": [
+  "18S-2019"
+ ],
+ "site_area_ha": 20.21103926276968,
+ "analysis_polygon_ha": 16.942905818605297,
+ "ring_area_ha": 161.45053401351717,
+ "parcel_file": "data/raw/parcels/va/project_nova_sdc_ashburn.geojson",
+ "s2": {
+  "solar_days_in_window": 208,
+  "days_read": 208,
+  "days_kept": 139,
+  "baselines": [
+   "02.12"
+  ],
+  "offsets_by_baseline": {
+   "02.12": 0
+  },
+  "metadata_reads": 1,
+  "errors": 0,
+  "bytes": 1408506880
+ },
+ "s1": {
+  "orbit_state": "ascending",
+  "days_by_state": {
+   "ascending": 71,
+   "descending": 2
+  },
+  "days_read": 71,
+  "errors": 0,
+  "bytes": 844549120
+ },
+ "bytes_machine_wide": 2359738368,
+ "bytes_total": 181308195,
+ "bytes_method": "nettop, this process only",
+ "seconds_total": 333.1,
+ "finished": "2026-12-04T15:09:08"
+}

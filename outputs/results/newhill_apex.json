@@ -1,0 +1,58 @@
+{
+ "site_id": "newhill_apex",
+ "role": "negative_control",
+ "state": "NC",
+ "county": "Wake",
+ "status": "ok",
+ "plan": "all",
+ "window": [
+  "2017-01-01",
+  "2026-12-04"
+ ],
+ "kept_days": 325,
+ "detection_obs": 325,
+ "thresholds_used": {
+  "ndvi_drop": 0.03834117916490183,
+  "bsi_rise": 0.03068269991289956,
+  "percentile": 95,
+  "n_calibration": 30
+ },
+ "operating_percentile": "95",
+ "cleared": "uncertain",
+ "reason": "one index passes, the other does not",
+ "break_date": null,
+ "window_break": null,
+ "ndvi_step": -0.017182332932332907,
+ "bsi_step": 0.03690956843303975,
+ "ndvi_break": "2021-02-09",
+ "bsi_break": "2025-09-01",
+ "ndvi_window": [
+  "2017-10-31",
+  "2026-10-29"
+ ],
+ "bsi_window": [
+  "2025-07-28",
+  "2025-09-24"
+ ],
+ "first_obs": "2017-01-29",
+ "last_obs": "2026-12-03",
+ "break_window": null,
+ "sensitivity": {
+  "90": "uncertain",
+  "97.5": "uncertain"
+ },
+ "fragile": false,
+ "s1": {
+  "agreement": "disagree",
+  "n_obs": 264,
+  "vh_step": 0.6814695890373245,
+  "vh_break": "2018-08-08",
+  "vh_window": [
+   "2018-07-21",
+   "2018-08-26"
+  ],
+  "orbit_state": "ascending"
+ },
+ "cleared_ha": null,
+ "detected_at": "2026-12-04T18:08:53"
+}

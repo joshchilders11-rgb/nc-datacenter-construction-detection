@@ -1,0 +1,52 @@
+{
+ "site_id": "amazon_richmond_r2",
+ "plan": "monthly",
+ "read_rule": "one tile per solar day where one tile covers the window; else all tiles mosaicked",
+ "code_commit": "240286d",
+ "bytes_prior_runs": 0,
+ "epsg": 32617,
+ "window": [
+  "2024-04-30",
+  "2026-10-30"
+ ],
+ "geobox_shape": [
+  307,
+  291
+ ],
+ "site_pixels": 16945,
+ "ring_pixels": 32210,
+ "ring_pixels_after_landcover": 28846,
+ "lulc_year": 2023,
+ "lulc_items": [
+  "17S-2023"
+ ],
+ "site_area_ha": 178.8821636673259,
+ "analysis_polygon_ha": 169.38279807505987,
+ "ring_area_ha": 322.15247823732665,
+ "parcel_file": "data/raw/parcels/random/amazon_richmond_r2.geojson",
+ "s2": {
+  "solar_days_in_window": 145,
+  "days_read": 30,
+  "days_kept": 30,
+  "baselines": [
+   "05.10",
+   "05.11",
+   "05.12",
+   "05.13"
+  ],
+  "offsets_by_baseline": {
+   "05.10": -1000,
+   "05.11": -1000,
+   "05.12": -1000,
+   "05.13": -1000
+  },
+  "metadata_reads": 4,
+  "errors": 0,
+  "bytes": 502581248
+ },
+ "bytes_machine_wide": 549181440,
+ "bytes_total": 111241141,
+ "bytes_method": "nettop, this process only",
+ "seconds_total": 113.2,
+ "finished": "2026-12-04T14:37:09"
+}

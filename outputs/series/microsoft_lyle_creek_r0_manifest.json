@@ -1,0 +1,52 @@
+{
+ "site_id": "microsoft_lyle_creek_r0",
+ "plan": "monthly",
+ "read_rule": "one tile per solar day where one tile covers the window; else all tiles mosaicked",
+ "code_commit": "b4b2996",
+ "bytes_prior_runs": 0,
+ "epsg": 32617,
+ "window": [
+  "2022-09-01",
+  "2025-03-31"
+ ],
+ "geobox_shape": [
+  224,
+  205
+ ],
+ "site_pixels": 4952,
+ "ring_pixels": 23213,
+ "ring_pixels_after_landcover": 21611,
+ "lulc_year": 2023,
+ "lulc_items": [
+  "17S-2023"
+ ],
+ "site_area_ha": 54.46179531075288,
+ "analysis_polygon_ha": 49.507481501826554,
+ "ring_area_ha": 232.1358832160915,
+ "parcel_file": "data/raw/parcels/random/microsoft_lyle_creek_r0.geojson",
+ "s2": {
+  "solar_days_in_window": 252,
+  "days_read": 35,
+  "days_kept": 30,
+  "baselines": [
+   "04.00",
+   "05.09",
+   "05.10",
+   "05.11"
+  ],
+  "offsets_by_baseline": {
+   "05.10": -1000,
+   "04.00": -1000,
+   "05.09": -1000,
+   "05.11": -1000
+  },
+  "metadata_reads": 4,
+  "errors": 0,
+  "bytes": 360326144
+ },
+ "bytes_machine_wide": 446884864,
+ "bytes_total": 91410711,
+ "bytes_method": "nettop, this process only",
+ "seconds_total": 62.1,
+ "finished": "2026-12-04T15:09:50"
+}
