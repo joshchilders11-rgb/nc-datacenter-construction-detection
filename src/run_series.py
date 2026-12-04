@@ -56,9 +56,16 @@ def budget_reached(total):
     return total >= BUDGET_STOP_BYTES
 
 
+TOKEN_FIELDS = r"(?i)\b(sig|se|st|sp|sv|sr|skoid|sktid|skt|ske|sks|skv|token)(=|%3D)([^&\s'\"%]+)"
+
+
 def redact(msg):
-    """Drop query strings (signed-URL tokens) from error text before it is written."""
-    return re.sub(r"\?[^\s'\"]*", "?<query removed>", str(msg))
+    """Remove signed-URL tokens from error text before it is written: the whole
+    query string after '?', then any token-like field that survives URL
+    encoding or appears bare."""
+    out = re.sub(r"\?[^\s'\"]*", "?<query removed>", str(msg))
+    out = re.sub(r"%3F[^\s'\"]*", "%3F<query removed>", out, flags=re.I)
+    return re.sub(TOKEN_FIELDS, r"\1\2<redacted>", out)
 
 
 def check_site_rows(rows):

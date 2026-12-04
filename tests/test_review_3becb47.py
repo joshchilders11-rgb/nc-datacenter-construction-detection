@@ -89,3 +89,19 @@ def test_confusion_table_reports_an_all_sites_pass_flag():
     t = validate.confusion_table(pos, [])
     assert t["meets_detection_target"] is True
     assert t["meets_detection_target_all"] is False
+
+
+def test_random_rows_are_validated_too(monkeypatch, tmp_path):
+    rec = tmp_path / "r.json"
+    rec.write_text(json.dumps({"sites": {"a": {"accepted": [{"random_id": "../evil"}]}}}))
+    monkeypatch.setattr(run_series, "RANDOM_RECORD", rec)
+    with pytest.raises(ValueError):
+        run_series.random_rows([{"site_id": "a", "state": "NC", "county": "X", "role": "positive_control", "name": "A", "notes": "",
+                                 "announced_date": "", "rezoning_date": "", "permit_date": "", "groundbreaking_date": "",
+                                 "construction_by_date": "", "operational_date": ""}])
+
+
+def test_redact_also_catches_encoded_or_bare_token_fields():
+    msg = "read https://x.net/b.tif%3Fst%3D1%26sig%3DSECRET1 failed; sig=SECRET2 se=2027"
+    out = run_series.redact(msg)
+    assert "SECRET1" not in out and "SECRET2" not in out
