@@ -105,3 +105,12 @@ def test_redact_also_catches_encoded_or_bare_token_fields():
     msg = "read https://x.net/b.tif%3Fst%3D1%26sig%3DSECRET1 failed; sig=SECRET2 se=2027"
     out = run_series.redact(msg)
     assert "SECRET1" not in out and "SECRET2" not in out
+
+
+def test_redact_handles_double_encoding_long_tokens_and_auth_headers():
+    msg = ("GET https://x.net/c.tif%253Fsig%253DDOUBLEENCODEDSECRET 403; Authorization: Bearer abc.DEF.ghi; "
+           "value=QUJDREVGR0hJSktMTU5PUFFSU1RVVldYWVo0MTIz raw")
+    out = run_series.redact(msg)
+    assert "DOUBLEENCODEDSECRET" not in out and "abc.DEF.ghi" not in out
+    assert "QUJDREVGR0hJSktMTU5PUFFSU1RVVldYWVo0MTIz" not in out
+    assert "c.tif" in out and "403" in out

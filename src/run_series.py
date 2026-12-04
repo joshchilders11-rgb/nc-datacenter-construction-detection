@@ -56,16 +56,29 @@ def budget_reached(total):
     return total >= BUDGET_STOP_BYTES
 
 
-TOKEN_FIELDS = r"(?i)\b(sig|se|st|sp|sv|sr|skoid|sktid|skt|ske|sks|skv|token)(=|%3D)([^&\s'\"%]+)"
+TOKEN_FIELDS = r"(?i)\b(sig|se|st|sp|sv|sr|skoid|sktid|skt|ske|sks|skv|token|signature|authorization|bearer|awsaccesskeyid|x-amz-[a-z-]+)\s*[=:][^;\n]+"
+LONG_RUN = r"[A-Za-z0-9%+_\-]{24,}"  # token-like runs; '/' and '.' excluded so host and path survive
 
 
 def redact(msg):
-    """Remove signed-URL tokens from error text before it is written: the whole
-    query string after '?', then any token-like field that survives URL
-    encoding or appears bare."""
-    out = re.sub(r"\?[^\s'\"]*", "?<query removed>", str(msg))
-    out = re.sub(r"%3F[^\s'\"]*", "%3F<query removed>", out, flags=re.I)
-    return re.sub(TOKEN_FIELDS, r"\1\2<redacted>", out)
+    """Error text that is safe to write: URLs keep scheme, host and path only
+    (query and fragment dropped by structure after repeated percent-decoding),
+    then any credential-like field and any long token-like run are removed."""
+    from urllib.parse import unquote, urlsplit, urlunsplit
+    text = str(msg)
+    for _ in range(5):
+        decoded = unquote(text)
+        if decoded == text:
+            break
+        text = decoded
+
+    def strip_url(m):
+        u = urlsplit(m.group(0))
+        return urlunsplit((u.scheme, u.netloc, u.path, "", "")) + ("?<query removed>" if u.query or u.fragment else "")
+
+    text = re.sub(r"https?://[^\s'\"<>]+", strip_url, text)
+    text = re.sub(TOKEN_FIELDS, lambda m: m.group(1) + "=<redacted>", text)
+    return re.sub(LONG_RUN, "<redacted>", text)
 
 
 def check_site_rows(rows):
