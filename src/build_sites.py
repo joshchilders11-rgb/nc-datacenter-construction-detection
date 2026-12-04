@@ -10,7 +10,7 @@ Output
 
 Every value still comes from the record named in source_url. This script only
 adds the controlled columns (state, status, role, status_detail,
-operational_date), applies the Catawba parcel findings of 2026-12-03, and
+construction_by_date, operational_date), applies the Catawba parcel findings of 2026-12-03, and
 removes one individual's name that the draft carried from a rezoning record
 (parcel owner names stay out of the repo).
 """
@@ -47,8 +47,8 @@ NC_STATUS_ROLE = {
     "dcblox_highpoint": ("unknown", "not_analyzable"),
     "project_delta_stokes": ("rezoned", "announced"),
     "apple_maiden": ("operating", "not_analyzable"),
-    "microsoft_boyd_farms": ("under construction", "not_analyzable"),
-    "microsoft_lyle_creek": ("under construction", "not_analyzable"),
+    "microsoft_boyd_farms": ("under construction", "positive_control"),
+    "microsoft_lyle_creek": ("under construction", "positive_control"),
     "digipowerx_hildebran": ("unknown", "not_analyzable"),
     "microsoft_person": ("announced", "not_analyzable"),
     "google_lenoir": ("operating", "not_analyzable"),
@@ -65,9 +65,36 @@ NC_STATUS_ROLE = {
 
 # Field replacements applied to the draft rows. Each one names its reason.
 NC_OVERRIDES = {
-    # The draft copied the landowner's name from the Vance County minutes.
-    # Project rule: parcel owner names stay out of the repo.
+    # The draft copied individuals' names from rezoning records (the Vance
+    # County landowner; the Forsyth County petitioners). Project rule: parcel
+    # owner and petitioner names of individuals stay out of the repo. Company
+    # names stay.
     "natelli_vance": {"developer": "Natelli Holdings, LLC (applicant)"},
+    # Parcels fixed on 2026-12-03 from the NC OneMap parcel layer (owner
+    # MICROSOFT CORPORATION, a company) cross-checked to the Catawba County
+    # Basemap layer, with the Maiden road-closure resolutions and the Conover
+    # rezoning ordinance tying the parcels to the projects. Log:
+    # docs/site_search_2026-12-03/catawba_parcels.md
+    "microsoft_boyd_farms": {
+        "location_as_given": "'off Zeb Haynes Road in Maiden, North Carolina' (Microsoft); assessor site address 1250 OLD MAIDEN RD, PIN 363707699340, 296.02 GIS acres, Plat 86-21, Deed Book/Page 3829/1469 (NC OneMap parcels, Catawba County); 1260 Old Maiden Rd is a listing address only",
+        "location_confidence": "parcel",
+        "geometry_used": "to build: NC OneMap parcels PARNO 363707699340 (296.02 gisacres) plus adjoining 363711762766 (0.85) and 363711669790 (2.64), Catawba County, cross-checked to the county Basemap FeatureServer layer 2",
+        "analyzable": "yes",
+        "source_type": "developer construction-update page (date); NC OneMap and Catawba County parcel layers (location); Town of Maiden minutes 2023-10-10 and 2023-11-14 (road closure as 'the primary entrance for the Microsoft project')",
+        "notes": "Positive control. Construction start 2024-04-01 is Microsoft's own statement, not a permit. Parcel ownership plus the Maiden road-closure resolutions (Res. #06-2024 intent, Res. #08-2024 order closing Old Maiden Road) tie the parcel to the project; the parcel intersects the Maiden city limit and ETJ. No rezoning found. Log: docs/site_search_2026-12-03/catawba_parcels.md and docs/site_search_2026-12-02/catawba_west.md",
+    },
+    "microsoft_lyle_creek": {
+        "location_as_given": "'along NC HWY 16 ... behind the Smithfield development', '220 +/- acres' (City of Conover Developments page); assessor site address 1723 N NC 16 HWY, PIN 374207698666, 221.01 GIS acres, Plat 86-24, Deed Book/Page 3829/1464 (NC OneMap parcels); 1521 N NC 16 Hwy is a listing address only",
+        "location_confidence": "parcel",
+        "geometry_used": "to build: NC OneMap parcel PARNO 374207698666 (221.01 gisacres), Catawba County, cross-checked to the county Basemap FeatureServer layer 2; inside the Conover city limit polygon",
+        "analyzable": "yes",
+        "rezoning_date": "2022-10-03",
+        "source_type": "developer construction-update page (date); NC OneMap and Catawba County parcel layers (location); Conover Council Action Report 2022-10-03, Ordinance 35-22 (rezoning of the tracts including PIN 374207698666 to M-1-CD)",
+        "notes": "Positive control. Construction start March 2024 is Microsoft's own statement, not a permit. The Conover action report of 2022-10-03 names PIN 374207698666 among the rezoned tracts but does not name the applicant; four other PINs in that ordinance no longer exist in OneMap (recombination inferred, not recorded). Log: docs/site_search_2026-12-03/catawba_parcels.md and docs/site_search_2026-12-02/catawba_west.md",
+    },
+    "ironspur_forsyth": {
+        "developer": "petitioners: Wall Family of North Carolina, LLC and four individual landowners named in docket F-1669 (names withheld here); Drox Group named only in news"
+    },
 }
 
 
@@ -87,6 +114,7 @@ def build():
         out["status"] = status
         out["role"] = role
         out["operational_date"] = ""
+        out["construction_by_date"] = ""
         out.update(NC_OVERRIDES.get(sid, {}))
         rows.append(out)
 

@@ -8,6 +8,7 @@ planted faults, so every check here has been shown to fail.
 import datetime as dt
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 REQUIRED_COLUMNS = [
     "site_id",
@@ -21,6 +22,7 @@ REQUIRED_COLUMNS = [
     "announced_date",
     "rezoning_date",
     "groundbreaking_date",
+    "construction_by_date",
     "operational_date",
     "source_url",
     "source_type",
@@ -31,7 +33,7 @@ REQUIRED_COLUMNS = [
     "notes",
 ]
 
-DATE_COLUMNS = ["announced_date", "rezoning_date", "groundbreaking_date", "operational_date"]
+DATE_COLUMNS = ["announced_date", "rezoning_date", "groundbreaking_date", "construction_by_date", "operational_date"]
 
 CONFIDENCE_VALUES = {"parcel", "address", "town", "county"}
 STATE_VALUES = {"NC", "VA", "SC", "GA"}
@@ -72,15 +74,27 @@ def parse_partial_date(text):
     raise ValueError(f"not YYYY, YYYY-MM or YYYY-MM-DD: {text!r}")
 
 
+def is_url(text):
+    """True for an http(s) URL with a host and no whitespace or control characters."""
+    if not text or any(ch.isspace() or ord(ch) < 32 for ch in text):
+        return False
+    parts = urlsplit(text)
+    return parts.scheme in {"http", "https"} and bool(parts.netloc)
+
+
 def check_rows(rows, today=None):
     today = today or dt.date.today()
     problems = []
     if not rows:
         return ["table has no rows"]
-    header = list(rows[0].keys())
-    for c in REQUIRED_COLUMNS:
-        if c not in header:
-            problems.append(f"missing column: {c}")
+    # Every row must carry every required column (csv.DictReader fills short
+    # rows with None and long rows with a restkey, so check each row, not the header).
+    for i, r in enumerate(rows):
+        missing = [c for c in REQUIRED_COLUMNS if c not in r or r[c] is None]
+        if missing:
+            problems.append(f"row {i} ({r.get('site_id')}): missing column(s): {missing}")
+        if None in r:
+            problems.append(f"row {i} ({r.get('site_id')}): more cells than columns")
     if problems:
         return problems
 
@@ -112,11 +126,16 @@ def check_rows(rows, today=None):
             problems.append(f"{sid}: role not allowed: {r['role']!r}")
         if r["status"] not in STATUS_VALUES:
             problems.append(f"{sid}: status not allowed: {r['status']!r}")
-        if r["role"] == "positive_control" and (not r["groundbreaking_date"] or r["analyzable"] != "yes"):
-            problems.append(f"{sid}: positive_control needs a groundbreaking_date and analyzable=yes")
+        # A positive control needs a construction date from a record: either the
+        # start date (groundbreaking_date) or a dated upper bound, a record that
+        # says construction was under way by that date (construction_by_date).
+        if r["role"] == "positive_control" and (
+            not (r["groundbreaking_date"] or r["construction_by_date"]) or r["analyzable"] != "yes"
+        ):
+            problems.append(f"{sid}: positive_control needs a groundbreaking_date or construction_by_date, and analyzable=yes")
         # Every analyzable row and every control needs a primary record. A blank
         # URL is allowed only for a not_analyzable row (a lead with no record opened).
-        if not r["source_url"].startswith("http") and not (r["source_url"] == "" and r["role"] == "not_analyzable"):
+        if not is_url(r["source_url"]) and not (r["source_url"] == "" and r["role"] == "not_analyzable"):
             problems.append(f"{sid}: source_url is not a URL")
         if any("\u2014" in v for v in r.values()):
             problems.append(f"{sid}: em dash in a cell")

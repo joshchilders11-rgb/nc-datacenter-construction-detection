@@ -53,7 +53,7 @@ def test_site_ids_unique_and_snake_case():
     assert not bad, f"site_id not lowercase snake_case: {bad}"
 
 
-@pytest.mark.parametrize("column", ["announced_date", "rezoning_date", "groundbreaking_date", "operational_date"])
+@pytest.mark.parametrize("column", ["announced_date", "rezoning_date", "groundbreaking_date", "construction_by_date", "operational_date"])
 def test_dates_are_blank_or_valid_iso(column):
     """Catches a typo like 2025-13-01 or a month name copied from a record."""
     rows = load()
@@ -71,7 +71,7 @@ def test_dates_not_in_the_future():
     today = dt.date.today()
     bad = []
     for r in rows:
-        for c in ("announced_date", "rezoning_date", "groundbreaking_date", "operational_date"):
+        for c in ("announced_date", "rezoning_date", "groundbreaking_date", "construction_by_date", "operational_date"):
             d = parse_partial_date(r[c])
             if d is not None and d > today:
                 bad.append((r["site_id"], c, r[c]))
@@ -126,9 +126,16 @@ def test_positive_controls_have_a_construction_date_and_are_analyzable():
         r["site_id"]
         for r in rows
         if r["role"] == "positive_control"
-        and (not r["groundbreaking_date"] or r["analyzable"] != "yes")
+        and (not (r["groundbreaking_date"] or r["construction_by_date"]) or r["analyzable"] != "yes")
     ]
-    assert not bad, f"positive controls missing a groundbreaking_date or not analyzable: {bad}"
+    assert not bad, f"positive controls missing a construction date or not analyzable: {bad}"
+
+
+def test_control_positive_control_without_any_construction_date_is_caught():
+    problems = check_rows(_with({"role": "positive_control", "groundbreaking_date": "", "construction_by_date": ""}))
+    assert any("positive_control" in p for p in problems)
+    # a dated upper bound alone is enough
+    assert not any("positive_control" in p for p in check_rows(_with({"role": "positive_control", "groundbreaking_date": "", "construction_by_date": "2020-01-03"})))
 
 
 def test_every_analyzable_row_and_control_has_a_source_url():
@@ -140,6 +147,28 @@ def test_every_analyzable_row_and_control_has_a_source_url():
         if not r["source_url"].startswith("http") and not (r["source_url"] == "" and r["role"] == "not_analyzable")
     ]
     assert not bad, f"rows without a source_url: {bad}"
+
+
+def test_control_short_row_is_caught():
+    """csv.DictReader fills a short row with None; the check must not skip it."""
+    rows = load()
+    rows[-1] = {**rows[-1], "notes": None}
+    problems = check_rows(rows)
+    assert any("missing column" in p for p in problems)
+
+
+def test_control_url_without_host_is_caught():
+    problems = check_rows(_with({"source_url": "http://"}))
+    assert any("source_url" in p for p in problems)
+    problems = check_rows(_with({"source_url": "https://example.org/a b"}))
+    assert any("source_url" in p for p in problems)
+
+
+def test_no_individual_names_in_known_rows():
+    """The two rows that carried individuals' names in the draft must not carry them now."""
+    rows = {r["site_id"]: r for r in load()}
+    for sid, fragment in [("natelli_vance", "Galloway"), ("ironspur_forsyth", "Serber")]:
+        assert fragment not in " ".join(rows[sid].values()), sid
 
 
 def test_control_blank_url_on_control_is_caught():

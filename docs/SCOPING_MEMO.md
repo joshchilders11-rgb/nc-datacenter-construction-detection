@@ -168,6 +168,8 @@ These numbers are fixed now and will not be changed after results are seen. If r
 
 **Correct detection on a positive control.** All of: the site is reported `cleared: yes`; the estimated break date is within 92 days (three months) of the sourced construction-start or groundbreaking date; and, where a NAIP flight exists within 18 months after that date, the cleared area is within 25 percent of the area digitized from that NAIP image. A site reported `uncertain` counts as a miss. A site with no post-clearing NAIP within 18 months is scored on the date rule only, and the README says which sites those are.
 
+Date precision, because the records differ: where the record gives a day (Amazon Richmond, Microsoft Boyd Farms, DC BLOX Greenville), the 92-day rule applies as written and the site enters the date-error table. Where the record gives only a month (Microsoft Lyle Creek, March 2024), the 92 days run from the first and last day of that month. Where the record gives only a year (Meta Stanton Springs, 2018) or only a bound, a date by which construction was under way (Iron Mountain VA-2 by 2020-01-03; Switch by 2017-12-31), the detection counts if the break date falls inside that year, or inside the 12 months before the bound, plus 92 days on each side; these sites do not enter the date-error table. The README lists which rule each site was scored under.
+
 **False alarm on a negative control.** The site is reported `cleared: yes`. Negative controls are the withdrawn or denied North Carolina sites (Tract Mooresville, New Hill Apex, Tarboro NetZero, Iron Spur Forsyth if its parcels can be fixed) and the random matched parcels. An `uncertain` on a negative control is not a false alarm but is counted and reported.
 
 **Targets.**
