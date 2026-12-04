@@ -92,3 +92,14 @@ def test_time_window_treats_a_random_matched_parcel_like_its_control():
     row = {"role": "random_control", "groundbreaking_date": "2021-04-01", "construction_by_date": "", "permit_date": ""}
     start, end = time_window(row, today=dt.date(2026, 12, 4))
     assert (start, end) == (dt.date(2019, 10, 1), dt.date(2022, 4, 1))
+
+
+def test_group_key_monthly_quarterly_and_unknown():
+    import datetime as dt
+    import pytest
+    from run_series import group_key
+    d = dt.date(2021, 8, 9)
+    assert group_key(d, "monthly") == (2021, 8)
+    assert group_key(d, "quarterly") == (2021, 2)
+    with pytest.raises(ValueError):
+        group_key(d, "weekly")

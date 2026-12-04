@@ -17,3 +17,20 @@ def test_post_season_is_the_first_full_may_to_september_after_the_window():
     assert pre_post_seasons(dt.date(2021, 3, 1), dt.date(2021, 4, 1))[1] == 2021   # ends before May: 2021 season is whole
     assert pre_post_seasons(dt.date(2021, 3, 1), dt.date(2021, 6, 1))[1] == 2022   # ends inside the season
     assert pre_post_seasons(dt.date(2021, 3, 1), dt.date(2021, 11, 1))[1] == 2022
+
+
+def test_season_days_stops_after_max_tried_gate_reads(monkeypatch):
+    """Written after the cap was added (not watched red first)."""
+    import datetime as dt
+    from types import SimpleNamespace
+    import area_step, imagery
+    days = {dt.date(2021, 5, 1) + dt.timedelta(days=5 * k): [SimpleNamespace(properties={"eo:cloud_cover": float(k)})]
+            for k in range(30)}
+    monkeypatch.setattr(imagery, "s2_search", lambda *a, **k: days)
+    calls = []
+    def fake_gate(items, gbox, m1, m2):
+        calls.append(1)
+        return None, 0.0, 0.0  # never passes the gate
+    monkeypatch.setattr(imagery, "s2_gate", fake_gate)
+    out, tried = area_step.season_days(2021, None, None, None, max_days=4, max_tried=7)
+    assert out == [] and tried == 7 and len(calls) == 7

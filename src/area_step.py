@@ -27,7 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import imagery  # noqa: E402
 from area import cleared_hectares, cleared_mask  # noqa: E402
 from detect_core import jsonable  # noqa: E402
-from run_series import load_all_parcels, load_sites, random_rows, site_geometry  # noqa: E402
+from run_series import BUDGET_STOP_BYTES, budget_total, load_all_parcels, load_sites, random_rows, site_geometry  # noqa: E402
 
 PROJECT = Path(__file__).resolve().parents[1]
 SERIES = PROJECT / "outputs" / "series"
@@ -38,6 +38,7 @@ SEASON = (5, 9)
 MIN_DAYS = 3
 MAX_DAYS = 4
 PIXEL_PERCENTILES = (95, 90, 97.5)
+MAX_TRIED = 12  # SCL-only gate reads per season, at most
 
 
 def season_bounds(year):
@@ -54,7 +55,7 @@ def pre_post_seasons(window_start, window_end):
 SITE_VALID_MIN = 0.8
 
 
-def season_days(year, cat, gbox, site_mask, max_days=MAX_DAYS):
+def season_days(year, cat, gbox, site_mask, max_days=MAX_DAYS, max_tried=MAX_TRIED):
     """Candidate days for one growing season, found in the catalog directly (the
     season may lie outside the site's series window), gated on the SCL band
     only: at least SITE_VALID_MIN of the analysis polygon valid. Days are tried
@@ -64,8 +65,8 @@ def season_days(year, cat, gbox, site_mask, max_days=MAX_DAYS):
     ordered = sorted(found.items(), key=lambda di: np.mean([i.properties["eo:cloud_cover"] for i in di[1]]))
     out, tried = [], 0
     for day, items in ordered:
-        if len({i.properties["s2:processing_baseline"] for i in items}) > 1:
-            pass  # handled by common_offsets at read time; the gate does not need the offset
+        if tried >= max_tried:
+            break
         try:
             valid, site_share, _ = imagery.s2_gate(items, gbox, site_mask, site_mask)
         except Exception:
@@ -108,6 +109,10 @@ def composites_for(site_id, row, parcels, cat, window):
         out[f"{tag}_dates"] = [d.isoformat() for d, _ in days[:used]]
         comps[tag] = (ndvi, bsi)
     out["bytes"] = int(total_bytes)
+    # the budget sums every *_manifest.json in outputs/series, so composite reads count too
+    (SERIES / f"{site_id}__area_manifest.json").write_text(json.dumps(
+        {"site_id": f"{site_id}__area", "kind": "area_step composites", "bytes_total": int(total_bytes),
+         "window": window, "finished": dt.datetime.now().isoformat(timespec="seconds")}, indent=1))
     return out, comps, site_mask
 
 
@@ -151,6 +156,9 @@ def main(argv):
             if not win:
                 skipped.append({"random_id": rid, "why": "no fitted window"})
                 continue
+            if budget_total() > BUDGET_STOP_BYTES:
+                skipped.append({"random_id": rid, "why": "streamed-read budget reached (memo Section 8)"})
+                continue
             info, comps, mask = composites_for(rid, by_id[rid], parcels, cat, win)
             if comps.get("pre") is None or comps.get("post") is None:
                 skipped.append({"random_id": rid, "why": info.get("pre_note") or info.get("post_note")})
@@ -189,6 +197,8 @@ def main(argv):
         win = res.get("break_window") or res.get("ndvi_window")
         if not win:
             res["area"] = {"note": "no break window to anchor the composites"}
+        elif budget_total() > BUDGET_STOP_BYTES:
+            res["area"] = {"note": "not computed: streamed-read budget reached (memo Section 8)"}
         else:
             info, comps, mask = composites_for(sid, by_id[sid], parcels, cat, win)
             if comps.get("pre") is None or comps.get("post") is None:

@@ -20,6 +20,7 @@ import requests
 from odc.geo.geobox import GeoBox
 from odc.geo.geom import BoundingBox
 from rasterio import features
+from shapely.geometry import box, shape
 
 from geometry import ring_landcover_keep
 from s2_harmonize import common_offsets, needs_offset, offsets_from_product_metadata, to_reflectance
@@ -95,6 +96,24 @@ def group_by_day(items):
     return dict(sorted(days.items()))
 
 
+def prefer_single_tile(items_day, window):
+    """Read-efficiency rule (memo Section 8, read plan item 8). When more than one
+    tile of a solar day each covers the whole window on its own, keep only the
+    least cloudy one (adjacent MGRS tiles carry the same acquisition in their
+    overlap, so the second read adds bytes, not information). When no single
+    tile covers the window, every tile is kept and odc-stac mosaics them."""
+    if len(items_day) < 2:
+        return list(items_day)
+    covering = [i for i in items_day if shape(i.geometry).covers(window)]
+    if not covering:
+        return list(items_day)
+    return [min(covering, key=lambda i: i.properties.get("eo:cloud_cover", 100.0))]
+
+
+def window4326(gbox):
+    return box(*bbox4326(gbox))
+
+
 def s2_search(cat, gbox, start, end, max_cloud=MAX_ITEM_CLOUD):
     items = cat.search(collections=["sentinel-2-l2a"], bbox=bbox4326(gbox), datetime=f"{start}/{end}",
                        query={"eo:cloud_cover": {"lt": max_cloud}}).item_collection()
@@ -140,6 +159,7 @@ def _load(items, bands, gbox, dtype, resampling="nearest"):
 
 def s2_gate(items_day, gbox, site_mask, ring_mask):
     """Read SCL only and return the valid shares; the four bands are read only if both pass."""
+    items_day = prefer_single_tile(items_day, window4326(gbox))
     ds = _load(items_day, ["SCL"], gbox, "uint8")
     valid = scl_valid_mask(ds.SCL.values)
     site_share = float((valid & site_mask).sum() / max(site_mask.sum(), 1))
@@ -151,6 +171,7 @@ def s2_observation(items_day, gbox, site_mask, ring_mask, offsets: OffsetCache):
     """One solar day: SCL gate, then reflectance with the baseline offset, indices and polygon medians."""
     t0 = time.time()
     b0 = received_bytes()
+    items_day = prefer_single_tile(items_day, window4326(gbox))
     valid, site_share, ring_share = s2_gate(items_day, gbox, site_mask, ring_mask)
     rec = {"date": solar_day(items_day[0]).isoformat(), "item_ids": ";".join(i.id for i in items_day),
            "n_items": len(items_day), "site_valid_share": site_share, "ring_valid_share": ring_share,
@@ -244,6 +265,7 @@ def season_composite(cat, gbox, days, offsets: OffsetCache, max_days=6):
     b0 = received_bytes()
     ndvi_stack, bsi_stack, used = [], [], 0
     for d, items in days[:max_days]:
+        items = prefer_single_tile(items, window4326(gbox))
         by_baseline = {}
         for it in items:
             b = it.properties["s2:processing_baseline"]

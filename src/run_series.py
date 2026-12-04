@@ -113,6 +113,15 @@ def site_geometry(row, parcels):
     return epsg, site, poly, ring
 
 
+def group_key(d, plan):
+    """Calendar bucket of a solar day for the clearest-day plans."""
+    if plan == "monthly":
+        return (d.year, d.month)
+    if plan == "quarterly":
+        return (d.year, (d.month - 1) // 3)
+    raise ValueError(f"unknown plan {plan!r}")
+
+
 def plan_for(row):
     return "all" if row["role"] in ("positive_control", "negative_control") else "monthly"
 
@@ -159,7 +168,7 @@ def run_site(row, parcels, cat, do_s1=True, plan=None):
     else:
         by_month = {}
         for d, items in days.items():
-            key = (d.year, d.month) if plan == "monthly" else (d.year, (d.month - 1) // 3)
+            key = group_key(d, plan)
             by_month.setdefault(key, []).append((d, items))
         candidates = []
         for key in sorted(by_month):

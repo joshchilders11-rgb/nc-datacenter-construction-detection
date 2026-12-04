@@ -103,3 +103,21 @@ def test_s1_agreement_disagrees_when_vh_rises_even_if_the_window_overlaps():
     vh = -0.2 + 1.5 * (d >= d[30]) + rng.normal(0, 0.2, 60)   # a rise, not the drop clearing gives
     out = s1_agreement(d, vh, (d[28], d[32]))
     assert out["agreement"] == "disagree" and out["vh_step"] > 1.0
+
+
+def test_detection_series_quarterly_takes_one_median_per_quarter():
+    import numpy as np
+    from detect_core import detection_series
+    dates = np.array(["2020-01-05", "2020-02-20", "2020-03-10", "2020-05-01"], dtype="datetime64[D]")
+    vals = np.array([0.1, 0.5, 0.3, 0.9])
+    d, v = detection_series(dates, vals, "quarterly")
+    assert v.tolist() == [0.3, 0.9]
+    assert d.size == 2
+
+
+def test_detection_series_rejects_an_unknown_plan():
+    import numpy as np
+    import pytest
+    from detect_core import detection_series
+    with pytest.raises(ValueError):
+        detection_series(np.array(["2020-01-05"], dtype="datetime64[D]"), np.array([0.1]), "weekly")

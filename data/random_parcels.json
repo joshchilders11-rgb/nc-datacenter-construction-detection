@@ -1,0 +1,1349 @@
+{
+ "rules": {
+  "n_per_site": 4,
+  "seed": 20261204,
+  "area_factor": 2.0,
+  "acreage_screen_factors": [
+   0.4,
+   2.5
+  ],
+  "min_distance_m": 600,
+  "land_cover": "io-lulc-annual-v02 dominant class, year before the event, nodata ignored",
+  "halves": "first two accepted = calibration, next two = evaluation",
+  "no_reuse": "a parcel drawn for one control site is excluded (with the 600 m rule) for later sites in the same state; sites are processed in site-table order",
+  "max_ids_examined_per_site": 120000
+ },
+ "sites": {
+  "amazon_richmond": {
+   "site_id": "amazon_richmond",
+   "status": "ok",
+   "state": "NC",
+   "county": "Richmond",
+   "layer": "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/1",
+   "where": "cntyname='Richmond'",
+   "ids_in_layer": 32625,
+   "ids_fetched": "2026-12-04T13:17:50",
+   "seed": 20261204,
+   "site_area_ha": 283.902,
+   "site_lulc_class": 2,
+   "lulc_year": 2023,
+   "epsg": 32617,
+   "counters": {
+    "examined": 6000,
+    "null_acreage": 0,
+    "passed_acreage_screen": 19,
+    "land_cover_reads": 4
+   },
+   "rejected_by_reason": {
+    "area": 4
+   },
+   "accepted": [
+    {
+     "random_id": "amazon_richmond_r0",
+     "parcel_id": "736900232873",
+     "oid": 24914352,
+     "county_acres": 1109.055,
+     "area_ha": 448.687,
+     "lulc_class": 2,
+     "half": "calibration",
+     "centroid_lonlat": [
+      -79.79245,
+      34.82966
+     ]
+    },
+    {
+     "random_id": "amazon_richmond_r1",
+     "parcel_id": "840300454417",
+     "oid": 24926879,
+     "county_acres": 365.85,
+     "area_ha": 148.024,
+     "lulc_class": 2,
+     "half": "calibration",
+     "centroid_lonlat": [
+      -79.6528,
+      34.94572
+     ]
+    },
+    {
+     "random_id": "amazon_richmond_r2",
+     "parcel_id": "842300079212",
+     "oid": 24922389,
+     "county_acres": 442.1,
+     "area_ha": 178.882,
+     "lulc_class": 2,
+     "half": "evaluation",
+     "centroid_lonlat": [
+      -79.59842,
+      34.95014
+     ]
+    },
+    {
+     "random_id": "amazon_richmond_r3",
+     "parcel_id": "745600148361",
+     "oid": 24929103,
+     "county_acres": 612.31,
+     "area_ha": 247.725,
+     "lulc_class": 2,
+     "half": "evaluation",
+     "centroid_lonlat": [
+      -79.83003,
+      35.02529
+     ]
+    }
+   ],
+   "bytes": 1224910,
+   "requests": 6,
+   "finished": "2026-12-04T13:21:39"
+  },
+  "newhill_apex": {
+   "site_id": "newhill_apex",
+   "status": "ok",
+   "state": "NC",
+   "county": "Wake",
+   "layer": "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/1",
+   "where": "cntyname='Wake'",
+   "ids_in_layer": 435379,
+   "ids_fetched": "2026-12-04T13:17:59",
+   "seed": 20261204,
+   "site_area_ha": 75.915,
+   "site_lulc_class": 11,
+   "lulc_year": 2017,
+   "epsg": 32617,
+   "counters": {
+    "examined": 74000,
+    "null_acreage": 0,
+    "passed_acreage_screen": 70,
+    "land_cover_reads": 34
+   },
+   "rejected_by_reason": {
+    "area": 31,
+    "land_cover": 30,
+    "distance": 2
+   },
+   "accepted": [
+    {
+     "random_id": "newhill_apex_r0",
+     "parcel_id": "1775463364",
+     "oid": 33597457,
+     "county_acres": 110.64851306,
+     "area_ha": 44.81,
+     "lulc_class": 11,
+     "half": "calibration",
+     "centroid_lonlat": [
+      -78.41081,
+      35.82694
+     ]
+    },
+    {
+     "random_id": "newhill_apex_r1",
+     "parcel_id": "0761887110",
+     "oid": 33464609,
+     "county_acres": 164.77767169,
+     "area_ha": 66.71,
+     "lulc_class": 11,
+     "half": "calibration",
+     "centroid_lonlat": [
+      -78.76802,
+      35.72298
+     ]
+    },
+    {
+     "random_id": "newhill_apex_r2",
+     "parcel_id": "1756904816",
+     "oid": 33670996,
+     "county_acres": 149.56513701,
+     "area_ha": 60.566,
+     "lulc_class": 11,
+     "half": "evaluation",
+     "centroid_lonlat": [
+      -78.46216,
+      35.8394
+     ]
+    },
+    {
+     "random_id": "newhill_apex_r3",
+     "parcel_id": "1606378513",
+     "oid": 33656021,
+     "county_acres": 139.64022766,
+     "area_ha": 56.541,
+     "lulc_class": 11,
+     "half": "evaluation",
+     "centroid_lonlat": [
+      -78.6503,
+      35.5828
+     ]
+    }
+   ],
+   "bytes": 6279111,
+   "requests": 69,
+   "finished": "2026-12-04T13:22:09"
+  },
+  "tarboro_netzero": {
+   "site_id": "tarboro_netzero",
+   "status": "no site geometry"
+  },
+  "ironspur_forsyth": {
+   "site_id": "ironspur_forsyth",
+   "status": "no site geometry"
+  },
+  "microsoft_boyd_farms": {
+   "site_id": "microsoft_boyd_farms",
+   "status": "ok",
+   "state": "NC",
+   "county": "Catawba",
+   "layer": "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/1",
+   "where": "cntyname='Catawba'",
+   "ids_in_layer": 93505,
+   "ids_fetched": "2026-12-04T13:18:18",
+   "seed": 20261204,
+   "site_area_ha": 121.137,
+   "site_lulc_class": 2,
+   "lulc_year": 2023,
+   "epsg": 32617,
+   "counters": {
+    "examined": 8000,
+    "null_acreage": 0,
+    "passed_acreage_screen": 9,
+    "land_cover_reads": 5
+   },
+   "rejected_by_reason": {
+    "land_cover": 1,
+    "area": 1
+   },
+   "accepted": [
+    {
+     "random_id": "microsoft_boyd_farms_r0",
+     "parcel_id": "379101379014",
+     "oid": 30408862,
+     "county_acres": 153.44,
+     "area_ha": 62.06,
+     "lulc_class": 2,
+     "half": "calibration",
+     "centroid_lonlat": [
+      -81.04212,
+      35.70385
+     ]
+    },
+    {
+     "random_id": "microsoft_boyd_farms_r1",
+     "parcel_id": "278003332747",
+     "oid": 30378005,
+     "county_acres": 189.05,
+     "area_ha": 76.465,
+     "lulc_class": 2,
+     "half": "calibration",
+     "centroid_lonlat": [
+      -81.41254,
+      35.65921
+     ]
+    },
+    {
+     "random_id": "microsoft_boyd_farms_r2",
+     "parcel_id": "268803340156",
+     "oid": 30440844,
+     "county_acres": 152.78,
+     "area_ha": 61.795,
+     "lulc_class": 2,
+     "half": "evaluation",
+     "centroid_lonlat": [
+      -81.4117,
+      35.60602
+     ]
+    },
+    {
+     "random_id": "microsoft_boyd_farms_r3",
+     "parcel_id": "377201362043",
+     "oid": 30457942,
+     "county_acres": 256.7,
+     "area_ha": 103.82,
+     "lulc_class": 2,
+     "half": "evaluation",
+     "centroid_lonlat": [
+      -81.11118,
+      35.72745
+     ]
+    }
+   ],
+   "bytes": 809998,
+   "requests": 8,
+   "finished": "2026-12-04T13:22:14"
+  },
+  "microsoft_lyle_creek": {
+   "site_id": "microsoft_lyle_creek",
+   "status": "ok",
+   "state": "NC",
+   "county": "Catawba",
+   "layer": "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/1",
+   "where": "cntyname='Catawba'",
+   "ids_in_layer": 93505,
+   "ids_fetched": "2026-12-04T13:18:18",
+   "seed": 20261204,
+   "site_area_ha": 89.385,
+   "site_lulc_class": 2,
+   "lulc_year": 2023,
+   "epsg": 32617,
+   "counters": {
+    "examined": 10000,
+    "null_acreage": 0,
+    "passed_acreage_screen": 20,
+    "land_cover_reads": 6
+   },
+   "rejected_by_reason": {
+    "area": 5,
+    "land_cover": 2,
+    "distance": 4
+   },
+   "accepted": [
+    {
+     "random_id": "microsoft_lyle_creek_r0",
+     "parcel_id": "269704942964",
+     "oid": 30408833,
+     "county_acres": 134.65,
+     "area_ha": 54.462,
+     "lulc_class": 2,
+     "half": "calibration",
+     "centroid_lonlat": [
+      -81.35562,
+      35.58205
+     ]
+    },
+    {
+     "random_id": "microsoft_lyle_creek_r1",
+     "parcel_id": "470003007578",
+     "oid": 30381989,
+     "county_acres": 110.67,
+     "area_ha": 44.761,
+     "lulc_class": 2,
+     "half": "calibration",
+     "centroid_lonlat": [
+      -81.01737,
+      35.65785
+     ]
+    },
+    {
+     "random_id": "microsoft_lyle_creek_r2",
+     "parcel_id": "265803410834",
+     "oid": 30417389,
+     "county_acres": 216.48,
+     "area_ha": 87.559,
+     "lulc_class": 2,
+     "half": "evaluation",
+     "centroid_lonlat": [
+      -81.50761,
+      35.59711
+     ]
+    },
+    {
+     "random_id": "microsoft_lyle_creek_r3",
+     "parcel_id": "362806286935",
+     "oid": 30452442,
+     "county_acres": 152.6,
+     "area_ha": 61.718,
+     "lulc_class": 2,
+     "half": "evaluation",
+     "centroid_lonlat": [
+      -81.27627,
+      35.622
+     ]
+    }
+   ],
+   "bytes": 1147940,
+   "requests": 10,
+   "finished": "2026-12-04T13:22:20"
+  },
+  "tract_mooresville": {
+   "site_id": "tract_mooresville",
+   "status": "ok",
+   "state": "NC",
+   "county": "Iredell",
+   "layer": "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/1",
+   "where": "cntyname='Iredell'",
+   "ids_in_layer": 109254,
+   "ids_fetched": "2026-12-04T13:18:28",
+   "seed": 20261204,
+   "site_area_ha": 161.151,
+   "site_lulc_class": 2,
+   "lulc_year": 2017,
+   "epsg": 32617,
+   "counters": {
+    "examined": 10000,
+    "null_acreage": 0,
+    "passed_acreage_screen": 14,
+    "land_cover_reads": 6
+   },
+   "rejected_by_reason": {
+    "area": 6,
+    "land_cover": 2
+   },
+   "accepted": [
+    {
+     "random_id": "tract_mooresville_r0",
+     "parcel_id": "4738877583.000",
+     "oid": 31976475,
+     "county_acres": 268.71,
+     "area_ha": 107.464,
+     "lulc_class": 2,
+     "half": "calibration",
+     "centroid_lonlat": [
+      -80.89363,
+      35.89906
+     ]
+    },
+    {
+     "random_id": "tract_mooresville_r1",
+     "parcel_id": "4758543663.000",
+     "oid": 31995226,
+     "county_acres": 516.72,
+     "area_ha": 209.263,
+     "lulc_class": 2,
+     "half": "calibration",
+     "centroid_lonlat": [
+      -80.83784,
+      35.89206
+     ]
+    },
+    {
+     "random_id": "tract_mooresville_r2",
+     "parcel_id": "4772134354.000",
+     "oid": 32000300,
+     "county_acres": 215.45,
+     "area_ha": 87.967,
+     "lulc_class": 2,
+     "half": "evaluation",
+     "centroid_lonlat": [
+      -80.78099,
+      35.72361
+     ]
+    },
+    {
+     "random_id": "tract_mooresville_r3",
+     "parcel_id": "4726079604.000",
+     "oid": 31962922,
+     "county_acres": 275.88,
+     "area_ha": 111.141,
+     "lulc_class": 2,
+     "half": "evaluation",
+     "centroid_lonlat": [
+      -80.95425,
+      35.84357
+     ]
+    }
+   ],
+   "bytes": 946302,
+   "requests": 10,
+   "finished": "2026-12-04T13:22:27"
+  },
+  "dcblox_greenville": {
+   "site_id": "dcblox_greenville",
+   "status": "ok",
+   "state": "SC",
+   "county": "Greenville",
+   "layer": "https://www.gcgis.org/arcgis3/rest/services/GCGIA/GCGIA_FeatureAccess/FeatureServer/10",
+   "where": "1=1",
+   "ids_in_layer": 244931,
+   "ids_fetched": "2026-12-04T13:17:02",
+   "seed": 20261204,
+   "site_area_ha": 3.39,
+   "site_lulc_class": 7,
+   "lulc_year": 2020,
+   "epsg": 32617,
+   "counters": {
+    "examined": 2000,
+    "null_acreage": 0,
+    "passed_acreage_screen": 125,
+    "land_cover_reads": 5
+   },
+   "rejected_by_reason": {
+    "land_cover": 1
+   },
+   "accepted": [
+    {
+     "random_id": "dcblox_greenville_r0",
+     "parcel_id": "0125000200100",
+     "oid": 94717649,
+     "county_acres": 10.29,
+     "area_ha": 3.776,
+     "lulc_class": 7,
+     "half": "calibration",
+     "centroid_lonlat": [
+      -82.4259,
+      34.85885
+     ]
+    },
+    {
+     "random_id": "dcblox_greenville_r1",
+     "parcel_id": "0134000200300",
+     "oid": 94718591,
+     "county_acres": 8.88,
+     "area_ha": 3.577,
+     "lulc_class": 7,
+     "half": "calibration",
+     "centroid_lonlat": [
+      -82.44022,
+      34.86236
+     ]
+    },
+    {
+     "random_id": "dcblox_greenville_r2",
+     "parcel_id": "0164000306302",
+     "oid": 94722443,
+     "county_acres": 6.04,
+     "area_ha": 2.435,
+     "lulc_class": 7,
+     "half": "evaluation",
+     "centroid_lonlat": [
+      -82.41943,
+      34.88861
+     ]
+    },
+    {
+     "random_id": "dcblox_greenville_r3",
+     "parcel_id": "0193020500200",
+     "oid": 94727857,
+     "county_acres": 11.64,
+     "area_ha": 4.715,
+     "lulc_class": 7,
+     "half": "evaluation",
+     "centroid_lonlat": [
+      -82.37091,
+      34.85892
+     ]
+    }
+   ],
+   "bytes": 789951,
+   "requests": 2,
+   "finished": "2026-12-04T13:22:31"
+  },
+  "dcblox_north_augusta": {
+   "site_id": "dcblox_north_augusta",
+   "status": "no site geometry"
+  },
+  "iron_mountain_manassas_va2": {
+   "site_id": "iron_mountain_manassas_va2",
+   "status": "ok",
+   "state": "VA",
+   "county": "Prince William",
+   "layer": "https://gisweb.pwcva.gov/arcgis/rest/services/GTS/Cadastral/MapServer/2",
+   "where": "1=1",
+   "ids_in_layer": 160161,
+   "ids_fetched": "2026-12-04T13:18:35",
+   "seed": 20261204,
+   "site_area_ha": 14.521,
+   "site_lulc_class": 7,
+   "lulc_year": 2019,
+   "epsg": 32618,
+   "counters": {
+    "examined": 4000,
+    "null_acreage": 62,
+    "passed_acreage_screen": 30,
+    "land_cover_reads": 12
+   },
+   "rejected_by_reason": {
+    "land_cover": 8,
+    "area": 11
+   },
+   "accepted": [
+    {
+     "random_id": "iron_mountain_manassas_va2_r0",
+     "parcel_id": "8091-25-3681",
+     "oid": 53842,
+     "county_acres": 26.3326,
+     "area_ha": 11.031,
+     "lulc_class": 7,
+     "half": "calibration",
+     "centroid_lonlat": [
+      -77.38202,
+      38.6341
+     ]
+    },
+    {
+     "random_id": "iron_mountain_manassas_va2_r1",
+     "parcel_id": "7397-21-7084",
+     "oid": 73495,
+     "county_acres": 32.37,
+     "area_ha": 13.275,
+     "lulc_class": 7,
+     "half": "calibration",
+     "centroid_lonlat": [
+      -77.6238,
+      38.78951
+     ]
+    },
+    {
+     "random_id": "iron_mountain_manassas_va2_r2",
+     "parcel_id": "8289-41-1336",
+     "oid": 113470,
+     "county_acres": 18.4929,
+     "area_ha": 7.507,
+     "lulc_class": 7,
+     "half": "evaluation",
+     "centroid_lonlat": [
+      -77.30672,
+      38.56601
+     ]
+    },
+    {
+     "random_id": "iron_mountain_manassas_va2_r3",
+     "parcel_id": "7493-86-8825",
+     "oid": 141088,
+     "county_acres": 29.4674,
+     "area_ha": 11.701,
+     "lulc_class": 7,
+     "half": "evaluation",
+     "centroid_lonlat": [
+      -77.56826,
+      38.69154
+     ]
+    }
+   ],
+   "bytes": 481504,
+   "requests": 4,
+   "finished": "2026-12-04T13:22:39"
+  },
+  "switch_douglas_the_keep": {
+   "site_id": "switch_douglas_the_keep",
+   "status": "ok",
+   "state": "GA",
+   "county": "Douglas",
+   "layer": "https://maps.douglascountyga.gov/arcgis/rest/services/CountyLayers/Parcels/MapServer/15",
+   "where": "1=1",
+   "ids_in_layer": 55100,
+   "ids_fetched": "2026-12-04T13:18:43",
+   "seed": 20261204,
+   "site_area_ha": 27.487,
+   "site_lulc_class": 2,
+   "lulc_year": 2017,
+   "epsg": 32616,
+   "counters": {
+    "examined": 2000,
+    "null_acreage": 22,
+    "passed_acreage_screen": 23,
+    "land_cover_reads": 4
+   },
+   "rejected_by_reason": {},
+   "accepted": [
+    {
+     "random_id": "switch_douglas_the_keep_r0",
+     "parcel_id": "01880250004",
+     "oid": 1933460,
+     "county_acres": 64.85,
+     "area_ha": 26.345,
+     "lulc_class": 2,
+     "half": "calibration",
+     "centroid_lonlat": [
+      -84.80106,
+      33.74304
+     ]
+    },
+    {
+     "random_id": "switch_douglas_the_keep_r1",
+     "parcel_id": "09471820001",
+     "oid": 1943139,
+     "county_acres": 36.72,
+     "area_ha": 14.9,
+     "lulc_class": 2,
+     "half": "calibration",
+     "centroid_lonlat": [
+      -84.59758,
+      33.7447
+     ]
+    },
+    {
+     "random_id": "switch_douglas_the_keep_r2",
+     "parcel_id": "01230250002",
+     "oid": 1943938,
+     "county_acres": 93.83,
+     "area_ha": 36.726,
+     "lulc_class": 2,
+     "half": "evaluation",
+     "centroid_lonlat": [
+      -84.80969,
+      33.70783
+     ]
+    },
+    {
+     "random_id": "switch_douglas_the_keep_r3",
+     "parcel_id": "01830250002",
+     "oid": 1946998,
+     "county_acres": 49,
+     "area_ha": 22.957,
+     "lulc_class": 2,
+     "half": "evaluation",
+     "centroid_lonlat": [
+      -84.85128,
+      33.74536
+     ]
+    }
+   ],
+   "bytes": 245515,
+   "requests": 2,
+   "finished": "2026-12-04T13:22:42"
+  },
+  "meta_newton_stanton_springs": {
+   "site_id": "meta_newton_stanton_springs",
+   "status": "no site geometry"
+  },
+  "microsoft_compass_creek_leesburg": {
+   "site_id": "microsoft_compass_creek_leesburg",
+   "status": "ok",
+   "state": "VA",
+   "county": "Loudoun",
+   "layer": "https://logis.loudoun.gov/gis/rest/services/COL/LandRecords/MapServer/5",
+   "where": "1=1",
+   "ids_in_layer": 132925,
+   "ids_fetched": "2026-12-04T13:18:47",
+   "seed": 20261204,
+   "site_area_ha": 126.097,
+   "site_lulc_class": 2,
+   "lulc_year": 2018,
+   "epsg": 32618,
+   "counters": {
+    "examined": 12000,
+    "null_acreage": 0,
+    "passed_acreage_screen": 34,
+    "land_cover_reads": 14
+   },
+   "rejected_by_reason": {
+    "land_cover": 10,
+    "area": 16
+   },
+   "accepted": [
+    {
+     "random_id": "microsoft_compass_creek_leesburg_r0",
+     "parcel_id": "041194573000",
+     "oid": 115449,
+     "county_acres": 192.306,
+     "area_ha": 77.576,
+     "lulc_class": 2,
+     "half": "calibration",
+     "centroid_lonlat": [
+      -77.43807,
+      39.03577
+     ]
+    },
+    {
+     "random_id": "microsoft_compass_creek_leesburg_r1",
+     "parcel_id": "668295859000",
+     "oid": 129941,
+     "county_acres": 340.89,
+     "area_ha": 138.518,
+     "lulc_class": 2,
+     "half": "calibration",
+     "centroid_lonlat": [
+      -77.85468,
+      39.04114
+     ]
+    },
+    {
+     "random_id": "microsoft_compass_creek_leesburg_r2",
+     "parcel_id": "559457143000",
+     "oid": 57167,
+     "county_acres": 201.539,
+     "area_ha": 81.217,
+     "lulc_class": 2,
+     "half": "evaluation",
+     "centroid_lonlat": [
+      -77.7633,
+      39.09308
+     ]
+    },
+    {
+     "random_id": "microsoft_compass_creek_leesburg_r3",
+     "parcel_id": "093365404000",
+     "oid": 1753,
+     "county_acres": 447.61,
+     "area_ha": 181.216,
+     "lulc_class": 2,
+     "half": "evaluation",
+     "centroid_lonlat": [
+      -77.4885,
+      38.95945
+     ]
+    }
+   ],
+   "bytes": 1266699,
+   "requests": 12,
+   "finished": "2026-12-04T13:22:52"
+  },
+  "microsoft_arcola_business_park": {
+   "site_id": "microsoft_arcola_business_park",
+   "status": "ok",
+   "state": "VA",
+   "county": "Loudoun",
+   "layer": "https://logis.loudoun.gov/gis/rest/services/COL/LandRecords/MapServer/5",
+   "where": "1=1",
+   "ids_in_layer": 132925,
+   "ids_fetched": "2026-12-04T13:18:47",
+   "seed": 20261204,
+   "site_area_ha": 26.218,
+   "site_lulc_class": 11,
+   "lulc_year": 2020,
+   "epsg": 32618,
+   "counters": {
+    "examined": 2000,
+    "null_acreage": 0,
+    "passed_acreage_screen": 43,
+    "land_cover_reads": 5
+   },
+   "rejected_by_reason": {
+    "area": 3,
+    "land_cover": 1
+   },
+   "accepted": [
+    {
+     "random_id": "microsoft_arcola_business_park_r0",
+     "parcel_id": "678403093000",
+     "oid": 12096,
+     "county_acres": 36.851,
+     "area_ha": 15.196,
+     "lulc_class": 11,
+     "half": "calibration",
+     "centroid_lonlat": [
+      -77.87533,
+      39.05464
+     ]
+    },
+    {
+     "random_id": "microsoft_arcola_business_park_r1",
+     "parcel_id": "510494286000",
+     "oid": 24597,
+     "county_acres": 41,
+     "area_ha": 15.618,
+     "lulc_class": 11,
+     "half": "calibration",
+     "centroid_lonlat": [
+      -77.72784,
+      39.28358
+     ]
+    },
+    {
+     "random_id": "microsoft_arcola_business_park_r2",
+     "parcel_id": "438190356000",
+     "oid": 40161,
+     "county_acres": 41.319,
+     "area_ha": 16.676,
+     "lulc_class": 11,
+     "half": "evaluation",
+     "centroid_lonlat": [
+      -77.68727,
+      39.29624
+     ]
+    },
+    {
+     "random_id": "microsoft_arcola_business_park_r3",
+     "parcel_id": "695100950000",
+     "oid": 40266,
+     "county_acres": 78.327,
+     "area_ha": 31.726,
+     "lulc_class": 11,
+     "half": "evaluation",
+     "centroid_lonlat": [
+      -77.91867,
+      39.01303
+     ]
+    }
+   ],
+   "bytes": 257293,
+   "requests": 2,
+   "finished": "2026-12-04T13:22:56"
+  },
+  "waterside_north_sterling": {
+   "site_id": "waterside_north_sterling",
+   "status": "ok",
+   "state": "VA",
+   "county": "Loudoun",
+   "layer": "https://logis.loudoun.gov/gis/rest/services/COL/LandRecords/MapServer/5",
+   "where": "1=1",
+   "ids_in_layer": 132925,
+   "ids_fetched": "2026-12-04T13:18:47",
+   "seed": 20261204,
+   "site_area_ha": 29.918,
+   "site_lulc_class": 2,
+   "lulc_year": 2018,
+   "epsg": 32618,
+   "counters": {
+    "examined": 2000,
+    "null_acreage": 0,
+    "passed_acreage_screen": 39,
+    "land_cover_reads": 6
+   },
+   "rejected_by_reason": {
+    "area": 4,
+    "distance": 4,
+    "land_cover": 2
+   },
+   "accepted": [
+    {
+     "random_id": "waterside_north_sterling_r0",
+     "parcel_id": "290171677000",
+     "oid": 268,
+     "county_acres": 68.404,
+     "area_ha": 27.582,
+     "lulc_class": 2,
+     "half": "calibration",
+     "centroid_lonlat": [
+      -77.59069,
+      38.90176
+     ]
+    },
+    {
+     "random_id": "waterside_north_sterling_r1",
+     "parcel_id": "564479118000",
+     "oid": 48921,
+     "county_acres": 113.412,
+     "area_ha": 45.924,
+     "lulc_class": 2,
+     "half": "calibration",
+     "centroid_lonlat": [
+      -77.75712,
+      39.04146
+     ]
+    },
+    {
+     "random_id": "waterside_north_sterling_r2",
+     "parcel_id": "543401324000",
+     "oid": 54525,
+     "county_acres": 99.305,
+     "area_ha": 40.247,
+     "lulc_class": 2,
+     "half": "evaluation",
+     "centroid_lonlat": [
+      -77.74604,
+      39.27177
+     ]
+    },
+    {
+     "random_id": "waterside_north_sterling_r3",
+     "parcel_id": "153483134000",
+     "oid": 56855,
+     "county_acres": 106.587,
+     "area_ha": 42.534,
+     "lulc_class": 2,
+     "half": "evaluation",
+     "centroid_lonlat": [
+      -77.52333,
+      39.05148
+     ]
+    }
+   ],
+   "bytes": 246467,
+   "requests": 2,
+   "finished": "2026-12-04T13:23:00"
+  },
+  "project_nova_sdc_ashburn": {
+   "site_id": "project_nova_sdc_ashburn",
+   "status": "ok",
+   "state": "VA",
+   "county": "Loudoun",
+   "layer": "https://logis.loudoun.gov/gis/rest/services/COL/LandRecords/MapServer/5",
+   "where": "1=1",
+   "ids_in_layer": 132925,
+   "ids_fetched": "2026-12-04T13:18:47",
+   "seed": 20261204,
+   "site_area_ha": 20.211,
+   "site_lulc_class": 2,
+   "lulc_year": 2019,
+   "epsg": 32618,
+   "counters": {
+    "examined": 2000,
+    "null_acreage": 0,
+    "passed_acreage_screen": 51,
+    "land_cover_reads": 9
+   },
+   "rejected_by_reason": {
+    "land_cover": 5,
+    "distance": 6,
+    "area": 3
+   },
+   "accepted": [
+    {
+     "random_id": "project_nova_sdc_ashburn_r0",
+     "parcel_id": "350270524000",
+     "oid": 2438,
+     "county_acres": 30.67,
+     "area_ha": 12.415,
+     "lulc_class": 2,
+     "half": "calibration",
+     "centroid_lonlat": [
+      -77.63278,
+      39.08949
+     ]
+    },
+    {
+     "random_id": "project_nova_sdc_ashburn_r1",
+     "parcel_id": "059164082000",
+     "oid": 45861,
+     "county_acres": 27.764,
+     "area_ha": 11.176,
+     "lulc_class": 2,
+     "half": "calibration",
+     "centroid_lonlat": [
+      -77.46686,
+      39.03003
+     ]
+    },
+    {
+     "random_id": "project_nova_sdc_ashburn_r2",
+     "parcel_id": "518272207000",
+     "oid": 54684,
+     "county_acres": 27.295,
+     "area_ha": 11.076,
+     "lulc_class": 2,
+     "half": "evaluation",
+     "centroid_lonlat": [
+      -77.73723,
+      39.18802
+     ]
+    },
+    {
+     "random_id": "project_nova_sdc_ashburn_r3",
+     "parcel_id": "105202250000",
+     "oid": 56167,
+     "county_acres": 30,
+     "area_ha": 12.178,
+     "lulc_class": 2,
+     "half": "evaluation",
+     "centroid_lonlat": [
+      -77.49265,
+      39.19942
+     ]
+    }
+   ],
+   "bytes": 269644,
+   "requests": 2,
+   "finished": "2026-12-04T13:23:06"
+  },
+  "loudoun_gateway_amazon_iad214": {
+   "site_id": "loudoun_gateway_amazon_iad214",
+   "status": "ok",
+   "state": "VA",
+   "county": "Loudoun",
+   "layer": "https://logis.loudoun.gov/gis/rest/services/COL/LandRecords/MapServer/5",
+   "where": "1=1",
+   "ids_in_layer": 132925,
+   "ids_fetched": "2026-12-04T13:18:47",
+   "seed": 20261204,
+   "site_area_ha": 6.92,
+   "site_lulc_class": 7,
+   "lulc_year": 2021,
+   "epsg": 32618,
+   "counters": {
+    "examined": 2000,
+    "null_acreage": 0,
+    "passed_acreage_screen": 116,
+    "land_cover_reads": 31
+   },
+   "rejected_by_reason": {
+    "land_cover": 27,
+    "distance": 6,
+    "area": 8
+   },
+   "accepted": [
+    {
+     "random_id": "loudoun_gateway_amazon_iad214_r0",
+     "parcel_id": "022167434000",
+     "oid": 1799,
+     "county_acres": 26.336,
+     "area_ha": 10.845,
+     "lulc_class": 7,
+     "half": "calibration",
+     "centroid_lonlat": [
+      -77.40296,
+      38.99633
+     ]
+    },
+    {
+     "random_id": "loudoun_gateway_amazon_iad214_r1",
+     "parcel_id": "181158081000",
+     "oid": 41610,
+     "county_acres": 10.002,
+     "area_ha": 4.05,
+     "lulc_class": 7,
+     "half": "calibration",
+     "centroid_lonlat": [
+      -77.55143,
+      39.18448
+     ]
+    },
+    {
+     "random_id": "loudoun_gateway_amazon_iad214_r2",
+     "parcel_id": "149301809000",
+     "oid": 44505,
+     "county_acres": 14.501,
+     "area_ha": 5.937,
+     "lulc_class": 7,
+     "half": "evaluation",
+     "centroid_lonlat": [
+      -77.51541,
+      39.09039
+     ]
+    },
+    {
+     "random_id": "loudoun_gateway_amazon_iad214_r3",
+     "parcel_id": "348206475000",
+     "oid": 60100,
+     "county_acres": 10.329,
+     "area_ha": 4.192,
+     "lulc_class": 7,
+     "half": "evaluation",
+     "centroid_lonlat": [
+      -77.61967,
+      39.11246
+     ]
+    }
+   ],
+   "bytes": 376059,
+   "requests": 2,
+   "finished": "2026-12-04T13:23:19"
+  },
+  "aligned_iad03_sterling": {
+   "site_id": "aligned_iad03_sterling",
+   "status": "ok",
+   "state": "VA",
+   "county": "Loudoun",
+   "layer": "https://logis.loudoun.gov/gis/rest/services/COL/LandRecords/MapServer/5",
+   "where": "1=1",
+   "ids_in_layer": 132925,
+   "ids_fetched": "2026-12-04T13:18:47",
+   "seed": 20261204,
+   "site_area_ha": 3.725,
+   "site_lulc_class": 7,
+   "lulc_year": 2021,
+   "epsg": 32618,
+   "counters": {
+    "examined": 2000,
+    "null_acreage": 0,
+    "passed_acreage_screen": 152,
+    "land_cover_reads": 24
+   },
+   "rejected_by_reason": {
+    "area": 12,
+    "land_cover": 20,
+    "distance": 3
+   },
+   "accepted": [
+    {
+     "random_id": "aligned_iad03_sterling_r0",
+     "parcel_id": "273391389000",
+     "oid": 7555,
+     "county_acres": 5.177,
+     "area_ha": 2.094,
+     "lulc_class": 7,
+     "half": "calibration",
+     "centroid_lonlat": [
+      -77.58424,
+      39.09271
+     ]
+    },
+    {
+     "random_id": "aligned_iad03_sterling_r1",
+     "parcel_id": "608203979000",
+     "oid": 15134,
+     "county_acres": 5.097,
+     "area_ha": 2.049,
+     "lulc_class": 7,
+     "half": "calibration",
+     "centroid_lonlat": [
+      -77.7898,
+      39.147
+     ]
+    },
+    {
+     "random_id": "aligned_iad03_sterling_r2",
+     "parcel_id": "165491954000",
+     "oid": 30964,
+     "county_acres": 8.317,
+     "area_ha": 3.368,
+     "lulc_class": 7,
+     "half": "evaluation",
+     "centroid_lonlat": [
+      -77.52229,
+      38.91943
+     ]
+    },
+    {
+     "random_id": "aligned_iad03_sterling_r3",
+     "parcel_id": "118284918000",
+     "oid": 45231,
+     "county_acres": 5.232,
+     "area_ha": 2.122,
+     "lulc_class": 7,
+     "half": "evaluation",
+     "centroid_lonlat": [
+      -77.50197,
+      39.02225
+     ]
+    }
+   ],
+   "bytes": 425798,
+   "requests": 2,
+   "finished": "2026-12-04T13:23:28"
+  },
+  "true_north_compass_leesburg": {
+   "site_id": "true_north_compass_leesburg",
+   "status": "ok",
+   "state": "VA",
+   "county": "Loudoun",
+   "layer": "https://logis.loudoun.gov/gis/rest/services/COL/LandRecords/MapServer/5",
+   "where": "1=1",
+   "ids_in_layer": 132925,
+   "ids_fetched": "2026-12-04T13:18:47",
+   "seed": 20261204,
+   "site_area_ha": 39.344,
+   "site_lulc_class": 2,
+   "lulc_year": 2018,
+   "epsg": 32618,
+   "counters": {
+    "examined": 2000,
+    "null_acreage": 0,
+    "passed_acreage_screen": 30,
+    "land_cover_reads": 9
+   },
+   "rejected_by_reason": {
+    "area": 6,
+    "distance": 5,
+    "land_cover": 5
+   },
+   "accepted": [
+    {
+     "random_id": "true_north_compass_leesburg_r0",
+     "parcel_id": "698401109000",
+     "oid": 57234,
+     "county_acres": 53.071,
+     "area_ha": 21.639,
+     "lulc_class": 2,
+     "half": "calibration",
+     "centroid_lonlat": [
+      -77.93328,
+      39.01901
+     ]
+    },
+    {
+     "random_id": "true_north_compass_leesburg_r1",
+     "parcel_id": "257199026000",
+     "oid": 77271,
+     "county_acres": 52.036,
+     "area_ha": 21.1,
+     "lulc_class": 2,
+     "half": "calibration",
+     "centroid_lonlat": [
+      -77.57827,
+      39.2628
+     ]
+    },
+    {
+     "random_id": "true_north_compass_leesburg_r2",
+     "parcel_id": "423200734000",
+     "oid": 77289,
+     "county_acres": 56.22,
+     "area_ha": 22.816,
+     "lulc_class": 2,
+     "half": "evaluation",
+     "centroid_lonlat": [
+      -77.66526,
+      39.07877
+     ]
+    },
+    {
+     "random_id": "true_north_compass_leesburg_r3",
+     "parcel_id": "594263827000",
+     "oid": 103444,
+     "county_acres": 100.93,
+     "area_ha": 40.853,
+     "lulc_class": 2,
+     "half": "evaluation",
+     "centroid_lonlat": [
+      -77.78437,
+      39.02492
+     ]
+    }
+   ],
+   "bytes": 236121,
+   "requests": 2,
+   "finished": "2026-12-04T13:23:33"
+  },
+  "quarry_commerce_center_chantilly": {
+   "site_id": "quarry_commerce_center_chantilly",
+   "status": "ok",
+   "state": "VA",
+   "county": "Loudoun",
+   "layer": "https://logis.loudoun.gov/gis/rest/services/COL/LandRecords/MapServer/5",
+   "where": "1=1",
+   "ids_in_layer": 132925,
+   "ids_fetched": "2026-12-04T13:18:47",
+   "seed": 20261204,
+   "site_area_ha": 17.571,
+   "site_lulc_class": 2,
+   "lulc_year": 2017,
+   "epsg": 32618,
+   "counters": {
+    "examined": 2000,
+    "null_acreage": 0,
+    "passed_acreage_screen": 54,
+    "land_cover_reads": 13
+   },
+   "rejected_by_reason": {
+    "land_cover": 9,
+    "distance": 13,
+    "area": 7
+   },
+   "accepted": [
+    {
+     "random_id": "quarry_commerce_center_chantilly_r0",
+     "parcel_id": "258192493000",
+     "oid": 60035,
+     "county_acres": 33.391,
+     "area_ha": 13.518,
+     "lulc_class": 2,
+     "half": "calibration",
+     "centroid_lonlat": [
+      -77.57893,
+      39.2527
+     ]
+    },
+    {
+     "random_id": "quarry_commerce_center_chantilly_r1",
+     "parcel_id": "679365687000",
+     "oid": 63351,
+     "county_acres": 43.175,
+     "area_ha": 17.483,
+     "lulc_class": 2,
+     "half": "calibration",
+     "centroid_lonlat": [
+      -77.88971,
+      39.04069
+     ]
+    },
+    {
+     "random_id": "quarry_commerce_center_chantilly_r2",
+     "parcel_id": "221163840000",
+     "oid": 74399,
+     "county_acres": 25.67,
+     "area_ha": 10.392,
+     "lulc_class": 2,
+     "half": "evaluation",
+     "centroid_lonlat": [
+      -77.56986,
+      39.21874
+     ]
+    },
+    {
+     "random_id": "quarry_commerce_center_chantilly_r3",
+     "parcel_id": "474183370000",
+     "oid": 81533,
+     "county_acres": 23.93,
+     "area_ha": 9.688,
+     "lulc_class": 2,
+     "half": "evaluation",
+     "centroid_lonlat": [
+      -77.71096,
+      39.28617
+     ]
+    }
+   ],
+   "bytes": 279224,
+   "requests": 2,
+   "finished": "2026-12-04T13:23:41"
+  }
+ }
+}

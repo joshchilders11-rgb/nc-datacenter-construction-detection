@@ -15,17 +15,34 @@ S1_MIN_OBS = 16
 
 def detection_series(dates, values, plan):
     """The series handed to the break search: every finite observation for plan
-    'all'; one median per calendar month for plan 'monthly'."""
+    'all'; one median per calendar month for plan 'monthly'; one median per
+    calendar quarter (stamped on the 45th day of the quarter) for 'quarterly'."""
     dates = np.asarray(dates, dtype="datetime64[D]")
     values = np.asarray(values, float)
     keep = ~np.isnan(values)
     dates, values = dates[keep], values[keep]
     order = np.argsort(dates)
     dates, values = dates[order], values[order]
+    if plan == "all":
+        return dates, values
     if plan == "monthly":
         m = monthly_composite(dates, values)
         return m["month"], m["value"]
-    return dates, values
+    if plan == "quarterly":
+        q = quarterly_composite(dates, values)
+        return q["quarter"], q["value"]
+    raise ValueError(f"unknown plan {plan!r}")
+
+
+def quarterly_composite(dates, values):
+    months = dates.astype("datetime64[M]")
+    qstart = (months.astype(int) // 3 * 3).astype("datetime64[M]")
+    uniq = np.unique(qstart)
+    out_q, out_v = [], []
+    for q in uniq:
+        out_q.append(q.astype("datetime64[D]") + np.timedelta64(44, "D"))
+        out_v.append(float(np.median(values[qstart == q])))
+    return {"quarter": np.array(out_q, dtype="datetime64[D]"), "value": np.array(out_v)}
 
 
 def _fit_or_none(dates, values):
