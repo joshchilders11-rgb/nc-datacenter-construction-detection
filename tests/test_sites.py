@@ -53,7 +53,7 @@ def test_site_ids_unique_and_snake_case():
     assert not bad, f"site_id not lowercase snake_case: {bad}"
 
 
-@pytest.mark.parametrize("column", ["announced_date", "rezoning_date", "groundbreaking_date", "construction_by_date", "operational_date"])
+@pytest.mark.parametrize("column", ["announced_date", "rezoning_date", "permit_date", "groundbreaking_date", "construction_by_date", "operational_date"])
 def test_dates_are_blank_or_valid_iso(column):
     """Catches a typo like 2025-13-01 or a month name copied from a record."""
     rows = load()
@@ -71,7 +71,7 @@ def test_dates_not_in_the_future():
     today = dt.date.today()
     bad = []
     for r in rows:
-        for c in ("announced_date", "rezoning_date", "groundbreaking_date", "construction_by_date", "operational_date"):
+        for c in ("announced_date", "rezoning_date", "permit_date", "groundbreaking_date", "construction_by_date", "operational_date"):
             d = parse_partial_date(r[c])
             if d is not None and d > today:
                 bad.append((r["site_id"], c, r[c]))
@@ -126,16 +126,17 @@ def test_positive_controls_have_a_construction_date_and_are_analyzable():
         r["site_id"]
         for r in rows
         if r["role"] == "positive_control"
-        and (not (r["groundbreaking_date"] or r["construction_by_date"]) or r["analyzable"] != "yes")
+        and (not (r["groundbreaking_date"] or r["permit_date"] or r["construction_by_date"]) or r["analyzable"] != "yes")
     ]
     assert not bad, f"positive controls missing a construction date or not analyzable: {bad}"
 
 
 def test_control_positive_control_without_any_construction_date_is_caught():
-    problems = check_rows(_with({"role": "positive_control", "groundbreaking_date": "", "construction_by_date": ""}))
+    problems = check_rows(_with({"role": "positive_control", "groundbreaking_date": "", "permit_date": "", "construction_by_date": ""}))
     assert any("positive_control" in p for p in problems)
     # a dated upper bound alone is enough
-    assert not any("positive_control" in p for p in check_rows(_with({"role": "positive_control", "groundbreaking_date": "", "construction_by_date": "2020-01-03"})))
+    assert not any("positive_control" in p for p in check_rows(_with({"role": "positive_control", "groundbreaking_date": "", "permit_date": "", "construction_by_date": "2020-01-03"})))
+    assert not any("positive_control" in p for p in check_rows(_with({"role": "positive_control", "groundbreaking_date": "", "permit_date": "2021-02-04", "construction_by_date": ""})))
 
 
 def test_every_analyzable_row_and_control_has_a_source_url():

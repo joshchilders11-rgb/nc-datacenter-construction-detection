@@ -21,6 +21,7 @@ REQUIRED_COLUMNS = [
     "role",
     "announced_date",
     "rezoning_date",
+    "permit_date",
     "groundbreaking_date",
     "construction_by_date",
     "operational_date",
@@ -33,7 +34,7 @@ REQUIRED_COLUMNS = [
     "notes",
 ]
 
-DATE_COLUMNS = ["announced_date", "rezoning_date", "groundbreaking_date", "construction_by_date", "operational_date"]
+DATE_COLUMNS = ["announced_date", "rezoning_date", "permit_date", "groundbreaking_date", "construction_by_date", "operational_date"]
 
 CONFIDENCE_VALUES = {"parcel", "address", "town", "county"}
 STATE_VALUES = {"NC", "VA", "SC", "GA"}
@@ -126,13 +127,14 @@ def check_rows(rows, today=None):
             problems.append(f"{sid}: role not allowed: {r['role']!r}")
         if r["status"] not in STATUS_VALUES:
             problems.append(f"{sid}: status not allowed: {r['status']!r}")
-        # A positive control needs a construction date from a record: either the
-        # start date (groundbreaking_date) or a dated upper bound, a record that
-        # says construction was under way by that date (construction_by_date).
+        # A positive control needs a construction date from a record: the start
+        # date (groundbreaking_date), a dated lower bound (permit_date, the
+        # land-disturbance permit or coverage issue date) or a dated upper bound,
+        # a record that construction was under way by that date (construction_by_date).
         if r["role"] == "positive_control" and (
-            not (r["groundbreaking_date"] or r["construction_by_date"]) or r["analyzable"] != "yes"
+            not (r["groundbreaking_date"] or r["permit_date"] or r["construction_by_date"]) or r["analyzable"] != "yes"
         ):
-            problems.append(f"{sid}: positive_control needs a groundbreaking_date or construction_by_date, and analyzable=yes")
+            problems.append(f"{sid}: positive_control needs a groundbreaking_date, permit_date or construction_by_date, and analyzable=yes")
         # Every analyzable row and every control needs a primary record. A blank
         # URL is allowed only for a not_analyzable row (a lead with no record opened).
         if not is_url(r["source_url"]) and not (r["source_url"] == "" and r["role"] == "not_analyzable"):

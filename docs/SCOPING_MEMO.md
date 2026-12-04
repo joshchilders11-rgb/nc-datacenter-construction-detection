@@ -168,7 +168,7 @@ These numbers are fixed now and will not be changed after results are seen. If r
 
 **Correct detection on a positive control.** All of: the site is reported `cleared: yes`; the estimated break date is within 92 days (three months) of the sourced construction-start or groundbreaking date; and, where a NAIP flight exists within 18 months after that date, the cleared area is within 25 percent of the area digitized from that NAIP image. A site reported `uncertain` counts as a miss. A site with no post-clearing NAIP within 18 months is scored on the date rule only, and the README says which sites those are.
 
-Date precision, because the records differ: where the record gives a day (Amazon Richmond, Microsoft Boyd Farms, DC BLOX Greenville), the 92-day rule applies as written and the site enters the date-error table. Where the record gives only a month (Microsoft Lyle Creek, March 2024), the 92 days run from the first and last day of that month. Where the record gives only a year (Meta Stanton Springs, 2018) or only a bound, a date by which construction was under way (Iron Mountain VA-2 by 2020-01-03; Switch by 2017-12-31), the detection counts if the break date falls inside that year, or inside the 12 months before the bound, plus 92 days on each side; these sites do not enter the date-error table. The README lists which rule each site was scored under.
+Date precision, because the records differ: where the record gives a day (Amazon Richmond, Microsoft Boyd Farms, DC BLOX Greenville), the 92-day rule applies as written and the site enters the date-error table. Where the record gives only a month (Microsoft Lyle Creek, March 2024), the 92 days run from the first and last day of that month. Where the record gives only a year (Meta Stanton Springs, 2018) or only a bound, a date by which construction was under way (Iron Mountain VA-2 by 2020-01-03; Switch by 2017-12-31), the detection counts if the break date falls inside that year, or inside the 12 months before the bound, plus 92 days on each side; these sites do not enter the date-error table. Where the only date is a land-disturbance permit or stormwater coverage issue date (DC BLOX North Augusta, 2025-05-15), a lower bound, the detection counts if the break date falls between 30 days before the permit date and the earlier of the operational date or 12 months after the permit date. The README lists which rule each site was scored under.
 
 **False alarm on a negative control.** The site is reported `cleared: yes`. Negative controls are the withdrawn or denied North Carolina sites (Tract Mooresville, New Hill Apex, Tarboro NetZero, Iron Spur Forsyth if its parcels can be fixed) and the random matched parcels. An `uncertain` on a negative control is not a false alarm but is counted and reported.
 
@@ -241,6 +241,26 @@ Per the Step 0 review, a 403, interstitial or login page is recorded and not wor
 | Mecklenburg building permits (Accela); Catawba County GIS | permits; parcels | no fetchable endpoint found |
 | Several agenda packets (Tarboro Aug 18 2025; Catawba Dec 15 2025; Rutherford; Guilford Aug 12 2026; local.microsoft.com NC PDF) | packets | over the fetch size limit |
 | Image-only PDFs (Mooresville Sept 2025 minutes; Davidson Oct 20 2026 agenda) | minutes | no OCR; Mooresville pages were read visually |
+
+Added from the 2026-12-03 control searches (logs in `docs/site_search_2026-12-03/`):
+
+| Host | What was wanted | What happened |
+|---|---|---|
+| henrico.gov, henrico.us (releases 2017 and 2018, 2019 minutes, open-data terms); gis.henrico.us and portal.henrico.us | Meta Henrico announcement, parcels | HTTP 403; GIS hosts did not resolve |
+| vedp.org; deq.virginia.gov and its govaccess mirror ("Issued Air Permits for Data Centers") | Virginia announcements; data-center air permits with addresses | HTTP 403; mirror timed out |
+| eservice.pwcgov.org (BOCS agendas, SUP2023-00006); pwcgov.org FAQ Aug 2022 | Prince William approvals | HTTP 403 (the Jan 2022 FAQ on pwcva.gov was served) |
+| permits.performance.gov (QTS RIC5) | federal permitting dashboard | HTTP 403 |
+| web.culpepercounty.gov | Amazon Stevensburg rezoning minutes 2022-04-05 | HTTP 403 |
+| dorchestercountysc.gov (every page: ordinances 2024 and 2025, data-center fact sheet, documents) | Google Dorchester FILOT ordinances with TMS numbers | HTTP 403; the biggest South Carolina gap |
+| agendas.berkeleycountysc.gov; yorkcountysc.gov AgendaCenter; codelibrary.amlegal.com York ordinance table | Google Berkeley and QTS York county records | HTTP 403 |
+| epd.georgia.gov narrative sip-29582; flexential.com facility page | Microsoft CCO06 and Flexential Douglasville | HTTP 403 |
+| arcgis2.catawbacountync.gov iasWorld service | assessment attributes | token required |
+| cms3.revize.com Maiden minutes directory | directory listing | HTTP 403 (individual minutes files opened) |
+| Mecklenburg County, Virginia GIS viewer (meck.southsidegis.org) | Microsoft Boydton parcels | browser-compatibility error page only |
+| archive.org availability API for a Dorchester ordinance page | an archived copy of a 403 page | the fetch tool's own permission check refused it; not retried |
+| Several script-rendered pages (Conover Agenda Center, Rockdale BOC minutes folders, Rockdale GIS hub, data-henrico open data, catawbaedc.org, VGIN parcels page) | minutes and GIS | loaded without content |
+
+Two points of method to note. One Catawba County agenda packet (Dec 16, 2024) that returns 404 on the live site was read from an Internet Archive snapshot; it was used only to confirm that the "Project Star" sewer item names no site, and nothing in the table rests on it. The South Carolina stormwater coverage dates were read from the EPA ECHO REST service, which mirrors state-issued NPDES construction coverages (facility name, address, coordinates, issue and inspection dates); it is a federal copy of the state record, and the table labels those values as "via EPA ECHO".
 
 Hosts that returned 404 for guessed URLs are not blocked; they are listed in the logs as not found.
 

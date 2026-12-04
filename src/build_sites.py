@@ -10,7 +10,7 @@ Output
 
 Every value still comes from the record named in source_url. This script only
 adds the controlled columns (state, status, role, status_detail,
-construction_by_date, operational_date), applies the Catawba parcel findings of 2026-12-03, and
+permit_date, construction_by_date, operational_date), applies the Catawba parcel findings of 2026-12-03, and
 removes one individual's name that the draft carried from a rezoning record
 (parcel owner names stay out of the repo).
 """
@@ -115,6 +115,7 @@ def build():
         out["role"] = role
         out["operational_date"] = ""
         out["construction_by_date"] = ""
+        out["permit_date"] = ""
         out.update(NC_OVERRIDES.get(sid, {}))
         rows.append(out)
 
