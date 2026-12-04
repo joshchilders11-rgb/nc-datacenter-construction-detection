@@ -145,3 +145,22 @@ def test_redact_ignores_injected_placeholders_and_deep_encoding():
 def test_redact_placeholder_cannot_be_forged_through_percent_encoding():
     out = run_series.redact("x %000%00 y https://h.net/p?sig=S9")
     assert "S9" not in out and "\x00" not in out
+
+
+def test_strip_sas_removes_a_stale_token_from_blob_hrefs_only():
+    import imagery
+    assert imagery.strip_sas("https://acct.blob.core.windows.net/c/x.tif?st=1&se=2&sp=r&sig=OLD") == "https://acct.blob.core.windows.net/c/x.tif"
+    assert imagery.strip_sas("https://acct.blob.core.windows.net/c/x.tif") == "https://acct.blob.core.windows.net/c/x.tif"
+    assert imagery.strip_sas("https://example.org/x.tif?keep=1") == "https://example.org/x.tif?keep=1"
+
+
+def test_fresh_sign_rewrites_every_asset_href_through_the_signer(monkeypatch):
+    import imagery
+    import pystac
+    item = pystac.Item("i", geometry=None, bbox=None, datetime=dt.datetime(2021, 1, 1), properties={})
+    item.add_asset("B04", pystac.Asset(href="https://acct.blob.core.windows.net/c/b04.tif?st=1&se=2&sig=OLD"))
+    item.add_asset("SCL", pystac.Asset(href="https://acct.blob.core.windows.net/c/scl.tif"))
+    monkeypatch.setattr(imagery.pc, "sign_url", lambda u: u + "?sig=NEW")
+    out = imagery.fresh_sign([item])[0]
+    assert out.assets["B04"].href == "https://acct.blob.core.windows.net/c/b04.tif?sig=NEW"
+    assert out.assets["SCL"].href == "https://acct.blob.core.windows.net/c/scl.tif?sig=NEW"

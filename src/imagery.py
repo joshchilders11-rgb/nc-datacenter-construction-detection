@@ -156,7 +156,32 @@ class OffsetCache:
         return self.by_baseline[baseline]
 
 
+def strip_sas(href):
+    """Blob-storage hrefs without their SAS query, so a stale token can be replaced."""
+    from urllib.parse import urlsplit, urlunsplit
+    u = urlsplit(href)
+    if not u.netloc.endswith("blob.core.windows.net"):
+        return href
+    return urlunsplit((u.scheme, u.netloc, u.path, "", ""))
+
+
+def fresh_sign(items):
+    """Re-sign every asset right before a read. The search signs items once, and
+    planetary_computer leaves an already-signed href alone, so a token issued at
+    the search can expire during a long site (seen as HTTP 403 on
+    powerhouse_charlotte, 2026-12-04). Stripping the old query first makes the
+    signer fetch or reuse a token that is still valid."""
+    out = []
+    for it in items:
+        it = it.clone()
+        for a in it.assets.values():
+            a.href = pc.sign_url(strip_sas(a.href))
+        out.append(it)
+    return out
+
+
 def _load(items, bands, gbox, dtype, resampling="nearest"):
+    items = fresh_sign(items)
     ds = odc.stac.load(items, bands=bands, geobox=gbox, groupby="solar_day", resampling=resampling, dtype=dtype, chunks={})
     ds = ds.compute()
     if ds.sizes["time"] != 1:
