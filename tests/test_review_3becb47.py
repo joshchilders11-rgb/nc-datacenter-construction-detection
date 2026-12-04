@@ -114,3 +114,11 @@ def test_redact_handles_double_encoding_long_tokens_and_auth_headers():
     assert "DOUBLEENCODEDSECRET" not in out and "abc.DEF.ghi" not in out
     assert "QUJDREVGR0hJSktMTU5PUFFSU1RVVldYWVo0MTIz" not in out
     assert "c.tif" in out and "403" in out
+
+
+def test_redact_removes_base64_runs_with_slashes_and_never_raises():
+    msg = "token ABCDEFGHIJKL/MNOPQRSTUVWXYZ0123+abc/def== ok; url https://[bad-host/x?sig=S3 end"
+    out = run_series.redact(msg)
+    assert "MNOPQRSTUVWXYZ" not in out and "sig=S3" not in out and "S3" not in out
+    assert "ok" in out and "end" in out
+    assert isinstance(run_series.redact(object()), str)

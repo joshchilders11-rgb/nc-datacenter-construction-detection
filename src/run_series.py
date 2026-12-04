@@ -56,29 +56,45 @@ def budget_reached(total):
     return total >= BUDGET_STOP_BYTES
 
 
-TOKEN_FIELDS = r"(?i)\b(sig|se|st|sp|sv|sr|skoid|sktid|skt|ske|sks|skv|token|signature|authorization|bearer|awsaccesskeyid|x-amz-[a-z-]+)\s*[=:][^;\n]+"
-LONG_RUN = r"[A-Za-z0-9%+_\-]{24,}"  # token-like runs; '/' and '.' excluded so host and path survive
+TOKEN_FIELDS = r"(?i)\b(sig|se|st|sp|sv|sr|skoid|sktid|skt|ske|sks|skv|token|signature|authorization|bearer|awsaccesskeyid|x-amz-[a-z-]+)\s*(=|%3D|%253D|:)[^;\n]+"
+LONG_RUN = r"[A-Za-z0-9%+/_.=\-]{24,}"  # token-like runs, applied to the text outside URLs
+URL_RE = r"https?://[^\s'\"<>]+"
 
 
-def redact(msg):
-    """Error text that is safe to write: URLs keep scheme, host and path only
-    (query and fragment dropped by structure after repeated percent-decoding),
-    then any credential-like field and any long token-like run are removed."""
+def _redact(text):
     from urllib.parse import unquote, urlsplit, urlunsplit
-    text = str(msg)
     for _ in range(5):
         decoded = unquote(text)
         if decoded == text:
             break
         text = decoded
+    # 1. URLs: keep scheme, host and path only; a URL that will not parse is removed whole
+    kept = []
 
-    def strip_url(m):
-        u = urlsplit(m.group(0))
-        return urlunsplit((u.scheme, u.netloc, u.path, "", "")) + ("?<query removed>" if u.query or u.fragment else "")
+    def hold(m):
+        try:
+            u = urlsplit(m.group(0))
+            stem = urlunsplit((u.scheme, u.netloc, u.path, "", "")) + ("?<query removed>" if u.query or u.fragment else "")
+        except ValueError:
+            stem = "<url removed>"
+        kept.append(stem)
+        return f"\x00{len(kept) - 1}\x00"
 
-    text = re.sub(r"https?://[^\s'\"<>]+", strip_url, text)
+    text = re.sub(URL_RE, hold, text)
+    # 2. fail-closed rules on everything else: bare query strings, credential fields, long runs
+    text = re.sub(r"\?[^\s'\"]*", "?<query removed>", text)
     text = re.sub(TOKEN_FIELDS, lambda m: m.group(1) + "=<redacted>", text)
-    return re.sub(LONG_RUN, "<redacted>", text)
+    text = re.sub(LONG_RUN, "<redacted>", text)
+    return re.sub(r"\x00(\d+)\x00", lambda m: kept[int(m.group(1))], text)
+
+
+def redact(msg):
+    """Error text that is safe to write. Never raises: if redaction itself fails,
+    the text is withheld rather than written unredacted."""
+    try:
+        return _redact(str(msg))
+    except Exception:
+        return "<error text withheld: redaction failed>"
 
 
 def check_site_rows(rows):
