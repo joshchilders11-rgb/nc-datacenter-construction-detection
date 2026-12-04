@@ -61,7 +61,7 @@ def main(argv):
     out = summarize(manifests, roles)
     out["stored_bytes"] = {d: dir_bytes(PROJECT / d) for d in STORED_DIRS if (PROJECT / d).exists()}
     gb = lambda b: f"{b / 1e9:.2f}"
-    print("| Group | Sites | Sentinel-2 GB | Sentinel-1 GB | Total GB |")
+    print("| Group | Sites | Sentinel-2 GB (sum of per-read machine-wide deltas, upper bound) | Sentinel-1 GB (same) | Total GB (manifest bytes_total: this process where nettop could see it, else machine-wide) |")
     print("|---|---|---|---|---|")
     for role, r in sorted(out["by_role"].items()):
         print(f"| {role} | {r['sites']} | {gb(r['s2_bytes'])} | {gb(r['s1_bytes'])} | {gb(r['bytes_total'])} |")
