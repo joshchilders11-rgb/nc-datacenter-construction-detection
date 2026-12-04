@@ -122,3 +122,11 @@ def test_redact_removes_base64_runs_with_slashes_and_never_raises():
     assert "MNOPQRSTUVWXYZ" not in out and "sig=S3" not in out and "S3" not in out
     assert "ok" in out and "end" in out
     assert isinstance(run_series.redact(object()), str)
+
+
+def test_redact_drops_url_userinfo_and_long_path_segments():
+    msg = "GET https://user:PASSW0RD@x.net:443/a/QUJDREVGR0hJSktMTU5PUFFSU1RVVldYWVo0MTIz/b.tif 403"
+    out = run_series.redact(msg)
+    assert "PASSW0RD" not in out and "user:" not in out
+    assert "QUJDREVGR0hJSktMTU5PUFFSU1RVVldYWVo0MTIz" not in out
+    assert "x.net" in out and "b.tif" in out

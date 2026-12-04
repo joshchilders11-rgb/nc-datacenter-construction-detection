@@ -74,7 +74,9 @@ def _redact(text):
     def hold(m):
         try:
             u = urlsplit(m.group(0))
-            stem = urlunsplit((u.scheme, u.netloc, u.path, "", "")) + ("?<query removed>" if u.query or u.fragment else "")
+            host = (u.hostname or "") + (f":{u.port}" if u.port else "")  # userinfo dropped
+            path = "/".join("<redacted>" if re.fullmatch(LONG_RUN, seg) else seg for seg in u.path.split("/"))
+            stem = urlunsplit((u.scheme, host, path, "", "")) + ("?<query removed>" if u.query or u.fragment else "")
         except ValueError:
             stem = "<url removed>"
         kept.append(stem)
