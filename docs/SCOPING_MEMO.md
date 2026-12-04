@@ -85,7 +85,8 @@ The draft table is `data/sites_draft.csv` (28 rows, one per site or petition). I
 
 **Positive controls (does the method see real clearing at the right time?)**
 - Operating or under-construction data centers whose construction date comes from a public record (permit, rezoning plus groundbreaking in minutes, or a developer or utility filing). Candidates are listed in the site table with status `operating` or `under construction` and a sourced date. Only sites cleared in 2017 or later can be used, because Sentinel-2 L2A over the US starts then (see Section 4). The original Apple Maiden, Google Lenoir and Meta Forest City campuses (2007 to 2012) are too early; their post-2017 expansion buildings are the useful cases if a dated record exists.
-- Pass condition, stated in advance: the detected break date falls within the window between the earliest sourced construction-start record and the earliest sourced "operational" record. A detection outside that window counts as a miss, not as a "nearby" hit.
+- Pass condition, stated in advance: the detected break date falls within the window between the earliest sourced construction-start record and the earliest sourced "operational" record. A detection outside that window counts as a miss, not as a "nearby" hit. The numeric pass rules are in Section 7.
+- Added after the Step 0 review (2026-12-03): North Carolina alone gives one strong positive control (Amazon Richmond), which cannot give a detection rate. The table therefore adds 8 to 12 operating hyperscale sites in Virginia, South Carolina and Georgia whose construction or groundbreaking dates come from primary records (county permits, minutes, developer filings) and whose location is parcel- or address-level. Those states were chosen for similar climate and land cover; nothing outside the Southeast is used. The search logs are in `docs/site_search_2026-12-03/`.
 
 **Negative controls (false-positive rate)**
 - Announced-but-not-built sites: the canceled and withdrawn entries in the site table (Tract Mooresville, Natelli New Hill, Kingsboro NetZero, and any failed rezoning found in county records). Pass condition: no break in the analysis polygon, or a break explained by something visible in NAIP (a farm field rotation, logging).
@@ -136,22 +137,125 @@ Costs of this choice, stated: the Sentinel-2 offset harmonization is our respons
 | Thresholds "chosen because they looked right" | Thresholds are set on the control parcels (the false-positive rate they give), stated before the site run, and reported with a sensitivity band. |
 | Imagery as the only evidence | NAIP is the visual check for each detected break, with the NAIP year and date recorded. A break that NAIP contradicts is reported as a contradiction. |
 
-## 6. Methods (Step 0f), as far as the brief reached
+## 6. Methods (Step 0f)
+
+The first draft of this memo received the brief only as far as "and VV/VH". The rest arrived on 2026-12-03 and is folded in below.
 
 Per site:
 1. **Analysis polygon.** The parcel polygon (or the union of parcels) from the source record, buffered inward 10 m. For address-level sites, the parcel that contains the address. Town- or county-level sites are listed as not analyzable and get no polygon.
 2. **Local control ring.** A ring from 100 m to 500 m outside the parcel, minus any other parcel in the site table, minus water and existing developed land (NLCD classes 21 to 24 in the pre-clearing year). The ring absorbs weather, season and sensor effects that the site shares with its surroundings.
 3. **Sentinel-2 series (2017 on):** per observation, the polygon and ring medians of NDVI = (B8 - B4) / (B8 + B4) and BSI = ((B11 + B4) - (B8 + B2)) / ((B11 + B4) + (B8 + B2)), on reflectance after the offset step, after SCL masking, with the valid-pixel share.
-4. **Sentinel-1 series:** polygon and ring medians of VV and VH backscatter in dB, and VV/VH, per orbit direction. [The brief cut off here: "and VV/VH".]
-5. **Break detection, contrast, outputs, tests and README spec:** not in the text I received. My default, pending the rest of the brief: a step-change search on the site-minus-ring difference series with the seasonal model from Section 5; the reported quantity is the break date with its uncertainty window, the size of the drop in NDVI and rise in BSI, and the NAIP check.
+4. **Sentinel-1 series:** polygon and ring medians of VV and VH backscatter in dB, and the VV/VH ratio (VV minus VH in dB), per orbit direction, from the RTC collection.
+5. **Series used for detection.** For each index, the site median minus the ring median per observation. The subtraction removes what the site shares with its surroundings (season, weather, sensor drift, the 2022 offset if it were ever misapplied to both). Observations with under 50 percent valid pixels in either polygon are dropped and counted.
 
-## 7. What a "yes" would let me start (Step 1)
+### Break detection: a single step in a seasonal regression
 
-1. Add the imagery dependencies to a `requirements.txt` for this project and install them into the existing venv.
-2. Tests first: offset harmonization, SCL masking, NDVI and BSI on known arrays, ring construction, same-season differencing and the seasonal step model on synthetic series, each shown to fail before the code exists.
-3. Build the site table from the primary records in Section 2 and the NC OneMap parcels (parcel geometry only for `parcel` and `address` confidence), and commit the table with its sources.
-4. Run the positive and negative controls before any announced site.
+**What is estimated.** For each site-minus-ring series, a model with a constant, two harmonic pairs (annual and semi-annual) and one step term at a candidate date, fitted by least squares. The candidate break date is searched over every observation date with at least eight observations on each side. The chosen date is the one with the smallest residual sum of squares; the step coefficient is the size of the change.
+
+**Uncertainty window.** The window is the span of candidate dates whose residual sum of squares is within the 95 percent band of the minimum under an F test with one restriction (the standard single-break confidence set), widened to the nearest valid observation on each side so that a cloud gap shows up as a wider window rather than a false precision. The window is reported as two dates.
+
+**Decision.** `cleared: yes` if the step in NDVI is a drop larger than the threshold and the step in BSI is a rise larger than its threshold, both with windows that overlap; `cleared: no` if no index passes its threshold; `cleared: uncertain` otherwise (one index passes, or the windows do not overlap, or fewer than 20 valid observations in the series). The Sentinel-1 series (VV, VH) are run the same way and reported as agreeing, disagreeing or no data; they do not change the decision because the SAR response to clearing (a drop in VH from lost canopy, a rise or fall in VV depending on roughness) is less consistent than the optical one, and the 2022 to 2026 Sentinel-1 gap thins the series. Thresholds are set on the calibration half of the random parcels before any site is run (Section 7).
+
+**Why this and not BFAST or CCDC.** The question is one dated event per polygon, not a per-pixel history of many breaks over a continent. BFAST (R) fits iterated multiple breaks to a regular time series and would need R plus interpolation to a regular grid, which fills cloud gaps with invented values; CCDC is a per-pixel, multi-band, multi-break method built for the Landsat archive and is far heavier than the problem needs. A single-step seasonal regression on the polygon series has four properties that matter here: it works on irregular dates, every piece of it can be unit-tested on synthetic series and shown to fail, the break date comes with a stated confidence set, and the result can be read off a plot. Its known weakness, stated: it finds exactly one break, so a site cleared in two phases reports the larger phase, and a site that was logged and then built reports the earlier of the two if it is larger. The NAIP check is the guard for that case.
+
+### Cleared area from a post-clearing classification
+
+For each `yes` or `uncertain` site: a pre-break composite (median of the last full growing season, May to September, before the window) and a post-break composite (median of the first full growing season after the window), both from masked Sentinel-2. A pixel is classed as cleared if its NDVI change is a drop beyond the pixel threshold and its BSI change is a rise beyond the pixel threshold; groups smaller than nine pixels (0.09 ha) are removed. Cleared area is the count of cleared pixels inside the analysis polygon times 0.01 ha. The pixel thresholds are set on the same calibration parcels as the series thresholds. The area is compared with the area digitized by hand from the first NAIP flight after the break (Section 7). No sample-based area adjustment is made, because the reference is one hand-digitized polygon per site, not a probability sample; the README says so.
+
+## 7. Validation plan (Step g), written before any result
+
+These numbers are fixed now and will not be changed after results are seen. If results miss them, the README says so.
+
+**Correct detection on a positive control.** All of: the site is reported `cleared: yes`; the estimated break date is within 92 days (three months) of the sourced construction-start or groundbreaking date; and, where a NAIP flight exists within 18 months after that date, the cleared area is within 25 percent of the area digitized from that NAIP image. A site reported `uncertain` counts as a miss. A site with no post-clearing NAIP within 18 months is scored on the date rule only, and the README says which sites those are.
+
+**False alarm on a negative control.** The site is reported `cleared: yes`. Negative controls are the withdrawn or denied North Carolina sites (Tract Mooresville, New Hill Apex, Tarboro NetZero, Iron Spur Forsyth if its parcels can be fixed) and the random matched parcels. An `uncertain` on a negative control is not a false alarm but is counted and reported.
+
+**Targets.**
+
+| Quantity | Target | Reason for the number |
+|---|---|---|
+| Detection rate on positive controls | at least 80 percent | with 10 to 13 positives, one or two misses from cloud gaps or phased clearing are expected; more than that means the method is not usable |
+| False-alarm rate on negative controls | at most 10 percent | farm rotation and timber harvest are common in these counties; a method that flags more than one parcel in ten is not separating construction from land use |
+| Date error, where a groundbreaking date exists | median absolute error at most 45 days; at most 92 days for 80 percent of detected positives | the Sentinel-2 revisit is 5 days but winter cloud gaps of 4 to 8 weeks are usual in the Carolinas |
+| Area error, where NAIP exists | within 25 percent for at least two thirds of scored positives | NAIP hand digitizing and 10 m pixels each carry edge error |
+
+**Threshold setting, to keep the test honest.** The random parcels are split in two by a fixed random seed recorded in the repo: a calibration half and an evaluation half. The series thresholds (minimum NDVI drop, minimum BSI rise) are set as the 95th percentile of the step sizes found on the calibration half, and the pixel thresholds the same way. Thresholds are then frozen and written to a file in the repo before any positive control or announced site is run. The false-alarm rate is reported on the evaluation half plus the withdrawn sites, never on the calibration half. A sensitivity band (thresholds at the 90th and 97.5th percentiles) is reported alongside, and if the detection or false-alarm result flips inside that band the README calls the result fragile.
+
+**What a result means.** Meeting all targets would mean that free imagery can date clearing at these sites to within about a season. Missing the detection target would mean the method is not reliable enough to use on the announced sites, and the announced-site results would be reported as exploratory only. A `yes` on an announced site is a cleared parcel, not a data center; the README states that limit.
+
+## 8. Sizes, run time and licences (Step h)
+
+**Download budget.** The brief caps downloads at 2 GB without a further OK. The estimate below says the full plan exceeds that, so the Step 1 summary asks before any imagery is read.
+
+Assumptions, each stated so it can be corrected: analysis window = parcel bounding box plus 500 m on each side; parcel area 50 to 650 acres, so the window is 2.5 to 7 km2 or 25,000 to 70,000 pixels at 10 m; Sentinel-2 bands read = B2, B4, B8 at 10 m plus B11 and SCL at 20 m, about 7 bytes per 10 m pixel per observation before compression; Sentinel-2 items 2017 to 2026 after an item-level cloud filter (under 80 percent) = roughly 450 to 850 per site (tile overlap doubles the count for some sites); Sentinel-1 RTC VV and VH as float32 = 8 bytes per pixel, roughly 300 to 600 observations per site over the same years with the 2022 to 2026 gap.
+
+| Item | Per site | Count | Total |
+|---|---|---|---|
+| Sentinel-2 window reads | 80 to 400 MB | about 30 analyzable sites and controls | 2.4 to 12 GB |
+| Sentinel-1 RTC window reads | 60 to 320 MB | same 30 | 1.8 to 10 GB |
+| Random matched parcels, Sentinel-2 only, B4, B8, SCL, no ring | 10 to 40 MB | 10 per site, about 300 | 3 to 12 GB |
+| NAIP chips, 4 bands at native resolution, 1 km square, before and after | 4 to 12 MB per pair | about 40 pairs | 0.2 to 0.5 GB |
+| NC OneMap parcels, per-county zip files (S3 index read 2026-12-03: Edgecombe 12 MB, Cherokee 20 MB, Burke 29 MB, Caldwell 32 MB, Chatham 33 MB, Catawba 56 MB, Forsyth 64 MB; the index listing was truncated at 1,000 keys so the other counties were not seen, and a statewide file was not seen) | 12 to 65 MB | about 15 NC counties | about 0.3 to 0.8 GB |
+| Annual NLCD, NC clip for one or two years | under 100 MB | 2 | under 0.2 GB |
+
+Total: roughly 9 to 36 GB of transient reads, of which nothing but the derived series, thresholds, chips and tables (well under 100 MB) is kept. These are COG range reads over HTTPS, not file downloads, but they are bytes pulled over the network and the cap is read as applying to them. Ways to cut, for the Step 1 decision: 5 random parcels per site instead of 10 (halves the largest line), a 300 m ring instead of 500 m (about 40 percent less per site), Sentinel-1 only for sites whose Sentinel-2 series has a gap longer than 60 days near the expected date, and a hard per-site cap with the run stopping and reporting if it is reached. The first site run will measure the real bytes and the memo will be corrected to the measurement.
+
+**Run time (estimate, to be measured on the first site).** One site is 500 to 1,500 HTTP range reads per sensor; at 5 to 10 reads per second that is 2 to 5 minutes per sensor per site on a laptop, so about 2 to 5 hours for 30 sites and both sensors, plus 1 to 3 hours for 300 random parcels. The break search is seconds per site. Everything is cached to disk after the first read so re-runs are minutes.
+
+**Storage in the repo.** Derived series as CSV (under 10 MB), thresholds and seeds as JSON, chips as PNG (NAIP is public domain, so chips can be committed if small; see below), plots as PNG or SVG. `data/raw/` is ignored by git and holds the parcel file, NLCD clip and any cached windows.
+
+**Licences, as read on 2026-12-03.**
+
+| Item | Licence as read | Where read | What it requires |
+|---|---|---|---|
+| Sentinel-1 and Sentinel-2 data | "free, full and open access"; use for reproduction, distribution, adaptation and combination is granted; modified data must carry the notice "Contains modified Copernicus Sentinel data [Year]" | Legal notice on the use of Copernicus Sentinel Data and Service Information (European Commission PDF, sentinels.copernicus.eu, read in full) | The notice on every figure and in the README |
+| Sentinel-1 RTC (Planetary Computer derived product) | STAC collection `license` field: CC-BY-4.0; providers: Catalyst (processor), Microsoft (host, licensor) | planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-1-rtc | Attribution to Microsoft and Catalyst alongside the Copernicus notice |
+| Sentinel-2 L2A and Sentinel-1 GRD on the Planetary Computer | STAC `license` field reads "proprietary" with a link to the ESA Sentinel terms; ESA is listed as licensor | the two collection records | The Copernicus notice above governs |
+| NAIP | STAC `license` field "proprietary" on both catalogs; Earth Search's licence link is titled "Public Domain" and points to fsa.usda.gov policies; USDA FSA is the licensor | planetarycomputer and earth-search collection records | Credit "USDA FSA NAIP [year]"; chips may be stored in the repo if small |
+| NC OneMap statewide parcels | "free and unrestricted use policy" | nconemap.gov/pages/terms (read 2026-12-02) | Owner names are not written into the repo (project rule, not a licence term) |
+| Annual NLCD | no licence line on the MRLC page; USGS products are normally public domain; not verified on the page | mrlc.gov (read 2026-12-02) | Cite the product and year |
+| Out-of-state parcel geometry | to be read per county from the logs in `docs/site_search_2026-12-03/` before any download | county pages | Stated per county in the site table notes |
+| Python packages to add | pystac-client Apache-2.0; planetary-computer MIT; odc-stac Apache License 2.0 (pyproject in the repository; the PyPI licence field is empty); rioxarray Apache-2.0; xarray Apache-2.0; dask BSD-3-Clause; pyarrow Apache-2.0 | PyPI JSON metadata and the odc-stac repository, read 2026-12-03 | None beyond notices |
+
+Versions seen on PyPI on 2026-12-03: pystac-client 0.9.1, planetary-computer 1.0.0, odc-stac 0.5.3, rioxarray 0.25.2, xarray 2026.12.0, dask 2026.11.0, pyarrow 26.0.1. The versions installed will be pinned in `requirements.txt` at install time.
+
+## 9. Sources that were blocked, left as blocked
+
+Per the Step 0 review, a 403, interstitial or login page is recorded and not worked around. The full lists with URLs are at the end of each search log. Summary by host:
+
+| Host | What was wanted | What happened |
+|---|---|---|
+| charlottenc.gov rezoning pages (2023-030, 2024-144, 2025-082) and the data-center moratorium FAQ | staff analyses, site plans | Akamai interstitial, no content; the approved 2024-144 site plan was found on gis.charlottenc.gov instead |
+| statesvillenc.net and its locable.com mirror | council posts and minutes for Compass ZC25-13 | HTTP 403 |
+| chathamcountync.gov data-center page and documents 77129, 77422, 77424, 75562 | Eco TIP West records | HTTP 403 |
+| starw1.ncuc.gov | NCUC docket search | HTTP 403 |
+| personcountync.gov news and documents; personcountyedc.com minutes | Microsoft Person County | HTTP 403 |
+| greensboro-nc.gov document 53636 and news 17248 | ImpactData | HTTP 403 |
+| rockinghamcountync.gov pview 55167 | Enovum NC-1 | HTTP 403 |
+| pub-alamance-nc.escribemeetings.com; citizenportal.ai | Alamance records | HTTP 403 |
+| businesswire.com; investor.unifi.com | DC BLOX release; Unifi filing | HTTP 403 |
+| ncnewsline.com, datacenterdynamics.com tag page | leads only | HTTP 403 |
+| Mecklenburg County Air Quality application viewer | Digital Realty generator review | password required |
+| Mecklenburg building permits (Accela); Catawba County GIS | permits; parcels | no fetchable endpoint found |
+| Several agenda packets (Tarboro Aug 18 2025; Catawba Dec 15 2025; Rutherford; Guilford Aug 12 2026; local.microsoft.com NC PDF) | packets | over the fetch size limit |
+| Image-only PDFs (Mooresville Sept 2025 minutes; Davidson Oct 20 2026 agenda) | minutes | no OCR; Mooresville pages were read visually |
+
+Hosts that returned 404 for guessed URLs are not blocked; they are listed in the logs as not found.
+
+## 10. Build plan as approved on 2026-12-03
+
+Steps from the brief, with the three changes from the review:
+
+1. Finalize the site table (NC plus Virginia, South Carolina and Georgia positive controls), with tests for required columns, valid dates and confidence values. First chase the Boyd Farms and Lyle Creek parcels from Catawba County records. Stop and summarize after this step.
+2. Build the Sentinel-2 and Sentinel-1 series for every analyzable site and control, with a test that a series crossing January 2022 fails if it is not harmonized for Processing Baseline 04.00. Needs the download decision from Section 8 first.
+3. Run break detection; per site report cleared yes/no/uncertain, the date with its window, cleared area, and which sensors agree.
+4. Score against Section 7; put the confusion table in the README; say plainly if targets are missed.
+5. NAIP before-and-after chips for every detection and every miss.
+6. Outputs: statewide map by status, per-site series plots with the break marked, one before-and-after animation for the clearest case, colour-blind-readable colours.
+7. README: question, data, method, validation results, limits.
+
+Commit locally after each step; never push; blocked sources stay blocked.
 
 ## Sources read for this memo
 
-Listed in the sections above with the date read. Searches and pages that failed to open are listed in Section 2 under "Blocked".
+Listed in the sections above with the date read. Searches and pages that failed to open are listed in Section 9 and at the end of each search log.
