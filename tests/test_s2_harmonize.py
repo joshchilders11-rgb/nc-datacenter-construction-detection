@@ -128,3 +128,29 @@ def test_control_missing_or_unparseable_baseline_is_rejected():
         assert_harmonized([_obs("2019-05-01", None, 0)])
     with pytest.raises(HarmonizationError):
         assert_harmonized([_obs("2019-05-01", "N/A", 0)])
+
+
+# Two tiles on one solar day can carry different baselines (one tile reprocessed).
+# The merged pixels can only be converted with one offset, so the day is usable
+# only if every baseline present maps to the same per-band offsets.
+def test_common_offsets_accepts_two_baselines_with_identical_offsets():
+    from s2_harmonize import common_offsets
+    by_baseline = {"04.00": ({"B02": -1000, "B04": -1000, "B08": -1000, "B11": -1000}, 10000),
+                   "05.10": ({"B02": -1000, "B04": -1000, "B08": -1000, "B11": -1000}, 10000)}
+    offsets, quant, label = common_offsets(by_baseline)
+    assert offsets["B04"] == -1000 and quant == 10000
+    assert label == "04.00"  # the lowest baseline is reported, so the date check stays conservative
+
+
+def test_common_offsets_rejects_baselines_whose_offsets_differ():
+    from s2_harmonize import HarmonizationError, common_offsets
+    by_baseline = {"03.00": ({}, 10000), "05.10": ({"B04": -1000}, 10000)}
+    with pytest.raises(HarmonizationError):
+        common_offsets(by_baseline)
+
+
+def test_common_offsets_rejects_differing_quantification():
+    from s2_harmonize import HarmonizationError, common_offsets
+    by_baseline = {"04.00": ({"B04": -1000}, 10000), "05.10": ({"B04": -1000}, 20000)}
+    with pytest.raises(HarmonizationError):
+        common_offsets(by_baseline)

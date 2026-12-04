@@ -33,11 +33,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import imagery  # noqa: E402
 from geometry import analysis_polygon, control_ring, local_utm_epsg  # noqa: E402
 from s2_harmonize import assert_harmonized  # noqa: E402
-from series_core import event_period, time_window  # noqa: E402
+from series_core import CONTROL_ROLES, event_period, time_window  # noqa: E402
 
 PROJECT = Path(__file__).resolve().parents[1]
 SITES = PROJECT / "data" / "sites.csv"
 PARCELS = PROJECT / "data" / "raw" / "parcels"
+RANDOM_RECORD = PROJECT / "data" / "random_parcels.json"
 OUT = PROJECT / "outputs" / "series"
 BUDGET = OUT / "budget.json"
 BUDGET_STOP_BYTES = 38 * 1024**3  # stop below the 40 GB streamed-read ceiling
@@ -51,7 +52,26 @@ def load_sites():
 
 def parcel_path(site_id, state):
     p = PARCELS / state.lower() / f"{site_id}.geojson"
+    if not p.exists():
+        p = PARCELS / "random" / f"{site_id}.geojson"
     return p if p.exists() else None
+
+
+def random_rows(rows):
+    """Pseudo site rows for the random matched parcels in data/random_parcels.json:
+    role random_control, the control site's state, county and dates, so that the
+    time window and land-cover year are the control's."""
+    if not RANDOM_RECORD.exists():
+        return []
+    by_id = {r["site_id"]: r for r in rows}
+    out = []
+    for sid, rec in json.loads(RANDOM_RECORD.read_text())["sites"].items():
+        for a in rec.get("accepted", []):
+            base = by_id[sid]
+            out.append({**base, "site_id": a["random_id"], "role": "random_control", "analyzable": "yes",
+                        "name": f"random parcel {a['k'] if 'k' in a else a['random_id'][-1]} for {sid}",
+                        "notes": f"random matched parcel; control {sid}; {a['half']} half"})
+    return out
 
 
 def load_all_parcels(rows):
@@ -64,14 +84,19 @@ def load_all_parcels(rows):
 
 
 def budget_total():
-    if BUDGET.exists():
-        return sum(v["bytes_total"] for v in json.loads(BUDGET.read_text()).values())
-    return 0
+    """Sum of bytes_total over every site manifest. Manifests are the record, so
+    several runner processes can share the folder without a write race."""
+    return sum(json.loads(p.read_text()).get("bytes_total", 0) for p in OUT.glob("*_manifest.json"))
 
 
 def budget_add(site_id, rec):
-    data = json.loads(BUDGET.read_text()) if BUDGET.exists() else {}
-    data[site_id] = rec
+    """Convenience summary rebuilt from the manifests (not the source of truth)."""
+    data = {}
+    for p in sorted(OUT.glob("*_manifest.json")):
+        m = json.loads(p.read_text())
+        data[m["site_id"]] = {"bytes_total": m.get("bytes_total"), "seconds": m.get("seconds_total"),
+                              "plan": m.get("plan"), "finished": m.get("finished")}
+    data["_total_bytes"] = sum(v["bytes_total"] or 0 for k, v in data.items() if not k.startswith("_"))
     BUDGET.write_text(json.dumps(data, indent=1))
 
 
@@ -92,7 +117,7 @@ def plan_for(row):
 
 
 def lulc_year_for(row):
-    ev = event_period(row) if row["role"] in ("positive_control", "negative_control") else None
+    ev = event_period(row) if row["role"] in CONTROL_ROLES else None
     return (ev[0].year - 1) if ev else 2017
 
 
@@ -100,6 +125,7 @@ def run_site(row, parcels, cat, do_s1=True, plan=None):
     sid = row["site_id"]
     t_start = time.time()
     b_start = imagery.received_bytes()
+    p_start = imagery.process_received_bytes()
     plan = plan or plan_for(row)
     epsg, site, poly, ring = site_geometry(row, parcels)
     gbox = imagery.aligned_geobox(ring.bounds, epsg)
@@ -176,7 +202,14 @@ def run_site(row, parcels, cat, do_s1=True, plan=None):
         else:
             log["s1"] = {"days_by_state": {}, "note": "no Sentinel-1 RTC items in the window"}
 
-    log["bytes_total"] = int(imagery.received_bytes() - b_start)
+    p_end = imagery.process_received_bytes()
+    if p_start is not None and p_end is not None:
+        log["bytes_total"] = int(p_end - p_start)
+        log["bytes_method"] = "nettop, this process only"
+    else:
+        log["bytes_total"] = int(imagery.received_bytes() - b_start)
+        log["bytes_method"] = "psutil, machine-wide (upper bound)"
+    log["bytes_machine_wide"] = int(imagery.received_bytes() - b_start)
     log["seconds_total"] = round(time.time() - t_start, 1)
     log["finished"] = dt.datetime.now().isoformat(timespec="seconds")
     (OUT / f"{sid}_manifest.json").write_text(json.dumps(log, indent=1, default=str))
@@ -207,10 +240,14 @@ def main(argv):
     ap.add_argument("--plan", choices=["all", "monthly"], default=None)
     ap.add_argument("--no-s1", action="store_true")
     ap.add_argument("--force", action="store_true", help="rerun sites that already have a manifest")
+    ap.add_argument("--random", action="store_true", help="run the random matched parcels instead of the site table")
     a = ap.parse_args(argv)
     OUT.mkdir(parents=True, exist_ok=True)
     rows = load_sites()
-    parcels = load_all_parcels(rows)
+    rand = random_rows(rows)
+    parcels = load_all_parcels(rows + rand)
+    if a.random:
+        rows = rand
     todo = [r for r in rows if r["analyzable"] == "yes"
             and (not a.site or r["site_id"] in a.site)
             and (not a.roles or r["role"] in a.roles)

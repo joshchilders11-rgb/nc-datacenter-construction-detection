@@ -79,6 +79,10 @@ def _add_months(d, months):
     return dt.date(y, m, min(d.day, calendar.monthrange(y, m)[1]))
 
 
+# random_control rows are the random matched parcels; they carry their control site's dates
+CONTROL_ROLES = ("positive_control", "negative_control", "random_control")
+
+
 def event_period(row):
     """(first, last) dates of the event a control is anchored to, or None."""
     for col in ("groundbreaking_date", "construction_by_date", "permit_date"):
@@ -98,7 +102,7 @@ def time_window(row, today=None):
     the event (or bound) date; announced, watch and undated rows run from
     2017-01-01 to today."""
     today = today or dt.date.today()
-    ev = event_period(row) if row.get("role") in ("positive_control", "negative_control") else None
+    ev = event_period(row) if row.get("role") in CONTROL_ROLES else None
     if ev is None:
         return SERIES_START, today
     first, last = ev

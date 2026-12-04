@@ -95,3 +95,23 @@ def assert_harmonized(series):
     if problems:
         raise HarmonizationError("series not harmonized for Processing Baseline 04.00: " + "; ".join(problems))
     return None
+
+
+def common_offsets(by_baseline):
+    """Offsets for a solar day whose items carry several processing baselines.
+
+    odc-stac merges the day's tiles into one mosaic, so one set of offsets must
+    serve every pixel. The day is usable only if every baseline present maps to
+    the same per-band offsets and quantification value. Returns (offsets, quant,
+    label) where label is the lowest baseline, so that the acquisition-date
+    check in assert_harmonized stays conservative.
+    """
+    items = list(by_baseline.items())
+    offsets0, quant0 = items[0][1]
+    for baseline, (offsets, quant) in items[1:]:
+        if dict(offsets) != dict(offsets0):
+            raise HarmonizationError(f"baselines {sorted(by_baseline)} carry different BOA_ADD_OFFSET values; day not usable")
+        if quant != quant0:
+            raise HarmonizationError(f"baselines {sorted(by_baseline)} carry different QUANTIFICATION_VALUE; day not usable")
+    label = min(by_baseline, key=parse_baseline)
+    return offsets0, quant0, label

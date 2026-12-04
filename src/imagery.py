@@ -22,7 +22,7 @@ from odc.geo.geom import BoundingBox
 from rasterio import features
 
 from geometry import ring_landcover_keep
-from s2_harmonize import needs_offset, offsets_from_product_metadata, to_reflectance
+from s2_harmonize import common_offsets, needs_offset, offsets_from_product_metadata, to_reflectance
 from series_core import indices, polygon_stats, scl_valid_mask
 
 CATALOG = "https://planetarycomputer.microsoft.com/api/stac/v1"
@@ -38,7 +38,28 @@ def open_catalog():
 
 
 def received_bytes():
+    """Machine-wide received bytes (psutil). Per-observation deltas are an upper
+    bound and are inflated when several site runs share the machine."""
     return psutil.net_io_counters().bytes_recv
+
+
+def process_received_bytes():
+    """Bytes received by this process alone, from macOS nettop (one sample).
+    Returns None if nettop is unavailable; the caller then falls back to the
+    machine-wide counter and says so in the manifest."""
+    import os
+    import subprocess
+    try:
+        out = subprocess.run(["nettop", "-P", "-L", "1", "-p", str(os.getpid()), "-J", "bytes_in"],
+                             capture_output=True, text=True, timeout=20).stdout
+    except (OSError, subprocess.SubprocessError):
+        return None
+    total = 0
+    for line in out.splitlines()[1:]:
+        parts = line.split(",")
+        if len(parts) > 1 and parts[1].strip().isdigit():
+            total += int(parts[1])
+    return total
 
 
 def aligned_geobox(bounds_utm, epsg, resolution=10):
@@ -134,13 +155,19 @@ def s2_observation(items_day, gbox, site_mask, ring_mask, offsets: OffsetCache):
     rec = {"date": solar_day(items_day[0]).isoformat(), "item_ids": ";".join(i.id for i in items_day),
            "n_items": len(items_day), "site_valid_share": site_share, "ring_valid_share": ring_share,
            "item_cloud_cover": float(np.mean([i.properties["eo:cloud_cover"] for i in items_day]))}
-    baselines = {i.properties["s2:processing_baseline"] for i in items_day}
-    if len(baselines) != 1:
-        raise RuntimeError(f"{rec['date']}: mixed processing baselines on one day: {baselines}")
-    rec["baseline"] = baselines.pop()
+    baselines = sorted({i.properties["s2:processing_baseline"] for i in items_day})
+    rec["baselines_on_day"] = ";".join(baselines)
+    rec["baseline"] = baselines[0]
     rec["kept"] = site_share >= MIN_VALID_SHARE and ring_share >= MIN_VALID_SHARE
     if rec["kept"]:
-        band_offsets, quant = offsets.get(items_day[0])
+        # Two tiles on one day may carry different baselines (one reprocessed). The
+        # mosaic can only take one offset, so the day is used only if they agree.
+        by_baseline = {}
+        for it in items_day:
+            b = it.properties["s2:processing_baseline"]
+            if b not in by_baseline:
+                by_baseline[b] = offsets.get(it)
+        band_offsets, quant, rec["baseline"] = common_offsets(by_baseline)
         ds = _load(items_day, S2_BANDS, gbox, "uint16")
         refl = {}
         for b in S2_BANDS:
@@ -191,8 +218,8 @@ def s1_observation(items_day, gbox, site_mask, ring_mask):
     return rec
 
 
-def lulc_keep_mask(cat, gbox, year):
-    """Ring land-cover rule from io-lulc-annual-v02 for the given year (clamped to 2017 to 2023)."""
+def lulc_data(cat, gbox, year):
+    """Raw io-lulc-annual-v02 class codes on the geobox for the given year (clamped to 2017 to 2023)."""
     year = min(max(int(year), LULC_YEARS[0]), LULC_YEARS[1])
     items = [i for i in cat.search(collections=["io-lulc-annual-v02"], bbox=bbox4326(gbox)).item_collection()
              if i.properties["start_datetime"].startswith(str(year))]
@@ -200,4 +227,10 @@ def lulc_keep_mask(cat, gbox, year):
         raise RuntimeError(f"no io-lulc-annual-v02 item for {year}")
     ds = odc.stac.load(items, bands=["data"], geobox=gbox, resampling="nearest", dtype="uint8", chunks={}).compute()
     data = ds.data.isel(time=0).values if "time" in ds.data.dims else ds.data.values
-    return ring_landcover_keep(data), year, [i.id for i in items]
+    return data, year, [i.id for i in items]
+
+
+def lulc_keep_mask(cat, gbox, year):
+    """Ring land-cover rule from io-lulc-annual-v02 for the given year."""
+    data, year, ids = lulc_data(cat, gbox, year)
+    return ring_landcover_keep(data), year, ids

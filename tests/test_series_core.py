@@ -84,3 +84,11 @@ def test_announced_and_watch_windows_run_from_2017_to_today():
 def test_negative_control_without_a_date_runs_from_2017():
     today = dt.date(2026, 12, 4)
     assert time_window(_row(role="negative_control"), today=today) == (dt.date(2017, 1, 1), today)
+
+
+def test_time_window_treats_a_random_matched_parcel_like_its_control():
+    # A random parcel carries its control site's dates and the role random_control;
+    # it must get the same 18-months-before to 12-months-after window, not 2017 to today.
+    row = {"role": "random_control", "groundbreaking_date": "2021-04-01", "construction_by_date": "", "permit_date": ""}
+    start, end = time_window(row, today=dt.date(2026, 12, 4))
+    assert (start, end) == (dt.date(2019, 10, 1), dt.date(2022, 4, 1))
