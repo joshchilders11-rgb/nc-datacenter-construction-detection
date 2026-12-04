@@ -119,3 +119,13 @@ def test_bytes_record_clamps_a_negative_machine_wide_delta():
     assert "negative" in rec["bytes_method"]
     rec2 = bytes_record(p_start=10, p_end=110, machine=500)
     assert rec2["bytes_total"] == 100 and rec2["bytes_method"].startswith("nettop")
+
+
+def test_control_window_end_is_capped_at_today():
+    """Added after a mutation sweep on 2026-12-04: removing the cap survived the suite."""
+    import datetime as dt
+    from series_core import time_window
+    row = {"role": "positive_control", "groundbreaking_date": "2026-06-15"}
+    start, end = time_window(row, today=dt.date(2026, 12, 4))
+    assert end == dt.date(2026, 12, 4)
+    assert start == dt.date(2024, 12, 15)
