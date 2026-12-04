@@ -93,7 +93,7 @@ def test_confusion_table_reports_an_all_sites_pass_flag():
 
 def test_random_rows_are_validated_too(monkeypatch, tmp_path):
     rec = tmp_path / "r.json"
-    rec.write_text(json.dumps({"sites": {"a": {"accepted": [{"random_id": "../evil"}]}}}))
+    rec.write_text(json.dumps({"sites": {"a": {"accepted": [{"random_id": "../evil", "half": "calibration", "k": 0}]}}}))
     monkeypatch.setattr(run_series, "RANDOM_RECORD", rec)
     with pytest.raises(ValueError):
         run_series.random_rows([{"site_id": "a", "state": "NC", "county": "X", "role": "positive_control", "name": "A", "notes": "",

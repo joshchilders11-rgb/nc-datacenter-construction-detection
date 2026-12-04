@@ -126,6 +126,7 @@ def random_rows(rows):
             out.append({**base, "site_id": a["random_id"], "role": "random_control", "analyzable": "yes",
                         "name": f"random parcel {a['k'] if 'k' in a else a['random_id'][-1]} for {sid}",
                         "notes": f"random matched parcel; control {sid}; {a['half']} half"})
+    check_site_rows(out)
     return out
 
 
