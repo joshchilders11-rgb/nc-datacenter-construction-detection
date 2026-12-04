@@ -1,0 +1,57 @@
+{
+ "site_id": "project_delta_stokes",
+ "plan": "monthly",
+ "epsg": 32617,
+ "window": [
+  "2017-01-01",
+  "2026-12-04"
+ ],
+ "geobox_shape": [
+  520,
+  603
+ ],
+ "site_pixels": 71580,
+ "ring_pixels": 70460,
+ "ring_pixels_after_landcover": 65208,
+ "lulc_year": 2017,
+ "lulc_items": [
+  "17S-2017"
+ ],
+ "site_area_ha": 739.1264093756549,
+ "analysis_polygon_ha": 716.2733546617875,
+ "ring_area_ha": 704.4653215087155,
+ "parcel_file": "data/raw/parcels/nc/project_delta_stokes.geojson",
+ "s2": {
+  "solar_days_in_window": 443,
+  "days_read": 126,
+  "days_kept": 114,
+  "baselines": [
+   "02.12",
+   "03.00",
+   "04.00",
+   "05.09",
+   "05.10",
+   "05.11",
+   "05.12",
+   "05.13"
+  ],
+  "offsets_by_baseline": {
+   "02.12": 0,
+   "03.00": 0,
+   "04.00": -1000,
+   "05.10": -1000,
+   "05.09": -1000,
+   "05.11": -1000,
+   "05.12": -1000,
+   "05.13": -1000
+  },
+  "metadata_reads": 8,
+  "errors": 0,
+  "bytes": 2483113984
+ },
+ "bytes_machine_wide": 2547447808,
+ "bytes_total": 681348984,
+ "bytes_method": "nettop, this process only",
+ "seconds_total": 593.0,
+ "finished": "2026-12-04T14:15:27"
+}

@@ -1,0 +1,52 @@
+{
+ "site_id": "aligned_iad03_sterling_r1",
+ "plan": "monthly",
+ "epsg": 32618,
+ "window": [
+  "2020-11-17",
+  "2023-05-17"
+ ],
+ "geobox_shape": [
+  123,
+  124
+ ],
+ "site_pixels": 145,
+ "ring_pixels": 10098,
+ "ring_pixels_after_landcover": 5456,
+ "lulc_year": 2021,
+ "lulc_items": [
+  "18S-2021",
+  "17S-2021"
+ ],
+ "site_area_ha": 2.0488721951131628,
+ "analysis_polygon_ha": 1.4433986975807438,
+ "ring_area_ha": 101.0294831076973,
+ "parcel_file": "data/raw/parcels/random/aligned_iad03_sterling_r1.geojson",
+ "s2": {
+  "solar_days_in_window": 228,
+  "days_read": 35,
+  "days_kept": 29,
+  "baselines": [
+   "02.12",
+   "03.00",
+   "04.00",
+   "05.09",
+   "05.10"
+  ],
+  "offsets_by_baseline": {
+   "02.12": 0,
+   "03.00": 0,
+   "04.00": -1000,
+   "05.10": -1000,
+   "05.09": -1000
+  },
+  "metadata_reads": 5,
+  "errors": 0,
+  "bytes": 174539776
+ },
+ "bytes_machine_wide": 210627584,
+ "bytes_total": 76938086,
+ "bytes_method": "nettop, this process only",
+ "seconds_total": 69.6,
+ "finished": "2026-12-04T14:15:01"
+}

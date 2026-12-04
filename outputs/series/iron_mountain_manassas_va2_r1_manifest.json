@@ -40,5 +40,7 @@
  "bytes_total": 78876938,
  "bytes_method": "nettop, this process only",
  "seconds_total": 83.3,
- "finished": "2026-12-04T13:45:16"
+ "finished": "2026-12-04T13:45:16",
+ "read_rule": "one tile per solar day where one tile covers the window; else all tiles mosaicked",
+ "code_commit": "57e2735 (recorded after the run from the runner log; the field was added in ca0a519)"
 }
