@@ -1,0 +1,19 @@
+"""Season choice for the pre and post composites (memo Section 6)."""
+import datetime as dt
+
+from area_step import pre_post_seasons
+
+
+def test_pre_season_is_the_last_full_may_to_september_before_the_window():
+    # window starts in March 2021: the 2020 season is the last complete one before it
+    assert pre_post_seasons(dt.date(2021, 3, 1), dt.date(2021, 4, 1))[0] == 2020
+    # window starts in October 2021: the 2021 season ended in September, so it counts
+    assert pre_post_seasons(dt.date(2021, 10, 5), dt.date(2021, 11, 1))[0] == 2021
+    # window starts mid-season: that season is not complete before the break
+    assert pre_post_seasons(dt.date(2021, 7, 1), dt.date(2021, 8, 1))[0] == 2020
+
+
+def test_post_season_is_the_first_full_may_to_september_after_the_window():
+    assert pre_post_seasons(dt.date(2021, 3, 1), dt.date(2021, 4, 1))[1] == 2021   # ends before May: 2021 season is whole
+    assert pre_post_seasons(dt.date(2021, 3, 1), dt.date(2021, 6, 1))[1] == 2022   # ends inside the season
+    assert pre_post_seasons(dt.date(2021, 3, 1), dt.date(2021, 11, 1))[1] == 2022

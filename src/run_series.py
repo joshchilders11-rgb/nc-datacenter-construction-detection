@@ -43,6 +43,7 @@ OUT = PROJECT / "outputs" / "series"
 BUDGET = OUT / "budget.json"
 BUDGET_STOP_BYTES = 38 * 1024**3  # stop below the 40 GB streamed-read ceiling
 MONTHLY_ATTEMPTS = 3
+MIN_RING_PIXELS = 100  # one hectare of usable ring; below this there is no series to build
 
 
 def load_sites():
@@ -86,7 +87,7 @@ def load_all_parcels(rows):
 def budget_total():
     """Sum of bytes_total over every site manifest. Manifests are the record, so
     several runner processes can share the folder without a write race."""
-    return sum(json.loads(p.read_text()).get("bytes_total", 0) for p in OUT.glob("*_manifest.json"))
+    return sum(max(0, int(json.loads(p.read_text()).get("bytes_total", 0) or 0)) for p in OUT.glob("*_manifest.json"))
 
 
 def budget_add(site_id, rec):
@@ -141,6 +142,13 @@ def run_site(row, parcels, cat, do_s1=True, plan=None):
            "parcel_file": str(parcel_path(sid, row["state"]).relative_to(PROJECT))}
     if ring_mask_lc.sum() < 0.2 * ring_mask.sum():
         log["ring_note"] = "fewer than 20 percent of ring pixels survive the land-cover rule"
+    if ring_mask_lc.sum() < MIN_RING_PIXELS:
+        # no usable ring means no site-minus-ring series; say so and read nothing
+        log.update(status="ring empty after the land-cover rule", bytes_total=0, seconds_total=round(time.time() - t_start, 1),
+                   finished=dt.datetime.now().isoformat(timespec="seconds"), s2={"days_read": 0, "days_kept": 0, "baselines": [], "bytes": 0})
+        (OUT / f"{sid}_manifest.json").write_text(json.dumps(log, indent=1, default=str))
+        budget_add(sid, log)
+        return log
 
     # ---- Sentinel-2
     days = imagery.s2_search(cat, gbox, start, end)
@@ -151,7 +159,8 @@ def run_site(row, parcels, cat, do_s1=True, plan=None):
     else:
         by_month = {}
         for d, items in days.items():
-            by_month.setdefault((d.year, d.month), []).append((d, items))
+            key = (d.year, d.month) if plan == "monthly" else (d.year, (d.month - 1) // 3)
+            by_month.setdefault(key, []).append((d, items))
         candidates = []
         for key in sorted(by_month):
             ordered = sorted(by_month[key], key=lambda di: np.mean([i.properties["eo:cloud_cover"] for i in di[1]]))
@@ -203,13 +212,17 @@ def run_site(row, parcels, cat, do_s1=True, plan=None):
             log["s1"] = {"days_by_state": {}, "note": "no Sentinel-1 RTC items in the window"}
 
     p_end = imagery.process_received_bytes()
-    if p_start is not None and p_end is not None:
+    machine = max(0, int(imagery.received_bytes() - b_start))
+    log["bytes_machine_wide"] = machine
+    # The per-process figure is used when nettop answered on both sides and saw traffic
+    # (a strictly positive delta); otherwise the machine-wide figure, an upper bound.
+    nettop_ok = p_start is not None and p_end is not None and p_end > p_start
+    if nettop_ok:
         log["bytes_total"] = int(p_end - p_start)
         log["bytes_method"] = "nettop, this process only"
     else:
-        log["bytes_total"] = int(imagery.received_bytes() - b_start)
+        log["bytes_total"] = machine
         log["bytes_method"] = "psutil, machine-wide (upper bound)"
-    log["bytes_machine_wide"] = int(imagery.received_bytes() - b_start)
     log["seconds_total"] = round(time.time() - t_start, 1)
     log["finished"] = dt.datetime.now().isoformat(timespec="seconds")
     (OUT / f"{sid}_manifest.json").write_text(json.dumps(log, indent=1, default=str))
@@ -237,7 +250,7 @@ def main(argv):
     ap.add_argument("--site", nargs="*", default=[])
     ap.add_argument("--roles", nargs="*", default=[])
     ap.add_argument("--states", nargs="*", default=[])
-    ap.add_argument("--plan", choices=["all", "monthly"], default=None)
+    ap.add_argument("--plan", choices=["all", "monthly", "quarterly"], default=None)
     ap.add_argument("--no-s1", action="store_true")
     ap.add_argument("--force", action="store_true", help="rerun sites that already have a manifest")
     ap.add_argument("--random", action="store_true", help="run the random matched parcels instead of the site table")

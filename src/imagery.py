@@ -234,3 +234,34 @@ def lulc_keep_mask(cat, gbox, year):
     """Ring land-cover rule from io-lulc-annual-v02 for the given year."""
     data, year, ids = lulc_data(cat, gbox, year)
     return ring_landcover_keep(data), year, ids
+
+
+def season_composite(cat, gbox, days, offsets: OffsetCache, max_days=6):
+    """Per-pixel median NDVI and BSI over the given solar days (a growing season),
+    masked per day with SCL. `days` is a list of (date, [items]) already known to
+    pass the gate, best first; at most max_days are read. Returns (ndvi, bsi,
+    n_days_used, bytes)."""
+    b0 = received_bytes()
+    ndvi_stack, bsi_stack, used = [], [], 0
+    for d, items in days[:max_days]:
+        by_baseline = {}
+        for it in items:
+            b = it.properties["s2:processing_baseline"]
+            if b not in by_baseline:
+                by_baseline[b] = offsets.get(it)
+        band_offsets, quant, _ = common_offsets(by_baseline)
+        ds = _load(items, S2_BANDS + ["SCL"], gbox, "uint16")
+        valid = scl_valid_mask(ds.SCL.values)
+        refl = {b: to_reflectance(ds[b].values, band_offsets.get(b, 0), quant) for b in S2_BANDS}
+        ndvi, bsi = indices(refl["B02"], refl["B04"], refl["B08"], refl["B11"])
+        ndvi = np.where(valid, ndvi, np.nan)
+        bsi = np.where(valid, bsi, np.nan)
+        ndvi_stack.append(ndvi)
+        bsi_stack.append(bsi)
+        used += 1
+    if not used:
+        return None, None, 0, received_bytes() - b0
+    with np.errstate(all="ignore"):
+        ndvi_med = np.nanmedian(np.stack(ndvi_stack), axis=0)
+        bsi_med = np.nanmedian(np.stack(bsi_stack), axis=0)
+    return ndvi_med, bsi_med, used, received_bytes() - b0

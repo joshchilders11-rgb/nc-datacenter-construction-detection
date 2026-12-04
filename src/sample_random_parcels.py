@@ -34,7 +34,7 @@ RANDOM_DIR = PARCELS / "random"
 IDS_DIR = RANDOM_DIR / "ids"
 RECORD = PROJECT / "data" / "random_parcels.json"
 ATTR_BATCH = 2000
-MAX_EXAMINED = 40000
+MAX_EXAMINED = 120000
 
 
 def county_ids(layer, key, fetcher):
@@ -87,7 +87,7 @@ def candidate_stream(layer, ids_order, epsg, fetcher, cat, lulc_year, site_area_
                    "geom": geom, "geom4326": geom4326, "lulc_class": lulc_class}
 
 
-def run_site(row, parcels, cat, n):
+def run_site(row, parcels, cat, n, record):
     sid = row["site_id"]
     key = (row["state"], row["county"])
     if key not in pl.LAYERS:
@@ -100,6 +100,14 @@ def run_site(row, parcels, cat, n):
     # keep away from every site-table parcel in the same state (all within this UTM zone or near it)
     others = [g.to_crs(epsg).geometry.union_all() for s, g in parcels.items()
               if load_sites_by_id()[s]["state"] == row["state"]]
+    # parcels already drawn for other control sites in the same state count as taken:
+    # the same seeded order would otherwise hand two similar-sized sites the same parcels
+    for other_sid, rec in record["sites"].items():
+        if other_sid != sid and rec.get("state") == row["state"]:
+            for a in rec.get("accepted", []):
+                f = RANDOM_DIR / f"{a['random_id']}.geojson"
+                if f.exists():
+                    others.append(gpd.read_file(f).to_crs(epsg).geometry.union_all())
     counters = {"examined": 0, "null_acreage": 0, "passed_acreage_screen": 0, "land_cover_reads": 0}
     accepted, rejected = select(candidate_stream(layer, order, epsg, fetcher, cat, lulc_year, site_area_ha, counters),
                                 site_area_ha, site_class, others, n=n)
@@ -146,6 +154,7 @@ def main(argv):
     record["rules"] = {"n_per_site": a.n, "seed": SEED, "area_factor": 2.0, "acreage_screen_factors": [0.4, 2.5],
                        "min_distance_m": 600, "land_cover": "io-lulc-annual-v02 dominant class, year before the event, nodata ignored",
                        "halves": "first two accepted = calibration, next two = evaluation",
+                       "no_reuse": "a parcel drawn for one control site is excluded (with the 600 m rule) for later sites in the same state; sites are processed in site-table order",
                        "max_ids_examined_per_site": MAX_EXAMINED}
     cat = imagery.open_catalog()
     for r in rows:
@@ -158,8 +167,11 @@ def main(argv):
         if sid in record["sites"] and record["sites"][sid].get("status") == "ok" and not a.force:
             print(f"{sid}: done already", flush=True)
             continue
+        for old in list(RANDOM_DIR.glob(f"{sid}_r*.geojson")):
+            old.unlink()
+        record["sites"].pop(sid, None)
         print(f"{sid}: start {dt.datetime.now():%H:%M:%S}", flush=True)
-        res = run_site(r, parcels, cat, a.n)
+        res = run_site(r, parcels, cat, a.n, record)
         record["sites"][sid] = res
         RECORD.write_text(json.dumps(record, indent=1))
         print(f"{sid}: {res['status']}; examined {res.get('counters', {}).get('examined')}, rejected {res.get('rejected_by_reason')}, "
