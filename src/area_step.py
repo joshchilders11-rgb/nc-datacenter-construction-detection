@@ -118,10 +118,20 @@ def composites_for(site_id, row, parcels, cat, window):
         total = max(0, int(imagery.received_bytes() - b_start))
         out["bytes"] = total
         out["bytes_method"] = "machine-wide"
-        (SERIES / f"{site_id}__area_manifest.json").write_text(json.dumps(
-            {"site_id": f"{site_id}__area", "kind": "area_step composites", "bytes_total": total,
-             "bytes_method": "machine-wide", "window": window, "finished": dt.datetime.now().isoformat(timespec="seconds")}, indent=1))
+        write_area_manifest(site_id, total, window)
     return out, comps, site_mask
+
+
+def write_area_manifest(site_id, delta_bytes, window):
+    """Add this run's bytes to the site's __area manifest (reruns with --force
+    must not erase earlier usage from the budget)."""
+    p = SERIES / f"{site_id}__area_manifest.json"
+    prev = json.loads(p.read_text()) if p.exists() else {}
+    p.write_text(json.dumps(
+        {"site_id": f"{site_id}__area", "kind": "area_step composites",
+         "bytes_total": int(prev.get("bytes_total") or 0) + int(delta_bytes), "runs": int(prev.get("runs") or 0) + 1,
+         "last_run_bytes": int(delta_bytes), "bytes_method": "machine-wide", "window": window,
+         "finished": dt.datetime.now().isoformat(timespec="seconds")}, indent=1))
 
 
 def pixel_deltas(comps, site_mask):

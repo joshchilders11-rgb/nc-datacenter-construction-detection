@@ -50,3 +50,13 @@ def test_season_days_counts_failed_gate_reads_against_the_cap(monkeypatch):
     monkeypatch.setattr(imagery, "s2_gate", failing_gate)
     out, tried = area_step.season_days(2021, None, None, None, max_days=4, max_tried=5)
     assert out == [] and tried == 5 and len(calls) == 5
+
+
+def test_area_manifest_accumulates_bytes_across_reruns(tmp_path, monkeypatch):
+    import json
+    import area_step
+    monkeypatch.setattr(area_step, "SERIES", tmp_path)
+    area_step.write_area_manifest("site_x", 100, ["2020-01-01", "2020-06-01"])
+    area_step.write_area_manifest("site_x", 50, ["2020-01-01", "2020-06-01"])
+    m = json.loads((tmp_path / "site_x__area_manifest.json").read_text())
+    assert m["bytes_total"] == 150 and m["runs"] == 2 and m["site_id"] == "site_x__area"
