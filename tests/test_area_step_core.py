@@ -34,3 +34,19 @@ def test_season_days_stops_after_max_tried_gate_reads(monkeypatch):
     monkeypatch.setattr(imagery, "s2_gate", fake_gate)
     out, tried = area_step.season_days(2021, None, None, None, max_days=4, max_tried=7)
     assert out == [] and tried == 7 and len(calls) == 7
+
+
+def test_season_days_counts_failed_gate_reads_against_the_cap(monkeypatch):
+    import datetime as dt
+    from types import SimpleNamespace
+    import area_step, imagery
+    days = {dt.date(2021, 5, 1) + dt.timedelta(days=5 * k): [SimpleNamespace(properties={"eo:cloud_cover": float(k)})]
+            for k in range(30)}
+    monkeypatch.setattr(imagery, "s2_search", lambda *a, **k: days)
+    calls = []
+    def failing_gate(items, gbox, m1, m2):
+        calls.append(1)
+        raise RuntimeError("read failed")
+    monkeypatch.setattr(imagery, "s2_gate", failing_gate)
+    out, tried = area_step.season_days(2021, None, None, None, max_days=4, max_tried=5)
+    assert out == [] and tried == 5 and len(calls) == 5

@@ -67,11 +67,11 @@ def season_days(year, cat, gbox, site_mask, max_days=MAX_DAYS, max_tried=MAX_TRI
     for day, items in ordered:
         if tried >= max_tried:
             break
+        tried += 1  # a failed read still counts against the cap
         try:
             valid, site_share, _ = imagery.s2_gate(items, gbox, site_mask, site_mask)
         except Exception:
             continue
-        tried += 1
         if site_share >= SITE_VALID_MIN:
             out.append((day, items))
         if len(out) >= max_days:
@@ -80,39 +80,47 @@ def season_days(year, cat, gbox, site_mask, max_days=MAX_DAYS, max_tried=MAX_TRI
 
 
 def composites_for(site_id, row, parcels, cat, window):
-    epsg, site, poly, ring = site_geometry(row, parcels)
-    gbox = imagery.aligned_geobox(poly.bounds, epsg)  # the analysis polygon only: smaller window than the series read
-    site_mask = imagery.rasterize(poly, gbox)
-    ws = dt.date.fromisoformat(window[0])
-    we = dt.date.fromisoformat(window[1])
-    pre_y, post_y = pre_post_seasons(ws, we)
-    offsets = imagery.OffsetCache()
-    out = {"pre_season": pre_y, "post_season": post_y, "window": window, "geobox_shape": list(gbox.shape)}
+    """Pre and post composites for one site. Bytes are measured machine-wide
+    around the whole function (gate reads included) and written to a
+    <site>__area manifest even when a read fails, so the Section 8 budget sees
+    every byte this step pulls."""
+    b_start = imagery.received_bytes()
+    out = {"window": window}
     comps = {}
-    total_bytes = 0
-    for tag, year in (("pre", pre_y), ("post", post_y)):
-        if dt.date(year, SEASON[1], 30) > dt.date.today():
-            out[f"{tag}_days"] = 0
-            out[f"{tag}_note"] = f"the {year} growing season has not ended yet"
-            comps[tag] = None
-            continue
-        days, tried = season_days(year, cat, gbox, site_mask)
-        out[f"{tag}_days_tried"] = tried
-        if len(days) < MIN_DAYS:
-            out[f"{tag}_days"] = len(days)
-            out[f"{tag}_note"] = f"fewer than {MIN_DAYS} usable days in the {year} growing season"
-            comps[tag] = None
-            continue
-        ndvi, bsi, used, b = imagery.season_composite(cat, gbox, days, offsets, MAX_DAYS)
-        total_bytes += b
-        out[f"{tag}_days"] = used
-        out[f"{tag}_dates"] = [d.isoformat() for d, _ in days[:used]]
-        comps[tag] = (ndvi, bsi)
-    out["bytes"] = int(total_bytes)
-    # the budget sums every *_manifest.json in outputs/series, so composite reads count too
-    (SERIES / f"{site_id}__area_manifest.json").write_text(json.dumps(
-        {"site_id": f"{site_id}__area", "kind": "area_step composites", "bytes_total": int(total_bytes),
-         "window": window, "finished": dt.datetime.now().isoformat(timespec="seconds")}, indent=1))
+    site_mask = None
+    try:
+        epsg, site, poly, ring = site_geometry(row, parcels)
+        gbox = imagery.aligned_geobox(poly.bounds, epsg)  # the analysis polygon only: smaller window than the series read
+        site_mask = imagery.rasterize(poly, gbox)
+        ws = dt.date.fromisoformat(window[0])
+        we = dt.date.fromisoformat(window[1])
+        pre_y, post_y = pre_post_seasons(ws, we)
+        offsets = imagery.OffsetCache()
+        out.update({"pre_season": pre_y, "post_season": post_y, "geobox_shape": list(gbox.shape)})
+        for tag, year in (("pre", pre_y), ("post", post_y)):
+            if dt.date(year, SEASON[1], 30) > dt.date.today():
+                out[f"{tag}_days"] = 0
+                out[f"{tag}_note"] = f"the {year} growing season has not ended yet"
+                comps[tag] = None
+                continue
+            days, tried = season_days(year, cat, gbox, site_mask)
+            out[f"{tag}_days_tried"] = tried
+            if len(days) < MIN_DAYS:
+                out[f"{tag}_days"] = len(days)
+                out[f"{tag}_note"] = f"fewer than {MIN_DAYS} usable days in the {year} growing season"
+                comps[tag] = None
+                continue
+            ndvi, bsi, used, _ = imagery.season_composite(cat, gbox, days, offsets, MAX_DAYS)
+            out[f"{tag}_days"] = used
+            out[f"{tag}_dates"] = [d.isoformat() for d, _ in days[:used]]
+            comps[tag] = (ndvi, bsi)
+    finally:
+        total = max(0, int(imagery.received_bytes() - b_start))
+        out["bytes"] = total
+        out["bytes_method"] = "machine-wide"
+        (SERIES / f"{site_id}__area_manifest.json").write_text(json.dumps(
+            {"site_id": f"{site_id}__area", "kind": "area_step composites", "bytes_total": total,
+             "bytes_method": "machine-wide", "window": window, "finished": dt.datetime.now().isoformat(timespec="seconds")}, indent=1))
     return out, comps, site_mask
 
 
