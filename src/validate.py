@@ -12,7 +12,10 @@ PERMIT_AFTER_MONTHS = 12
 AREA_TOLERANCE = 0.25
 DETECTION_TARGET = 0.80
 FALSE_ALARM_TARGET = 0.10
-EXCLUDED_FROM_HEADLINE = {"quarry_commerce_center_chantilly"}  # decision of 2026-12-04: scored, reported separately
+# Decision of 2026-12-04 (memo Section 7): scored under its rule, reported separately,
+# left out of the headline detection rate because its prior zoning suggests it may
+# have had no vegetation to clear. The all-sites rate is always reported beside it.
+EXCLUDED_FROM_HEADLINE = {"quarry_commerce_center_chantilly": "prior MR-HI zoning; may have had no vegetation to clear"}
 
 
 def _parse(text):
@@ -110,6 +113,9 @@ def confusion_table(positives, negatives):
          "negatives_scored": len(negatives), "false_alarms": fa,
          "negatives_uncertain": sum(1 for n in negatives if n.get("uncertain")),
          "excluded": [p.get("site_id") for p in positives if p.get("excluded_from_headline")]}
+    t["positives_all"] = len(positives)
+    t["detected_all"] = sum(1 for p in positives if p["detected"])
+    t["detection_rate_all"] = t["detected_all"] / len(positives) if positives else None
     t["detection_rate"] = detected / len(scored) if scored else None
     t["false_alarm_rate"] = fa / len(negatives) if negatives else None
     t["meets_detection_target"] = t["detection_rate"] is not None and t["detection_rate"] >= DETECTION_TARGET

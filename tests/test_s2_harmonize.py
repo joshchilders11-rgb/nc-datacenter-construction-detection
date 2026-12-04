@@ -109,3 +109,22 @@ def test_control_pre_baseline_item_with_an_offset_applied_is_rejected():
 
 def test_all_pre_2022_series_needs_no_offset():
     assert_harmonized([_obs("2019-05-01", "02.12", 0), _obs("2020-05-01", "02.14", 0)]) is None
+
+
+def test_control_post_2022_acquisition_with_a_pre_04_baseline_is_rejected():
+    """Every scene acquired on or after 2022-01-25 was processed with 04.00 or later;
+    an older baseline on such a date means the metadata is wrong, so the series stops."""
+    with pytest.raises(HarmonizationError):
+        assert_harmonized([_obs("2022-02-10", "03.01", 0)])
+
+
+def test_pre_2022_acquisition_reprocessed_under_a_later_baseline_is_fine_with_its_offset():
+    """Collection 1 reprocessing gives old scenes baseline 05.00 and an offset."""
+    assert_harmonized([_obs("2019-05-01", "05.00", -1000)]) is None
+
+
+def test_control_missing_or_unparseable_baseline_is_rejected():
+    with pytest.raises(HarmonizationError):
+        assert_harmonized([_obs("2019-05-01", None, 0)])
+    with pytest.raises(HarmonizationError):
+        assert_harmonized([_obs("2019-05-01", "N/A", 0)])

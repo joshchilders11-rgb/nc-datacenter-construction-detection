@@ -18,3 +18,4 @@ pandas==2.3.3  # BSD-3-Clause
 pytest==9.2.0  # MIT
 requests==2.34.2  # Apache-2.0
 defusedxml==0.7.1  # PSF-2.0
+psutil==7.2.2  # BSD-3-Clause

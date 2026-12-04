@@ -71,11 +71,22 @@ def assert_harmonized(series):
     `series` is a list of dicts with keys datetime, baseline, offset_applied
     (the offset actually added to the DNs before reflectance was computed;
     None if none was applied). A post-04.00 observation must have a non-zero
-    offset recorded; a pre-04.00 observation must have none (0 or None).
+    offset recorded; a pre-04.00 observation must have none (0 or None); a
+    scene acquired on or after 2022-01-25 must report a 04.00 or later
+    baseline (older acquisitions reprocessed under Collection 1 may carry a
+    later baseline, which is fine as long as the offset came with it).
     """
     problems = []
     for obs in series:
-        needs = needs_offset(obs["baseline"])
+        try:
+            needs = needs_offset(obs["baseline"])
+        except (ValueError, AttributeError, TypeError):
+            problems.append(f"{obs['datetime']:%Y-%m-%d}: baseline missing or unparseable: {obs.get('baseline')!r}")
+            continue
+        when = obs["datetime"]
+        when = when if isinstance(when, dt.datetime) else dt.datetime.combine(when, dt.time())
+        if when >= OFFSET_START and not needs:
+            problems.append(f"{when:%Y-%m-%d}: acquired after {OFFSET_START:%Y-%m-%d} but baseline {obs['baseline']} is older than 04.00")
         applied = obs.get("offset_applied")
         if needs and not applied:
             problems.append(f"{obs['datetime']:%Y-%m-%d} baseline {obs['baseline']}: no BOA_ADD_OFFSET applied")

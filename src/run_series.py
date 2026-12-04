@@ -1,0 +1,239 @@
+"""Build the Sentinel-2 and Sentinel-1 series for one site or a set of sites.
+
+Usage (from the project folder, with the portfolio venv):
+  python src/run_series.py --site microsoft_arcola_business_park
+  python src/run_series.py --roles positive_control negative_control
+  python src/run_series.py --roles announced watch --states NC
+
+Plans (decision of 2026-12-04, memo Section 8):
+  all       controls: every solar day in the 18-months-before to 12-months-after
+            window that passes the SCL gate (at least half of the site and half
+            of the ring valid), plus Sentinel-1 RTC for one orbit direction.
+  monthly   announced and watch sites: 2017-01-01 to today; per calendar month
+            the clearest day (lowest item cloud cover) that passes the gate, up
+            to three days tried; no Sentinel-1.
+Outputs per site under outputs/series/: <site>_s2.csv, <site>_s1.csv,
+<site>_manifest.json (geometry, window, plan, items, baselines, offsets,
+bytes received, seconds). No raster is cached; only the series are kept.
+"""
+
+import argparse
+import csv
+import datetime as dt
+import json
+import sys
+import time
+from pathlib import Path
+
+import geopandas as gpd
+import numpy as np
+from shapely.ops import unary_union
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import imagery  # noqa: E402
+from geometry import analysis_polygon, control_ring, local_utm_epsg  # noqa: E402
+from s2_harmonize import assert_harmonized  # noqa: E402
+from series_core import event_period, time_window  # noqa: E402
+
+PROJECT = Path(__file__).resolve().parents[1]
+SITES = PROJECT / "data" / "sites.csv"
+PARCELS = PROJECT / "data" / "raw" / "parcels"
+OUT = PROJECT / "outputs" / "series"
+BUDGET = OUT / "budget.json"
+BUDGET_STOP_BYTES = 38 * 1024**3  # stop below the 40 GB streamed-read ceiling
+MONTHLY_ATTEMPTS = 3
+
+
+def load_sites():
+    with open(SITES, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def parcel_path(site_id, state):
+    p = PARCELS / state.lower() / f"{site_id}.geojson"
+    return p if p.exists() else None
+
+
+def load_all_parcels(rows):
+    out = {}
+    for r in rows:
+        p = parcel_path(r["site_id"], r["state"])
+        if p:
+            out[r["site_id"]] = gpd.read_file(p)
+    return out
+
+
+def budget_total():
+    if BUDGET.exists():
+        return sum(v["bytes_total"] for v in json.loads(BUDGET.read_text()).values())
+    return 0
+
+
+def budget_add(site_id, rec):
+    data = json.loads(BUDGET.read_text()) if BUDGET.exists() else {}
+    data[site_id] = rec
+    BUDGET.write_text(json.dumps(data, indent=1))
+
+
+def site_geometry(row, parcels):
+    gdf = parcels[row["site_id"]]
+    lon, lat = gdf.geometry.union_all().centroid.coords[0]
+    epsg = local_utm_epsg(lon, lat)
+    site = gdf.to_crs(epsg).geometry.union_all()
+    others = [g.to_crs(epsg).geometry.union_all() for sid, g in parcels.items() if sid != row["site_id"]]
+    others = [o for o in others if o.distance(site) < 600]
+    poly = analysis_polygon(site)
+    ring = control_ring(site, others)
+    return epsg, site, poly, ring
+
+
+def plan_for(row):
+    return "all" if row["role"] in ("positive_control", "negative_control") else "monthly"
+
+
+def lulc_year_for(row):
+    ev = event_period(row) if row["role"] in ("positive_control", "negative_control") else None
+    return (ev[0].year - 1) if ev else 2017
+
+
+def run_site(row, parcels, cat, do_s1=True, plan=None):
+    sid = row["site_id"]
+    t_start = time.time()
+    b_start = imagery.received_bytes()
+    plan = plan or plan_for(row)
+    epsg, site, poly, ring = site_geometry(row, parcels)
+    gbox = imagery.aligned_geobox(ring.bounds, epsg)
+    site_mask = imagery.rasterize(poly, gbox)
+    ring_mask = imagery.rasterize(ring, gbox)
+    keep, lulc_year, lulc_items = imagery.lulc_keep_mask(cat, gbox, lulc_year_for(row))
+    ring_mask_lc = ring_mask & keep
+    start, end = time_window(row)
+    log = {"site_id": sid, "plan": plan, "epsg": epsg, "window": [start.isoformat(), end.isoformat()],
+           "geobox_shape": list(gbox.shape), "site_pixels": int(site_mask.sum()), "ring_pixels": int(ring_mask.sum()),
+           "ring_pixels_after_landcover": int(ring_mask_lc.sum()), "lulc_year": lulc_year, "lulc_items": lulc_items,
+           "site_area_ha": site.area / 1e4, "analysis_polygon_ha": poly.area / 1e4, "ring_area_ha": ring.area / 1e4,
+           "parcel_file": str(parcel_path(sid, row["state"]).relative_to(PROJECT))}
+    if ring_mask_lc.sum() < 0.2 * ring_mask.sum():
+        log["ring_note"] = "fewer than 20 percent of ring pixels survive the land-cover rule"
+
+    # ---- Sentinel-2
+    days = imagery.s2_search(cat, gbox, start, end)
+    offsets = imagery.OffsetCache()
+    s2_rows = []
+    if plan == "all":
+        candidates = list(days.items())
+    else:
+        by_month = {}
+        for d, items in days.items():
+            by_month.setdefault((d.year, d.month), []).append((d, items))
+        candidates = []
+        for key in sorted(by_month):
+            ordered = sorted(by_month[key], key=lambda di: np.mean([i.properties["eo:cloud_cover"] for i in di[1]]))
+            candidates.append(ordered[:MONTHLY_ATTEMPTS])
+    def observe(d, items):
+        try:
+            return imagery.s2_observation(items, gbox, site_mask, ring_mask_lc, offsets)
+        except Exception as e:  # a failed read is recorded, not hidden
+            return {"date": d.isoformat(), "item_ids": ";".join(i.id for i in items), "n_items": len(items), "kept": False,
+                    "error": str(e)[:200], "baseline": items[0].properties.get("s2:processing_baseline"), "offset_applied": None}
+    if plan == "all":
+        for d, items in candidates:
+            s2_rows.append(observe(d, items))
+    else:
+        for month_days in candidates:
+            for d, items in month_days:
+                rec = observe(d, items)
+                s2_rows.append(rec)
+                if rec.get("kept"):
+                    break
+    kept = [r for r in s2_rows if r.get("kept")]
+    assert_harmonized([{"datetime": dt.datetime.fromisoformat(r["date"]), "baseline": r["baseline"], "offset_applied": r["offset_applied"]} for r in kept])
+    log["s2"] = {"solar_days_in_window": len(days), "days_read": len(s2_rows), "days_kept": len(kept),
+                 "baselines": sorted({r["baseline"] for r in kept if r.get("baseline")}),
+                 "offsets_by_baseline": {k: v[0].get("B04", 0) for k, v in offsets.by_baseline.items()},
+                 "metadata_reads": offsets.reads, "errors": sum(1 for r in s2_rows if r.get("error")),
+                 "bytes": int(sum(r.get("bytes", 0) for r in s2_rows))}
+    _write_csv(OUT / f"{sid}_s2.csv", s2_rows)
+
+    # ---- Sentinel-1 (controls only)
+    if do_s1 and plan == "all":
+        s1_days = imagery.s1_search(cat, gbox, start, end)
+        states = {}
+        for d, items in s1_days.items():
+            states.setdefault(items[0].properties["sat:orbit_state"], []).append((d, items))
+        if states:
+            chosen = max(states, key=lambda k: len(states[k]))
+            s1_rows = []
+            for d, items in states[chosen]:
+                try:
+                    s1_rows.append(imagery.s1_observation(items, gbox, site_mask, ring_mask_lc))
+                except Exception as e:
+                    s1_rows.append({"date": d.isoformat(), "item_ids": ";".join(i.id for i in items), "error": str(e)[:200]})
+            _write_csv(OUT / f"{sid}_s1.csv", s1_rows)
+            log["s1"] = {"orbit_state": chosen, "days_by_state": {k: len(v) for k, v in states.items()},
+                         "days_read": len(s1_rows), "errors": sum(1 for r in s1_rows if r.get("error")),
+                         "bytes": int(sum(r.get("bytes", 0) for r in s1_rows))}
+        else:
+            log["s1"] = {"days_by_state": {}, "note": "no Sentinel-1 RTC items in the window"}
+
+    log["bytes_total"] = int(imagery.received_bytes() - b_start)
+    log["seconds_total"] = round(time.time() - t_start, 1)
+    log["finished"] = dt.datetime.now().isoformat(timespec="seconds")
+    (OUT / f"{sid}_manifest.json").write_text(json.dumps(log, indent=1, default=str))
+    budget_add(sid, {"bytes_total": log["bytes_total"], "seconds": log["seconds_total"], "plan": plan, "finished": log["finished"]})
+    return log
+
+
+def _write_csv(path, rows):
+    if not rows:
+        path.write_text("")
+        return
+    keys = []
+    for r in rows:
+        for k in r:
+            if k not in keys:
+                keys.append(k)
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=keys)
+        w.writeheader()
+        w.writerows(rows)
+
+
+def main(argv):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--site", nargs="*", default=[])
+    ap.add_argument("--roles", nargs="*", default=[])
+    ap.add_argument("--states", nargs="*", default=[])
+    ap.add_argument("--plan", choices=["all", "monthly"], default=None)
+    ap.add_argument("--no-s1", action="store_true")
+    ap.add_argument("--force", action="store_true", help="rerun sites that already have a manifest")
+    a = ap.parse_args(argv)
+    OUT.mkdir(parents=True, exist_ok=True)
+    rows = load_sites()
+    parcels = load_all_parcels(rows)
+    todo = [r for r in rows if r["analyzable"] == "yes"
+            and (not a.site or r["site_id"] in a.site)
+            and (not a.roles or r["role"] in a.roles)
+            and (not a.states or r["state"] in a.states)]
+    cat = imagery.open_catalog()
+    for r in todo:
+        sid = r["site_id"]
+        if sid not in parcels:
+            print(f"{sid}: no parcel geometry; skipped", flush=True)
+            continue
+        if (OUT / f"{sid}_manifest.json").exists() and not a.force:
+            print(f"{sid}: manifest exists; skipped (use --force)", flush=True)
+            continue
+        if budget_total() > BUDGET_STOP_BYTES:
+            print(f"budget stop: {budget_total() / 1024**3:.1f} GiB received so far", flush=True)
+            return 2
+        print(f"{sid}: start {dt.datetime.now():%H:%M:%S} plan={a.plan or plan_for(r)}", flush=True)
+        log = run_site(r, parcels, cat, do_s1=not a.no_s1, plan=a.plan)
+        s2 = log["s2"]
+        print(f"{sid}: done in {log['seconds_total']}s, {log['bytes_total'] / 1e6:.0f} MB; S2 {s2['days_kept']}/{s2['days_read']} days kept"
+              f" (baselines {s2['baselines']}); S1 {log.get('s1', {}).get('days_read', 0)} days; total so far {budget_total() / 1e9:.2f} GB", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

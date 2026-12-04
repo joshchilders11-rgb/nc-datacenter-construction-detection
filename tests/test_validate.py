@@ -108,6 +108,9 @@ def test_confusion_table_counts_and_rates():
     assert t["negatives_scored"] == 10 and t["false_alarms"] == 1
     assert t["false_alarm_rate"] == pytest.approx(0.1)
     assert t["meets_detection_target"] is False and t["meets_false_alarm_target"] is True
+    # the all-sites rate is always reported next to the headline rate
+    assert t["positives_all"] == 4 and t["detected_all"] == 2 and t["detection_rate_all"] == pytest.approx(0.5)
+    assert t["excluded"] == [None] or len(t["excluded"]) == 1
 
 
 def test_control_area_rule_25_percent():

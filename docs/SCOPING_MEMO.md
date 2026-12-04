@@ -239,6 +239,18 @@ Total: roughly 9 to 36 GB of transient reads, of which nothing but the derived s
 | Random parcels, bytes read | to be filled at Step 2 |
 | Peak stored (cache plus outputs) | to be filled at Step 2 |
 
+**Read plan for Step 2, written on 2026-12-04 before any site was run.** A probe read of one 2.1 km window on 2026-12-04 measured one Sentinel-2 observation at about 6.1 MB for the four bands (B02, B04, B08, B11) at 10 m, 0.12 MB for the SCL band alone, 3.6 MB for one Sentinel-1 RTC observation (VV and VH) and 0.09 MB for one land-cover read, at about five seconds per Sentinel-2 day. At those costs, reading every scene from 2017 to the present for every site would exceed 40 GB, so the plan is:
+
+1. **SCL gate first.** For each solar day the SCL band is read alone; the four reflectance bands are read only if at least half of the site pixels and half of the ring pixels are valid (SCL classes 4, 5, 6, 7). Days that fail the gate are counted but cost about 2 percent of a full read.
+2. **Controls (positive and negative): every gated day** from 18 months before to 12 months after the event or bound date, plus Sentinel-1 RTC for the one orbit direction with more observations in that window (the two directions see the ground at different angles, so one direction gives a cleaner series than both mixed). Estimated 0.45 GB of Sentinel-2 and 0.27 GB of Sentinel-1 per control.
+3. **Announced and watch sites: monthly clearest day**, 2017 to the present. Per calendar month the days are ordered by item cloud cover and read in that order until one passes the gate, trying at most three. No Sentinel-1 for these sites. Estimated 0.7 GB per site.
+4. **Random matched parcels: 4 per control site** instead of the 10 in Section 3, monthly clearest day within the control site's window, Sentinel-2 only. Estimated 0.15 GB per parcel.
+5. **Run order:** controls, then random parcels, then North Carolina announced and watch sites, then out-of-state watch sites with whatever budget remains. A running total of bytes received is kept in `outputs/series/budget.json` and the runner stops before starting a new site once the total passes 38 GiB (about 40.8 GB), so the ceiling is never crossed by a site in progress.
+6. **Nothing is cached.** Each window is read once into memory and reduced to the polygon medians; only the per-observation CSV rows and a manifest per site are written. Stored data is therefore the series and manifests (a few MB in total), far under the 5 GB limit.
+7. **Land cover for the ring** comes from Impact Observatory's annual 10 m map on the Planetary Computer (`io-lulc-annual-v02`, CC-BY-4.0, years 2017 to 2023) instead of NLCD: same catalog, same 10 m grid, same windowed reads, no separate download. The ring drops no-data, water, built, snow and cloud classes in the year before the event (2017 for sites with no event; years after 2023 use 2023). This is a deviation from Section 6, item 2.
+
+Bytes are measured as the machine's received network bytes between the start and end of each read (psutil, BSD-3-Clause), which counts anything else the machine receives at the same time, so the figures are upper bounds. The per-site figures go into the manifests and the totals into the table above.
+
 **Run time (estimate, to be measured on the first site).** One site is 500 to 1,500 HTTP range reads per sensor; at 5 to 10 reads per second that is 2 to 5 minutes per sensor per site on a laptop, so about 2 to 5 hours for 30 sites and both sensors, plus 1 to 3 hours for 300 random parcels. The break search is seconds per site. Everything is cached to disk after the first read so re-runs are minutes.
 
 **Storage in the repo.** Derived series as CSV (under 10 MB), thresholds and seeds as JSON, chips as PNG (NAIP is public domain, so chips can be committed if small; see below), plots as PNG or SVG. `data/raw/` is ignored by git and holds the parcel file, NLCD clip and any cached windows.
@@ -329,6 +341,14 @@ Commit locally after each step; never push; blocked sources stay blocked.
 1. Before step 2, a fresh session reads Section 2 and `data/sites.csv` against the search logs and lists mismatches; those are fixed and committed first.
 2. Steps 2 to 4 then run under the budget rule in Section 8 and the reporting rules in Section 7. The build stops after step 4 with the detection rate, false-alarm rate, date error (indicative, n = 4) and anything that missed a target.
 3. Commit locally after each step. Nothing is pushed.
+
+### Deviations recorded at the start of Step 2 (2026-12-04)
+
+1. Ring land cover from `io-lulc-annual-v02` instead of NLCD (Section 8, read plan, item 7).
+2. Four random matched parcels per control site instead of ten (Section 8, item 4), to fit the 40 GB ceiling.
+3. Sentinel-1 series built for controls only, one orbit direction (Section 8, item 2); announced and watch sites get Sentinel-2 monthly series only.
+4. Out-of-state watch sites run last and may be reduced or dropped if the budget runs out; the summary will say which.
+5. Series code (`src/series_core.py`, `src/geometry.py`, `src/imagery.py`, `src/run_series.py`) and tests were committed before the full runs. The `series_core` tests were written in the same pass as the code rather than watched failing first; mutation checks (median to mean, dropping the NaN filter, flipping the SCL keep set) were run afterwards and each was caught by the tests. The network module `imagery.py` has no unit tests; it is checked by the first live site manifest.
 
 ## Sources read for this memo
 
