@@ -140,3 +140,8 @@ def test_redact_ignores_injected_placeholders_and_deep_encoding():
         from urllib.parse import quote
         deep = quote(deep, safe="")
     assert "DEEP" not in run_series.redact("err " + deep)
+
+
+def test_redact_placeholder_cannot_be_forged_through_percent_encoding():
+    out = run_series.redact("x %000%00 y https://h.net/p?sig=S9")
+    assert "S9" not in out and "\x00" not in out
