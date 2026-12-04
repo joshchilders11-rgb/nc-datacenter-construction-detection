@@ -1,0 +1,20 @@
+# Pinned on 2026-12-04 from the versions installed in the portfolio venv (uv pip install).
+# Licence as read from each package's metadata on install day, in the comment.
+pystac-client==0.9.1  # Apache-2.0
+planetary-computer==1.0.0  # MIT
+odc-stac==0.5.3  # Apache-2.0 (repository pyproject; PyPI field empty)
+rioxarray==0.23.0  # Apache-2.0
+xarray==2026.12.0  # Apache-2.0
+dask==2026.11.0  # BSD-3-Clause
+pyarrow==26.0.1  # Apache-2.0
+geopandas==1.2.1  # BSD-3-Clause
+shapely==2.2.0  # BSD-3-Clause
+pyproj==3.8.0  # MIT
+scipy==1.18.1  # BSD-3-Clause
+matplotlib==3.11.2  # PSF-based (matplotlib licence)
+rasterio==1.5.2  # BSD-3-Clause
+numpy==2.5.5  # BSD-3-Clause
+pandas==2.3.3  # BSD-3-Clause
+pytest==9.2.0  # MIT
+requests==2.34.2  # Apache-2.0
+defusedxml==0.7.1  # PSF-2.0
