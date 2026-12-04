@@ -164,3 +164,11 @@ def test_fresh_sign_rewrites_every_asset_href_through_the_signer(monkeypatch):
     out = imagery.fresh_sign([item])[0]
     assert out.assets["B04"].href == "https://acct.blob.core.windows.net/c/b04.tif?sig=NEW"
     assert out.assets["SCL"].href == "https://acct.blob.core.windows.net/c/scl.tif?sig=NEW"
+
+
+def test_budget_total_counts_the_first_pass_series_set_aside(tmp_path, monkeypatch):
+    monkeypatch.setattr(run_series, "OUT", tmp_path)
+    (tmp_path / "a_manifest.json").write_text(json.dumps({"site_id": "a", "bytes_total": 100}))
+    (tmp_path / "first_pass").mkdir()
+    (tmp_path / "first_pass" / "README.json").write_text(json.dumps({"bytes_total_clamped": 40}))
+    assert run_series.budget_total() == 140

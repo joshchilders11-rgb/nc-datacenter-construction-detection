@@ -208,6 +208,9 @@ def budget_total():
     for p in OUT.glob("*_manifest.json"):
         m = json.loads(p.read_text())
         total += max(0, int(m.get("bytes_total", 0) or 0)) + max(0, int(m.get("bytes_prior_runs", 0) or 0))
+    fp = OUT / "first_pass" / "README.json"  # series read before the one-tile rule were streamed too
+    if fp.exists():
+        total += max(0, int(json.loads(fp.read_text()).get("bytes_total_clamped", 0) or 0))
     return total
 
 
