@@ -27,14 +27,26 @@ def summarize(manifests, roles):
     methods = Counter()
     area = 0
     skipped = []
+    stopped = []
+    stopped_bytes = 0
+    prior = 0
     total = 0
     for m in manifests:
         if m.get("kind") == "area_step composites":
             area += int(m.get("bytes_total") or 0)
             total += int(m.get("bytes_total") or 0)
             continue
+        prior += int(m.get("bytes_prior_runs") or 0)
+        total += int(m.get("bytes_prior_runs") or 0)
         if m.get("status"):
-            skipped.append(m["site_id"])
+            b = int(m.get("bytes_total") or 0)
+            if b:
+                # a failed or incomplete run read bytes before it stopped; they count
+                stopped.append(m["site_id"])
+                stopped_bytes += b
+                total += b
+            else:
+                skipped.append(m["site_id"])
             continue
         role = roles.get(m["site_id"], "unknown")
         r = by_role.setdefault(role, {"sites": 0, "s2_bytes": 0, "s1_bytes": 0, "bytes_total": 0})
@@ -46,6 +58,7 @@ def summarize(manifests, roles):
         if m.get("bytes_method"):
             methods[m["bytes_method"]] += 1
     return {"by_role": by_role, "area_step_bytes": area, "bytes_total": total, "skipped": skipped,
+            "stopped_runs": stopped, "stopped_runs_bytes": stopped_bytes, "prior_runs_bytes": prior,
             "bytes_method_counts": dict(methods)}
 
 
@@ -66,10 +79,17 @@ def main(argv):
     for role, r in sorted(out["by_role"].items()):
         print(f"| {role} | {r['sites']} | {gb(r['s2_bytes'])} | {gb(r['s1_bytes'])} | {gb(r['bytes_total'])} |")
     print(f"| area step composites | | | | {gb(out['area_step_bytes'])} |")
-    print(f"| all streamed reads | | | | {gb(out['bytes_total'])} |")
+    print(f"| failed or incomplete runs, bytes read before they stopped | {len(out['stopped_runs'])} | | | {gb(out['stopped_runs_bytes'])} |")
+    print(f"| earlier attempts at sites later rerun with --force | | | | {gb(out['prior_runs_bytes'])} |")
+    fp = SERIES / "first_pass" / "README.json"
+    first_pass = int(json.loads(fp.read_text()).get("bytes_total_clamped") or 0) if fp.exists() else 0
+    out["first_pass_bytes"] = first_pass
+    print(f"| first-pass series read before the one-tile rule (replaced, bytes kept) | | | | {gb(first_pass)} |")
+    print(f"| all streamed reads (the total the runner's budget stop enforces) | | | | {gb(out['bytes_total'] + first_pass)} |")
     print()
     print("Stored on disk: " + "; ".join(f"{d} {gb(b)} GB" for d, b in out["stored_bytes"].items()))
-    print(f"Bytes method counts: {out['bytes_method_counts']}; skipped (no reads): {out['skipped']}")
+    print(f"Bytes method counts: {out['bytes_method_counts']}; skipped (no reads): {out['skipped']}; "
+          f"stopped runs with bytes: {out['stopped_runs']}")
     print(json.dumps({k: v for k, v in out.items() if k != "by_role"}))
     return 0
 

@@ -1,0 +1,625 @@
+{
+ "scored_at": "2026-12-04T18:08:54",
+ "rules": "memo Section 7, numbers in src/validate.py",
+ "confusion": {
+  "positives_scored": 11,
+  "detected": 3,
+  "missed": 8,
+  "negatives_scored": 30,
+  "false_alarms": 3,
+  "negatives_uncertain": 3,
+  "excluded": [],
+  "positives_all": 11,
+  "detected_all": 3,
+  "detection_rate_all": 0.2727272727272727,
+  "detection_rate": 0.2727272727272727,
+  "false_alarm_rate": 0.1,
+  "meets_detection_target": false,
+  "meets_detection_target_all": false,
+  "meets_false_alarm_target": true
+ },
+ "date_error_day_precision": {
+  "n": 1,
+  "label": "indicative",
+  "values": [
+   16
+  ],
+  "median_days": 16.0,
+  "share_within_92": 1.0,
+  "meets_median_target": true
+ },
+ "positives": [
+  {
+   "site_id": "amazon_richmond",
+   "rule": "day",
+   "accept_from": "2025-07-30",
+   "accept_to": "2026-01-30",
+   "cleared": "uncertain",
+   "break_date": null,
+   "detected": false,
+   "reason": "uncertain",
+   "date_error_days": null,
+   "area_ok": null,
+   "excluded_from_headline": false,
+   "fragile": false,
+   "s1": "disagree",
+   "ndvi_break": "2025-12-05",
+   "bsi_break": "2025-10-21"
+  },
+  {
+   "site_id": "microsoft_boyd_farms",
+   "rule": "day",
+   "accept_from": "2023-12-31",
+   "accept_to": "2024-07-02",
+   "cleared": "yes",
+   "break_date": "2024-04-17",
+   "detected": true,
+   "reason": "break inside the accept window",
+   "date_error_days": 16,
+   "area_ok": null,
+   "excluded_from_headline": false,
+   "fragile": false,
+   "s1": "disagree",
+   "ndvi_break": "2024-04-20",
+   "bsi_break": "2024-04-13"
+  },
+  {
+   "site_id": "dcblox_greenville",
+   "rule": "day",
+   "accept_from": "2020-12-30",
+   "accept_to": "2021-07-02",
+   "cleared": "uncertain",
+   "break_date": null,
+   "detected": false,
+   "reason": "uncertain",
+   "date_error_days": null,
+   "area_ok": null,
+   "excluded_from_headline": false,
+   "fragile": false,
+   "s1": "disagree",
+   "ndvi_break": "2021-04-03",
+   "bsi_break": "2021-11-24"
+  },
+  {
+   "site_id": "iron_mountain_manassas_va2",
+   "rule": "upper_bound",
+   "accept_from": "2018-10-03",
+   "accept_to": "2020-04-04",
+   "cleared": "no",
+   "break_date": null,
+   "detected": false,
+   "reason": "no",
+   "date_error_days": null,
+   "area_ok": null,
+   "excluded_from_headline": false,
+   "fragile": false,
+   "s1": "disagree",
+   "ndvi_break": "2020-03-21",
+   "bsi_break": "2020-03-21"
+  },
+  {
+   "site_id": "switch_douglas_the_keep",
+   "rule": "upper_bound",
+   "accept_from": "2016-09-30",
+   "accept_to": "2018-04-02",
+   "cleared": "no",
+   "break_date": null,
+   "detected": false,
+   "reason": "no",
+   "date_error_days": null,
+   "area_ok": null,
+   "excluded_from_headline": false,
+   "fragile": false,
+   "s1": "disagree",
+   "ndvi_break": "2018-09-19",
+   "bsi_break": "2018-07-21"
+  },
+  {
+   "site_id": "microsoft_compass_creek_leesburg",
+   "rule": "lower_bound",
+   "accept_from": "2019-11-03",
+   "accept_to": "2020-12-03",
+   "cleared": "no",
+   "break_date": null,
+   "detected": false,
+   "reason": "no",
+   "date_error_days": null,
+   "area_ok": null,
+   "excluded_from_headline": false,
+   "fragile": true,
+   "s1": "disagree",
+   "ndvi_break": "2020-07-06",
+   "bsi_break": "2018-12-14"
+  },
+  {
+   "site_id": "microsoft_arcola_business_park",
+   "rule": "lower_bound",
+   "accept_from": "2021-03-31",
+   "accept_to": "2022-04-30",
+   "cleared": "uncertain",
+   "break_date": null,
+   "detected": false,
+   "reason": "uncertain",
+   "date_error_days": null,
+   "area_ok": null,
+   "excluded_from_headline": false,
+   "fragile": false,
+   "s1": "agree",
+   "ndvi_break": "2021-09-13",
+   "bsi_break": "2020-12-18"
+  },
+  {
+   "site_id": "waterside_north_sterling",
+   "rule": "lower_bound",
+   "accept_from": "2019-02-11",
+   "accept_to": "2020-03-13",
+   "cleared": "yes",
+   "break_date": "2019-06-19",
+   "detected": true,
+   "reason": "break inside the accept window",
+   "date_error_days": null,
+   "area_ok": null,
+   "excluded_from_headline": false,
+   "fragile": false,
+   "s1": "disagree",
+   "ndvi_break": "2019-06-17",
+   "bsi_break": "2019-06-21"
+  },
+  {
+   "site_id": "project_nova_sdc_ashburn",
+   "rule": "lower_bound",
+   "accept_from": "2019-12-24",
+   "accept_to": "2021-01-23",
+   "cleared": "yes",
+   "break_date": "2020-04-22",
+   "detected": true,
+   "reason": "break inside the accept window",
+   "date_error_days": null,
+   "area_ok": null,
+   "excluded_from_headline": false,
+   "fragile": false,
+   "s1": "agree",
+   "ndvi_break": "2020-04-22",
+   "bsi_break": "2020-04-22"
+  },
+  {
+   "site_id": "loudoun_gateway_amazon_iad214",
+   "rule": "lower_bound",
+   "accept_from": "2022-07-23",
+   "accept_to": "2023-08-22",
+   "cleared": "uncertain",
+   "break_date": null,
+   "detected": false,
+   "reason": "uncertain",
+   "date_error_days": null,
+   "area_ok": null,
+   "excluded_from_headline": false,
+   "fragile": false,
+   "s1": "disagree",
+   "ndvi_break": "2022-02-05",
+   "bsi_break": "2022-12-05"
+  },
+  {
+   "site_id": "aligned_iad03_sterling",
+   "rule": "lower_bound",
+   "accept_from": "2022-04-17",
+   "accept_to": "2023-05-17",
+   "cleared": "uncertain",
+   "break_date": null,
+   "detected": false,
+   "reason": "uncertain",
+   "date_error_days": null,
+   "area_ok": null,
+   "excluded_from_headline": false,
+   "fragile": false,
+   "s1": "disagree",
+   "ndvi_break": "2021-10-29",
+   "bsi_break": "2022-10-06"
+  }
+ ],
+ "negatives": [
+  {
+   "cleared": "uncertain",
+   "false_alarm": false,
+   "uncertain": true,
+   "site_id": "newhill_apex",
+   "kind": "withdrawn or denied site",
+   "fragile": false,
+   "relaxed": "uncertain"
+  },
+  {
+   "cleared": "no",
+   "false_alarm": false,
+   "uncertain": false,
+   "site_id": "amazon_richmond_r2",
+   "kind": "random parcel, evaluation half",
+   "fragile": false,
+   "relaxed": "no"
+  },
+  {
+   "cleared": "no",
+   "false_alarm": false,
+   "uncertain": false,
+   "site_id": "amazon_richmond_r3",
+   "kind": "random parcel, evaluation half",
+   "fragile": false,
+   "relaxed": "no"
+  },
+  {
+   "cleared": "uncertain",
+   "false_alarm": false,
+   "uncertain": true,
+   "site_id": "newhill_apex_r2",
+   "kind": "random parcel, evaluation half",
+   "fragile": false,
+   "relaxed": "uncertain"
+  },
+  {
+   "cleared": "yes",
+   "false_alarm": true,
+   "uncertain": false,
+   "site_id": "newhill_apex_r3",
+   "kind": "random parcel, evaluation half",
+   "fragile": false,
+   "relaxed": "yes"
+  },
+  {
+   "cleared": "no",
+   "false_alarm": false,
+   "uncertain": false,
+   "site_id": "microsoft_boyd_farms_r2",
+   "kind": "random parcel, evaluation half",
+   "fragile": false,
+   "relaxed": "no"
+  },
+  {
+   "cleared": "no",
+   "false_alarm": false,
+   "uncertain": false,
+   "site_id": "microsoft_boyd_farms_r3",
+   "kind": "random parcel, evaluation half",
+   "fragile": false,
+   "relaxed": "no"
+  },
+  {
+   "cleared": "no",
+   "false_alarm": false,
+   "uncertain": false,
+   "site_id": "microsoft_lyle_creek_r2",
+   "kind": "random parcel, evaluation half",
+   "fragile": false,
+   "relaxed": "no"
+  },
+  {
+   "cleared": "no",
+   "false_alarm": false,
+   "uncertain": false,
+   "site_id": "microsoft_lyle_creek_r3",
+   "kind": "random parcel, evaluation half",
+   "fragile": false,
+   "relaxed": "no"
+  },
+  {
+   "cleared": "no",
+   "false_alarm": false,
+   "uncertain": false,
+   "site_id": "tract_mooresville_r3",
+   "kind": "random parcel, evaluation half",
+   "fragile": false,
+   "relaxed": "no"
+  },
+  {
+   "cleared": "no",
+   "false_alarm": false,
+   "uncertain": false,
+   "site_id": "dcblox_greenville_r2",
+   "kind": "random parcel, evaluation half",
+   "fragile": false,
+   "relaxed": "no"
+  },
+  {
+   "cleared": "yes",
+   "false_alarm": true,
+   "uncertain": false,
+   "site_id": "iron_mountain_manassas_va2_r2",
+   "kind": "random parcel, evaluation half",
+   "fragile": false,
+   "relaxed": "yes"
+  },
+  {
+   "cleared": "yes",
+   "false_alarm": true,
+   "uncertain": false,
+   "site_id": "iron_mountain_manassas_va2_r3",
+   "kind": "random parcel, evaluation half",
+   "fragile": false,
+   "relaxed": "yes"
+  },
+  {
+   "cleared": "no",
+   "false_alarm": false,
+   "uncertain": false,
+   "site_id": "switch_douglas_the_keep_r2",
+   "kind": "random parcel, evaluation half",
+   "fragile": false,
+   "relaxed": "no"
+  },
+  {
+   "cleared": "no",
+   "false_alarm": false,
+   "uncertain": false,
+   "site_id": "switch_douglas_the_keep_r3",
+   "kind": "random parcel, evaluation half",
+   "fragile": false,
+   "relaxed": "no"
+  },
+  {
+   "cleared": "no",
+   "false_alarm": false,
+   "uncertain": false,
+   "site_id": "microsoft_compass_creek_leesburg_r2",
+   "kind": "random parcel, evaluation half",
+   "fragile": false,
+   "relaxed": "no"
+  },
+  {
+   "cleared": "no",
+   "false_alarm": false,
+   "uncertain": false,
+   "site_id": "microsoft_compass_creek_leesburg_r3",
+   "kind": "random parcel, evaluation half",
+   "fragile": false,
+   "relaxed": "no"
+  },
+  {
+   "cleared": "no",
+   "false_alarm": false,
+   "uncertain": false,
+   "site_id": "microsoft_arcola_business_park_r2",
+   "kind": "random parcel, evaluation half",
+   "fragile": false,
+   "relaxed": "no"
+  },
+  {
+   "cleared": "uncertain",
+   "false_alarm": false,
+   "uncertain": true,
+   "site_id": "microsoft_arcola_business_park_r3",
+   "kind": "random parcel, evaluation half",
+   "fragile": true,
+   "relaxed": "uncertain"
+  },
+  {
+   "cleared": "no",
+   "false_alarm": false,
+   "uncertain": false,
+   "site_id": "waterside_north_sterling_r2",
+   "kind": "random parcel, evaluation half",
+   "fragile": false,
+   "relaxed": "no"
+  },
+  {
+   "cleared": "no",
+   "false_alarm": false,
+   "uncertain": false,
+   "site_id": "waterside_north_sterling_r3",
+   "kind": "random parcel, evaluation half",
+   "fragile": false,
+   "relaxed": "no"
+  },
+  {
+   "cleared": "no",
+   "false_alarm": false,
+   "uncertain": false,
+   "site_id": "project_nova_sdc_ashburn_r2",
+   "kind": "random parcel, evaluation half",
+   "fragile": false,
+   "relaxed": "no"
+  },
+  {
+   "cleared": "no",
+   "false_alarm": false,
+   "uncertain": false,
+   "site_id": "project_nova_sdc_ashburn_r3",
+   "kind": "random parcel, evaluation half",
+   "fragile": false,
+   "relaxed": "no"
+  },
+  {
+   "cleared": "no",
+   "false_alarm": false,
+   "uncertain": false,
+   "site_id": "loudoun_gateway_amazon_iad214_r2",
+   "kind": "random parcel, evaluation half",
+   "fragile": false,
+   "relaxed": "no"
+  },
+  {
+   "cleared": "no",
+   "false_alarm": false,
+   "uncertain": false,
+   "site_id": "loudoun_gateway_amazon_iad214_r3",
+   "kind": "random parcel, evaluation half",
+   "fragile": false,
+   "relaxed": "no"
+  },
+  {
+   "cleared": "no",
+   "false_alarm": false,
+   "uncertain": false,
+   "site_id": "aligned_iad03_sterling_r2",
+   "kind": "random parcel, evaluation half",
+   "fragile": false,
+   "relaxed": "no"
+  },
+  {
+   "cleared": "no",
+   "false_alarm": false,
+   "uncertain": false,
+   "site_id": "true_north_compass_leesburg_r2",
+   "kind": "random parcel, evaluation half",
+   "fragile": false,
+   "relaxed": "no"
+  },
+  {
+   "cleared": "no",
+   "false_alarm": false,
+   "uncertain": false,
+   "site_id": "true_north_compass_leesburg_r3",
+   "kind": "random parcel, evaluation half",
+   "fragile": false,
+   "relaxed": "no"
+  },
+  {
+   "cleared": "no",
+   "false_alarm": false,
+   "uncertain": false,
+   "site_id": "quarry_commerce_center_chantilly_r2",
+   "kind": "random parcel, evaluation half",
+   "fragile": false,
+   "relaxed": "no"
+  },
+  {
+   "cleared": "no",
+   "false_alarm": false,
+   "uncertain": false,
+   "site_id": "quarry_commerce_center_chantilly_r3",
+   "kind": "random parcel, evaluation half",
+   "fragile": false,
+   "relaxed": "no"
+  }
+ ],
+ "calibration_parcels_excluded": 32,
+ "not_scored": [
+  {
+   "site_id": "tarboro_netzero",
+   "role": "negative_control",
+   "why": "no series"
+  },
+  {
+   "site_id": "ironspur_forsyth",
+   "role": "negative_control",
+   "why": "no series"
+  },
+  {
+   "site_id": "microsoft_lyle_creek",
+   "role": "positive_control",
+   "why": "incomplete: stopped inside the site at the streamed-read budget after 150 reads"
+  },
+  {
+   "site_id": "tract_mooresville",
+   "role": "negative_control",
+   "why": "failed: HTTPSConnectionPool(host='<redacted>', port=443): Max retries exceeded with url: /api/stac/v1/search (Caused by NameResolutionError(\"HTTPSConnection(host='<redacted>', port=443): Failed to resolve '<r"
+  },
+  {
+   "site_id": "dcblox_north_augusta",
+   "role": "positive_control",
+   "why": "no series"
+  },
+  {
+   "site_id": "meta_newton_stanton_springs",
+   "role": "positive_control",
+   "why": "no series"
+  },
+  {
+   "site_id": "true_north_compass_leesburg",
+   "role": "positive_control",
+   "why": "failed: (\"Connection broken: BrokenPipeError(32, 'Broken pipe')\", BrokenPipeError(32, 'Broken pipe'))"
+  },
+  {
+   "site_id": "quarry_commerce_center_chantilly",
+   "role": "positive_control",
+   "why": "failed: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+  },
+  {
+   "site_id": "tract_mooresville_r2",
+   "role": "random evaluation parcel",
+   "why": "no series"
+  },
+  {
+   "site_id": "dcblox_greenville_r3",
+   "role": "random evaluation parcel",
+   "why": "no series"
+  },
+  {
+   "site_id": "aligned_iad03_sterling_r3",
+   "role": "random evaluation parcel",
+   "why": "no series"
+  }
+ ],
+ "diagnostic_relaxed_overlap": {
+  "label": "post-hoc diagnostic, not a result: both indices pass and their break dates are within 92 days of each other, instead of the Section 6 rule that the 95 percent windows overlap; no threshold changed",
+  "positives_detected_relaxed_headline": 4,
+  "positives_scored_headline": 11,
+  "negatives_false_alarm_relaxed": 3,
+  "negatives_scored": 30,
+  "per_site": [
+   {
+    "site_id": "amazon_richmond",
+    "relaxed": "yes",
+    "detected_relaxed": true,
+    "excluded_from_headline": false
+   },
+   {
+    "site_id": "microsoft_boyd_farms",
+    "relaxed": "yes",
+    "detected_relaxed": true,
+    "excluded_from_headline": false
+   },
+   {
+    "site_id": "dcblox_greenville",
+    "relaxed": "uncertain",
+    "detected_relaxed": false,
+    "excluded_from_headline": false
+   },
+   {
+    "site_id": "iron_mountain_manassas_va2",
+    "relaxed": "no",
+    "detected_relaxed": false,
+    "excluded_from_headline": false
+   },
+   {
+    "site_id": "switch_douglas_the_keep",
+    "relaxed": "no",
+    "detected_relaxed": false,
+    "excluded_from_headline": false
+   },
+   {
+    "site_id": "microsoft_compass_creek_leesburg",
+    "relaxed": "no",
+    "detected_relaxed": false,
+    "excluded_from_headline": false
+   },
+   {
+    "site_id": "microsoft_arcola_business_park",
+    "relaxed": "uncertain",
+    "detected_relaxed": false,
+    "excluded_from_headline": false
+   },
+   {
+    "site_id": "waterside_north_sterling",
+    "relaxed": "yes",
+    "detected_relaxed": true,
+    "excluded_from_headline": false
+   },
+   {
+    "site_id": "project_nova_sdc_ashburn",
+    "relaxed": "yes",
+    "detected_relaxed": true,
+    "excluded_from_headline": false
+   },
+   {
+    "site_id": "loudoun_gateway_amazon_iad214",
+    "relaxed": "uncertain",
+    "detected_relaxed": false,
+    "excluded_from_headline": false
+   },
+   {
+    "site_id": "aligned_iad03_sterling",
+    "relaxed": "uncertain",
+    "detected_relaxed": false,
+    "excluded_from_headline": false
+   }
+  ]
+ }
+}

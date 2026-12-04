@@ -16,3 +16,21 @@ def test_summarize_groups_bytes_by_role_and_counts_stored():
     assert out["bytes_total"] == 210
     assert out["skipped"] == ["d"]
     assert out["bytes_method_counts"] == {"nettop": 1, "machine-wide": 1}
+
+
+def test_summarize_keeps_bytes_of_stopped_runs_and_earlier_attempts():
+    # a failed or incomplete run still read bytes; a rerun carries the earlier attempt's bytes
+    manifests = [
+        {"site_id": "a", "plan": "all", "s2": {"bytes": 100}, "s1": {}, "bytes_total": 100, "bytes_prior_runs": 40},
+        {"site_id": "b", "status": "failed: connection reset", "bytes_total": 70},
+        {"site_id": "c", "status": "incomplete: stopped inside the site at the streamed-read budget", "bytes_total": 30},
+        {"site_id": "d", "status": "ring empty after the land-cover rule"},
+    ]
+    roles = {"a": "positive_control", "b": "watch", "c": "positive_control", "d": "watch"}
+    out = summarize(manifests, roles)
+    assert out["by_role"]["positive_control"]["bytes_total"] == 100
+    assert out["stopped_runs_bytes"] == 100
+    assert out["stopped_runs"] == ["b", "c"]
+    assert out["prior_runs_bytes"] == 40
+    assert out["skipped"] == ["d"]
+    assert out["bytes_total"] == 240
