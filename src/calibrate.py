@@ -42,7 +42,10 @@ def steps_for(random_id):
     c = SERIES / f"{random_id}_s2.csv"
     if not (m.exists() and c.exists()):
         return None
-    plan = json.loads(m.read_text())["plan"]
+    man = json.loads(m.read_text())
+    if man.get("status"):  # ring empty, incomplete or failed: no usable series
+        return None
+    plan = man["plan"]
     df = pd.read_csv(c)
     df = df[df["kept"] == True]  # noqa: E712
     dates = df["date"].values.astype("datetime64[D]")

@@ -172,3 +172,11 @@ def test_budget_total_counts_the_first_pass_series_set_aside(tmp_path, monkeypat
     (tmp_path / "first_pass").mkdir()
     (tmp_path / "first_pass" / "README.json").write_text(json.dumps({"bytes_total_clamped": 40}))
     assert run_series.budget_total() == 140
+
+
+def test_calibrate_skips_parcels_whose_manifest_carries_a_status(tmp_path, monkeypatch):
+    import calibrate
+    monkeypatch.setattr(calibrate, "SERIES", tmp_path)
+    (tmp_path / "p_manifest.json").write_text(json.dumps({"site_id": "p", "plan": "monthly", "status": "incomplete: 188 of 255 reads failed"}))
+    (tmp_path / "p_s2.csv").write_text("date,kept,diff_ndvi,diff_bsi\n2020-01-01,True,0.1,0.1\n")
+    assert calibrate.steps_for("p") is None
