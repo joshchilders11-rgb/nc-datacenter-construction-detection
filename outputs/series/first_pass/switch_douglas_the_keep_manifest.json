@@ -1,0 +1,53 @@
+{
+ "site_id": "switch_douglas_the_keep",
+ "plan": "all",
+ "epsg": 32616,
+ "window": [
+  "2016-06-30",
+  "2018-12-31"
+ ],
+ "geobox_shape": [
+  190,
+  182
+ ],
+ "site_pixels": 2489,
+ "ring_pixels": 17743,
+ "ring_pixels_after_landcover": 5943,
+ "lulc_year": 2017,
+ "lulc_items": [
+  "16S-2017"
+ ],
+ "site_area_ha": 27.487247179743072,
+ "analysis_polygon_ha": 24.935354386550497,
+ "ring_area_ha": 177.45873382507287,
+ "parcel_file": "data/raw/parcels/ga/switch_douglas_the_keep.geojson",
+ "s2": {
+  "solar_days_in_window": 77,
+  "days_read": 77,
+  "days_kept": 50,
+  "baselines": [
+   "02.12"
+  ],
+  "offsets_by_baseline": {
+   "02.12": 0
+  },
+  "metadata_reads": 1,
+  "errors": 0,
+  "bytes": 517919744
+ },
+ "s1": {
+  "orbit_state": "ascending",
+  "days_by_state": {
+   "ascending": 62,
+   "descending": 2
+  },
+  "days_read": 62,
+  "errors": 0,
+  "bytes": 372557824
+ },
+ "bytes_total": 69447577,
+ "bytes_method": "nettop, this process only",
+ "bytes_machine_wide": 941477888,
+ "seconds_total": 258.7,
+ "finished": "2026-12-04T13:23:43"
+}

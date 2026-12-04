@@ -1,0 +1,57 @@
+{
+ "site_id": "enovum_nc1_madison",
+ "plan": "monthly",
+ "epsg": 32617,
+ "window": [
+  "2017-01-01",
+  "2026-12-04"
+ ],
+ "geobox_shape": [
+  208,
+  166
+ ],
+ "site_pixels": 3568,
+ "ring_pixels": 19291,
+ "ring_pixels_after_landcover": 15880,
+ "lulc_year": 2017,
+ "lulc_items": [
+  "17S-2017"
+ ],
+ "site_area_ha": 39.047725995106276,
+ "analysis_polygon_ha": 35.6968011244612,
+ "ring_area_ha": 192.82949858506018,
+ "parcel_file": "data/raw/parcels/nc/enovum_nc1_madison.geojson",
+ "s2": {
+  "solar_days_in_window": 443,
+  "days_read": 129,
+  "days_kept": 113,
+  "baselines": [
+   "02.12",
+   "03.00",
+   "04.00",
+   "05.09",
+   "05.10",
+   "05.11",
+   "05.12",
+   "05.13"
+  ],
+  "offsets_by_baseline": {
+   "02.12": 0,
+   "03.00": 0,
+   "04.00": -1000,
+   "05.10": -1000,
+   "05.09": -1000,
+   "05.11": -1000,
+   "05.12": -1000,
+   "05.13": -1000
+  },
+  "metadata_reads": 8,
+  "errors": 0,
+  "bytes": 1446185984
+ },
+ "bytes_machine_wide": 1499997184,
+ "bytes_total": 375230123,
+ "bytes_method": "nettop, this process only",
+ "seconds_total": 310.8,
+ "finished": "2026-12-04T14:05:34"
+}

@@ -1,0 +1,43 @@
+{
+ "site_id": "waterside_north_sterling_r0",
+ "plan": "monthly",
+ "epsg": 32618,
+ "window": [
+  "2017-09-13",
+  "2020-03-13"
+ ],
+ "geobox_shape": [
+  178,
+  188
+ ],
+ "site_pixels": 2251,
+ "ring_pixels": 19551,
+ "ring_pixels_after_landcover": 13948,
+ "lulc_year": 2018,
+ "lulc_items": [
+  "18S-2018"
+ ],
+ "site_area_ha": 27.581845959954297,
+ "analysis_polygon_ha": 22.486692479290873,
+ "ring_area_ha": 195.5575049445464,
+ "parcel_file": "data/raw/parcels/random/waterside_north_sterling_r0.geojson",
+ "s2": {
+  "solar_days_in_window": 205,
+  "days_read": 31,
+  "days_kept": 31,
+  "baselines": [
+   "02.12"
+  ],
+  "offsets_by_baseline": {
+   "02.12": 0
+  },
+  "metadata_reads": 1,
+  "errors": 0,
+  "bytes": 186161152
+ },
+ "bytes_machine_wide": 234999808,
+ "bytes_total": 61804991,
+ "bytes_method": "nettop, this process only",
+ "seconds_total": 52.8,
+ "finished": "2026-12-04T13:58:50"
+}

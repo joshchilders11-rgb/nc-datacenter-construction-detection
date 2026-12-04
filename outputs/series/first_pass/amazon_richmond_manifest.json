@@ -1,0 +1,58 @@
+{
+ "site_id": "amazon_richmond",
+ "plan": "all",
+ "epsg": 32617,
+ "window": [
+  "2024-04-30",
+  "2026-10-30"
+ ],
+ "geobox_shape": [
+  368,
+  318
+ ],
+ "site_pixels": 27445,
+ "ring_pixels": 42350,
+ "ring_pixels_after_landcover": 39500,
+ "lulc_year": 2023,
+ "lulc_items": [
+  "17S-2023"
+ ],
+ "site_area_ha": 283.90211927443545,
+ "analysis_polygon_ha": 274.422921219956,
+ "ring_area_ha": 423.6265641055032,
+ "parcel_file": "data/raw/parcels/nc/amazon_richmond.geojson",
+ "s2": {
+  "solar_days_in_window": 145,
+  "days_read": 145,
+  "days_kept": 90,
+  "baselines": [
+   "05.10",
+   "05.11",
+   "05.12",
+   "05.13"
+  ],
+  "offsets_by_baseline": {
+   "05.10": -1000,
+   "05.11": -1000,
+   "05.12": -1000,
+   "05.13": -1000
+  },
+  "metadata_reads": 4,
+  "errors": 0,
+  "bytes": 926907392
+ },
+ "s1": {
+  "orbit_state": "ascending",
+  "days_by_state": {
+   "ascending": 135
+  },
+  "days_read": 135,
+  "errors": 35,
+  "bytes": 815282176
+ },
+ "bytes_total": 300362722,
+ "bytes_method": "nettop, this process only",
+ "bytes_machine_wide": 1767105536,
+ "seconds_total": 477.1,
+ "finished": "2026-12-04T13:20:25"
+}

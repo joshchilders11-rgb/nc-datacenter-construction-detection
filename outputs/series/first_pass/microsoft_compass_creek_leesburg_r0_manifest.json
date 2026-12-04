@@ -1,0 +1,43 @@
+{
+ "site_id": "microsoft_compass_creek_leesburg_r0",
+ "plan": "monthly",
+ "epsg": 32618,
+ "window": [
+  "2018-06-03",
+  "2020-12-03"
+ ],
+ "geobox_shape": [
+  368,
+  214
+ ],
+ "site_pixels": 6664,
+ "ring_pixels": 38593,
+ "ring_pixels_after_landcover": 15982,
+ "lulc_year": 2018,
+ "lulc_items": [
+  "18S-2018"
+ ],
+ "site_area_ha": 77.57581748872613,
+ "analysis_polygon_ha": 66.5684426421329,
+ "ring_area_ha": 385.843835125658,
+ "parcel_file": "data/raw/parcels/random/microsoft_compass_creek_leesburg_r0.geojson",
+ "s2": {
+  "solar_days_in_window": 211,
+  "days_read": 31,
+  "days_kept": 30,
+  "baselines": [
+   "02.12"
+  ],
+  "offsets_by_baseline": {
+   "02.12": 0
+  },
+  "metadata_reads": 1,
+  "errors": 0,
+  "bytes": 343926784
+ },
+ "bytes_machine_wide": 395563008,
+ "bytes_total": 114922095,
+ "bytes_method": "nettop, this process only",
+ "seconds_total": 87.5,
+ "finished": "2026-12-04T13:48:38"
+}

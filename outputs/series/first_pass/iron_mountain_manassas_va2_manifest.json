@@ -1,0 +1,55 @@
+{
+ "site_id": "iron_mountain_manassas_va2",
+ "plan": "all",
+ "epsg": 32618,
+ "window": [
+  "2018-07-03",
+  "2021-01-03"
+ ],
+ "geobox_shape": [
+  156,
+  178
+ ],
+ "site_pixels": 1191,
+ "ring_pixels": 15824,
+ "ring_pixels_after_landcover": 3470,
+ "lulc_year": 2019,
+ "lulc_items": [
+  "18S-2019"
+ ],
+ "site_area_ha": 14.520721604414009,
+ "analysis_polygon_ha": 11.944566689993096,
+ "ring_area_ha": 158.2056167019702,
+ "parcel_file": "data/raw/parcels/va/iron_mountain_manassas_va2.geojson",
+ "s2": {
+  "solar_days_in_window": 245,
+  "days_read": 245,
+  "days_kept": 134,
+  "baselines": [
+   "02.12"
+  ],
+  "offsets_by_baseline": {
+   "02.12": 0,
+   "05.00": -1000,
+   "03.00": 0
+  },
+  "metadata_reads": 3,
+  "errors": 1,
+  "bytes": 4258532352
+ },
+ "s1": {
+  "orbit_state": "ascending",
+  "days_by_state": {
+   "ascending": 70,
+   "descending": 2
+  },
+  "days_read": 70,
+  "errors": 0,
+  "bytes": 654950400
+ },
+ "bytes_total": 374749865,
+ "bytes_method": "nettop, this process only",
+ "bytes_machine_wide": 4970320896,
+ "seconds_total": 1352.2,
+ "finished": "2026-12-04T13:35:01"
+}

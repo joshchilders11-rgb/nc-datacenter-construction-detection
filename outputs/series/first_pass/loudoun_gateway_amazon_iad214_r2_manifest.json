@@ -1,0 +1,52 @@
+{
+ "site_id": "loudoun_gateway_amazon_iad214_r2",
+ "plan": "monthly",
+ "epsg": 32618,
+ "window": [
+  "2021-02-22",
+  "2023-08-22"
+ ],
+ "geobox_shape": [
+  161,
+  132
+ ],
+ "site_pixels": 424,
+ "ring_pixels": 13483,
+ "ring_pixels_after_landcover": 1636,
+ "lulc_year": 2021,
+ "lulc_items": [
+  "18S-2021"
+ ],
+ "site_area_ha": 5.937254731299761,
+ "analysis_polygon_ha": 4.257333660340568,
+ "ring_area_ha": 134.94160847105994,
+ "parcel_file": "data/raw/parcels/random/loudoun_gateway_amazon_iad214_r2.geojson",
+ "ring_note": "fewer than 20 percent of ring pixels survive the land-cover rule",
+ "s2": {
+  "solar_days_in_window": 238,
+  "days_read": 34,
+  "days_kept": 30,
+  "baselines": [
+   "02.12",
+   "03.00",
+   "04.00",
+   "05.09",
+   "05.10"
+  ],
+  "offsets_by_baseline": {
+   "02.12": 0,
+   "03.00": 0,
+   "04.00": -1000,
+   "05.10": -1000,
+   "05.09": -1000
+  },
+  "metadata_reads": 5,
+  "errors": 0,
+  "bytes": 436636672
+ },
+ "bytes_machine_wide": 510434304,
+ "bytes_total": 66140266,
+ "bytes_method": "nettop, this process only",
+ "seconds_total": 109.3,
+ "finished": "2026-12-04T14:12:05"
+}

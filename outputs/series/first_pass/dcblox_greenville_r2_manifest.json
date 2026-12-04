@@ -1,0 +1,49 @@
+{
+ "site_id": "dcblox_greenville_r2",
+ "plan": "monthly",
+ "epsg": 32617,
+ "window": [
+  "2019-10-01",
+  "2022-04-01"
+ ],
+ "geobox_shape": [
+  127,
+  131
+ ],
+ "site_pixels": 168,
+ "ring_pixels": 10891,
+ "ring_pixels_after_landcover": 1545,
+ "lulc_year": 2020,
+ "lulc_items": [
+  "17S-2020"
+ ],
+ "site_area_ha": 2.434986726852752,
+ "analysis_polygon_ha": 1.6696700182754387,
+ "ring_area_ha": 108.9778211465889,
+ "parcel_file": "data/raw/parcels/random/dcblox_greenville_r2.geojson",
+ "ring_note": "fewer than 20 percent of ring pixels survive the land-cover rule",
+ "s2": {
+  "solar_days_in_window": 143,
+  "days_read": 32,
+  "days_kept": 30,
+  "baselines": [
+   "02.12",
+   "03.00",
+   "04.00"
+  ],
+  "offsets_by_baseline": {
+   "02.12": 0,
+   "03.00": 0,
+   "04.00": -1000,
+   "05.10": -1000
+  },
+  "metadata_reads": 4,
+  "errors": 0,
+  "bytes": 192188416
+ },
+ "bytes_machine_wide": 243420160,
+ "bytes_total": 243420160,
+ "bytes_method": "psutil, machine-wide (upper bound)",
+ "seconds_total": 71.7,
+ "finished": "2026-12-04T13:28:27"
+}

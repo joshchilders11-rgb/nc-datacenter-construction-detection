@@ -1,0 +1,50 @@
+{
+ "site_id": "microsoft_arcola_business_park_r3",
+ "plan": "monthly",
+ "epsg": 32618,
+ "window": [
+  "2019-10-30",
+  "2022-04-30"
+ ],
+ "geobox_shape": [
+  179,
+  163
+ ],
+ "site_pixels": 2947,
+ "ring_pixels": 16653,
+ "ring_pixels_after_landcover": 16367,
+ "lulc_year": 2020,
+ "lulc_items": [
+  "18S-2020",
+  "17S-2020"
+ ],
+ "site_area_ha": 31.7261212122245,
+ "analysis_polygon_ha": 29.385518429271638,
+ "ring_area_ha": 166.4743925545127,
+ "parcel_file": "data/raw/parcels/random/microsoft_arcola_business_park_r3.geojson",
+ "s2": {
+  "solar_days_in_window": 110,
+  "days_read": 34,
+  "days_kept": 28,
+  "baselines": [
+   "02.12",
+   "03.00",
+   "04.00",
+   "05.10"
+  ],
+  "offsets_by_baseline": {
+   "02.12": 0,
+   "03.00": 0,
+   "04.00": -1000,
+   "05.10": -1000
+  },
+  "metadata_reads": 4,
+  "errors": 0,
+  "bytes": 346261504
+ },
+ "bytes_machine_wide": 402980864,
+ "bytes_total": 93603141,
+ "bytes_method": "nettop, this process only",
+ "seconds_total": 91.6,
+ "finished": "2026-12-04T13:57:57"
+}

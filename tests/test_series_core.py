@@ -103,3 +103,19 @@ def test_group_key_monthly_quarterly_and_unknown():
     assert group_key(d, "quarterly") == (2021, 2)
     with pytest.raises(ValueError):
         group_key(d, "weekly")
+
+
+def test_run_metadata_names_the_read_rule_and_commit():
+    from run_series import run_metadata
+    m = run_metadata()
+    assert m["read_rule"] == "one tile per solar day where one tile covers the window; else all tiles mosaicked"
+    assert len(m["code_commit"]) >= 7
+
+
+def test_bytes_record_clamps_a_negative_machine_wide_delta():
+    from run_series import bytes_record
+    rec = bytes_record(p_start=None, p_end=None, machine=-385_000_000)
+    assert rec["bytes_total"] == 0 and rec["bytes_machine_wide"] == -385_000_000
+    assert "negative" in rec["bytes_method"]
+    rec2 = bytes_record(p_start=10, p_end=110, machine=500)
+    assert rec2["bytes_total"] == 100 and rec2["bytes_method"].startswith("nettop")

@@ -1,0 +1,67 @@
+{
+ "site_id": "newhill_apex",
+ "plan": "all",
+ "epsg": 32617,
+ "window": [
+  "2017-01-01",
+  "2026-12-04"
+ ],
+ "geobox_shape": [
+  196,
+  237
+ ],
+ "site_pixels": 7108,
+ "ring_pixels": 23516,
+ "ring_pixels_after_landcover": 23010,
+ "lulc_year": 2017,
+ "lulc_items": [
+  "17S-2017"
+ ],
+ "site_area_ha": 75.914803294065,
+ "analysis_polygon_ha": 71.04483958728451,
+ "ring_area_ha": 235.01371616736023,
+ "parcel_file": "data/raw/parcels/nc/newhill_apex.geojson",
+ "s2": {
+  "solar_days_in_window": 464,
+  "days_read": 464,
+  "days_kept": 325,
+  "baselines": [
+   "02.12",
+   "03.00",
+   "04.00",
+   "05.09",
+   "05.10",
+   "05.11",
+   "05.12",
+   "05.13"
+  ],
+  "offsets_by_baseline": {
+   "02.12": 0,
+   "03.00": 0,
+   "04.00": -1000,
+   "05.10": -1000,
+   "05.09": -1000,
+   "05.11": -1000,
+   "05.12": -1000,
+   "05.13": -1000
+  },
+  "metadata_reads": 8,
+  "errors": 0,
+  "bytes": 3445507072
+ },
+ "s1": {
+  "orbit_state": "ascending",
+  "days_by_state": {
+   "ascending": 280,
+   "descending": 5
+  },
+  "days_read": 280,
+  "errors": 19,
+  "bytes": 2382761984
+ },
+ "bytes_total": 581085163,
+ "bytes_method": "nettop, this process only",
+ "bytes_machine_wide": 5887735808,
+ "seconds_total": 1544.6,
+ "finished": "2026-12-04T13:46:10"
+}

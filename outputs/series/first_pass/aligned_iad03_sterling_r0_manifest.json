@@ -1,0 +1,35 @@
+{
+ "site_id": "aligned_iad03_sterling_r0",
+ "plan": "monthly",
+ "epsg": 32618,
+ "window": [
+  "2020-11-17",
+  "2023-05-17"
+ ],
+ "geobox_shape": [
+  120,
+  122
+ ],
+ "site_pixels": 151,
+ "ring_pixels": 9920,
+ "ring_pixels_after_landcover": 64,
+ "lulc_year": 2021,
+ "lulc_items": [
+  "18S-2021"
+ ],
+ "site_area_ha": 2.094091049651424,
+ "analysis_polygon_ha": 1.5035887848260092,
+ "ring_area_ha": 99.15560933656367,
+ "parcel_file": "data/raw/parcels/random/aligned_iad03_sterling_r0.geojson",
+ "ring_note": "fewer than 20 percent of ring pixels survive the land-cover rule",
+ "status": "ring empty after the land-cover rule",
+ "bytes_total": 0,
+ "seconds_total": 6.7,
+ "finished": "2026-12-04T14:13:51",
+ "s2": {
+  "days_read": 0,
+  "days_kept": 0,
+  "baselines": [],
+  "bytes": 0
+ }
+}

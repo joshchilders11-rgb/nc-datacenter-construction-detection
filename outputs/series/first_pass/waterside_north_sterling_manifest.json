@@ -1,0 +1,55 @@
+{
+ "site_id": "waterside_north_sterling",
+ "plan": "all",
+ "epsg": 32618,
+ "window": [
+  "2017-09-13",
+  "2020-03-13"
+ ],
+ "geobox_shape": [
+  177,
+  173
+ ],
+ "site_pixels": 2655,
+ "ring_pixels": 16739,
+ "ring_pixels_after_landcover": 2754,
+ "lulc_year": 2018,
+ "lulc_items": [
+  "18S-2018"
+ ],
+ "site_area_ha": 29.91820153113362,
+ "analysis_polygon_ha": 26.620689995021472,
+ "ring_area_ha": 167.32873607120385,
+ "parcel_file": "data/raw/parcels/va/waterside_north_sterling.geojson",
+ "ring_note": "fewer than 20 percent of ring pixels survive the land-cover rule",
+ "s2": {
+  "solar_days_in_window": 205,
+  "days_read": 205,
+  "days_kept": 119,
+  "baselines": [
+   "02.12"
+  ],
+  "offsets_by_baseline": {
+   "02.12": 0,
+   "05.00": -1000
+  },
+  "metadata_reads": 2,
+  "errors": 1,
+  "bytes": 1765266432
+ },
+ "s1": {
+  "orbit_state": "ascending",
+  "days_by_state": {
+   "ascending": 65,
+   "descending": 2
+  },
+  "days_read": 65,
+  "errors": 0,
+  "bytes": 435400704
+ },
+ "bytes_total": 234441545,
+ "bytes_method": "nettop, this process only",
+ "bytes_machine_wide": 2264224768,
+ "seconds_total": 523.8,
+ "finished": "2026-12-04T13:58:01"
+}

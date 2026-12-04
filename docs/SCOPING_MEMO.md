@@ -355,6 +355,9 @@ Commit locally after each step; never push; blocked sources stay blocked.
 
 8. The one-tile-per-day read rule (Section 8, read plan, item 8) was added at 13:39 on 2026-12-04 (commit 57e2735), after the series for microsoft_arcola_business_park, amazon_richmond, dcblox_greenville, switch_douglas_the_keep, the eight Georgia and South Carolina random parcels (dcblox_greenville_r0 to r3, switch_douglas_the_keep_r0 to r3) and the Virginia and North Carolina control runs that were already in progress had started with every tile read and mosaicked. Both readers see the same acquisition in the overlap, so the polygon medians should differ only by the per-tile atmospheric correction; the difference was not measured. Which sites were read which way can be told from the number of item ids per row in each series CSV.
 
+9. Threshold approach, fixed on 2026-12-04 before calibration: the series thresholds are the 95th percentile of the step sizes on the calibration half of the random parcels only (Section 7), with the 90th and 97.5th percentiles as the sensitivity band. No positive or negative control, and no announced site, enters the threshold calculation; they are scored as a held-out test. Leave-one-out tuning on the positives was not used.
+10. Every site read before the one-tile-per-day rule (Section 10, item 8) is reread under it on 2026-12-04 so all series share one read rule; each manifest now records `read_rule` and `code_commit`. Manifests from the first pass were replaced, and their bytes are included in the streamed-read total reported in Section 8 as a separate line. The Virginia and North Carolina control runners started at 13:12 and 13:20 were stopped at 14:14 for this and restarted.
+
 ## Sources read for this memo
 
 Listed in the sections above with the date read. Searches and pages that failed to open are listed in Section 9 and at the end of each search log.

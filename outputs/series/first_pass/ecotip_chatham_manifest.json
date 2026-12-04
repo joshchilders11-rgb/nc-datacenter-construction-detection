@@ -1,0 +1,57 @@
+{
+ "site_id": "ecotip_chatham",
+ "plan": "monthly",
+ "epsg": 32617,
+ "window": [
+  "2017-01-01",
+  "2026-12-04"
+ ],
+ "geobox_shape": [
+  251,
+  252
+ ],
+ "site_pixels": 11041,
+ "ring_pixels": 29021,
+ "ring_pixels_after_landcover": 27320,
+ "lulc_year": 2017,
+ "lulc_items": [
+  "17S-2017"
+ ],
+ "site_area_ha": 117.40482281323229,
+ "analysis_polygon_ha": 110.55183900054753,
+ "ring_area_ha": 290.16026461690353,
+ "parcel_file": "data/raw/parcels/nc/ecotip_chatham.geojson",
+ "s2": {
+  "solar_days_in_window": 464,
+  "days_read": 123,
+  "days_kept": 114,
+  "baselines": [
+   "02.12",
+   "03.00",
+   "04.00",
+   "05.09",
+   "05.10",
+   "05.11",
+   "05.12",
+   "05.13"
+  ],
+  "offsets_by_baseline": {
+   "02.12": 0,
+   "03.00": 0,
+   "04.00": -1000,
+   "05.10": -1000,
+   "05.09": -1000,
+   "05.11": -1000,
+   "05.12": -1000,
+   "05.13": -1000
+  },
+  "metadata_reads": 8,
+  "errors": 0,
+  "bytes": 4215313408
+ },
+ "bytes_machine_wide": 4306004992,
+ "bytes_total": 318322317,
+ "bytes_method": "nettop, this process only",
+ "seconds_total": 966.1,
+ "finished": "2026-12-04T14:00:23"
+}

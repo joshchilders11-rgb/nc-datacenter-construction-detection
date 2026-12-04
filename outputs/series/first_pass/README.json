@@ -1,0 +1,236 @@
+{
+ "note": "series read before the one-tile-per-day rule (memo Section 10 item 8), moved here 2026-12-04 14:16 before the reread; bytes count toward the Section 8 total",
+ "sites": [
+  {
+   "site_id": "aligned_iad03_sterling_r0",
+   "bytes_total": 0,
+   "bytes_method": null
+  },
+  {
+   "site_id": "amazon_richmond",
+   "bytes_total": 300362722,
+   "bytes_method": "nettop, this process only"
+  },
+  {
+   "site_id": "dcblox_greenville",
+   "bytes_total": 250898894,
+   "bytes_method": "nettop, this process only"
+  },
+  {
+   "site_id": "dcblox_greenville_r0",
+   "bytes_total": 289553408,
+   "bytes_method": "psutil, machine-wide (upper bound)"
+  },
+  {
+   "site_id": "dcblox_greenville_r1",
+   "bytes_total": 366104576,
+   "bytes_method": "psutil, machine-wide (upper bound)"
+  },
+  {
+   "site_id": "dcblox_greenville_r2",
+   "bytes_total": 243420160,
+   "bytes_method": "psutil, machine-wide (upper bound)"
+  },
+  {
+   "site_id": "dcblox_greenville_r3",
+   "bytes_total": 0,
+   "bytes_method": null
+  },
+  {
+   "site_id": "ecotip_chatham",
+   "bytes_total": 318322317,
+   "bytes_method": "nettop, this process only"
+  },
+  {
+   "site_id": "enovum_nc1_madison",
+   "bytes_total": 375230123,
+   "bytes_method": "nettop, this process only"
+  },
+  {
+   "site_id": "iron_mountain_manassas_va2",
+   "bytes_total": 374749865,
+   "bytes_method": "nettop, this process only"
+  },
+  {
+   "site_id": "iron_mountain_manassas_va2_r0",
+   "bytes_total": 195989814,
+   "bytes_method": "nettop, this process only"
+  },
+  {
+   "site_id": "iron_mountain_manassas_va2_r1",
+   "bytes_total": 78876938,
+   "bytes_method": "nettop, this process only"
+  },
+  {
+   "site_id": "iron_mountain_manassas_va2_r2",
+   "bytes_total": 235660288,
+   "bytes_method": "psutil, machine-wide (upper bound)"
+  },
+  {
+   "site_id": "iron_mountain_manassas_va2_r3",
+   "bytes_total": 69006043,
+   "bytes_method": "nettop, this process only"
+  },
+  {
+   "site_id": "loudoun_gateway_amazon_iad214_r0",
+   "bytes_total": 0,
+   "bytes_method": null
+  },
+  {
+   "site_id": "loudoun_gateway_amazon_iad214_r1",
+   "bytes_total": 83535482,
+   "bytes_method": "nettop, this process only"
+  },
+  {
+   "site_id": "loudoun_gateway_amazon_iad214_r2",
+   "bytes_total": 66140266,
+   "bytes_method": "nettop, this process only"
+  },
+  {
+   "site_id": "loudoun_gateway_amazon_iad214_r3",
+   "bytes_total": 79621047,
+   "bytes_method": "nettop, this process only"
+  },
+  {
+   "site_id": "microsoft_arcola_business_park",
+   "bytes_total": 788444160,
+   "bytes_method": null
+  },
+  {
+   "site_id": "microsoft_arcola_business_park_r0",
+   "bytes_total": 69334221,
+   "bytes_method": "nettop, this process only"
+  },
+  {
+   "site_id": "microsoft_arcola_business_park_r1",
+   "bytes_total": 68892557,
+   "bytes_method": "nettop, this process only"
+  },
+  {
+   "site_id": "microsoft_arcola_business_park_r2",
+   "bytes_total": 38967551,
+   "bytes_method": "nettop, this process only"
+  },
+  {
+   "site_id": "microsoft_arcola_business_park_r3",
+   "bytes_total": 93603141,
+   "bytes_method": "nettop, this process only"
+  },
+  {
+   "site_id": "microsoft_boyd_farms",
+   "bytes_total": -675136695,
+   "bytes_method": "nettop, this process only"
+  },
+  {
+   "site_id": "microsoft_compass_creek_leesburg",
+   "bytes_total": 24944015,
+   "bytes_method": "nettop, this process only"
+  },
+  {
+   "site_id": "microsoft_compass_creek_leesburg_r0",
+   "bytes_total": 114922095,
+   "bytes_method": "nettop, this process only"
+  },
+  {
+   "site_id": "microsoft_compass_creek_leesburg_r1",
+   "bytes_total": 23166006,
+   "bytes_method": "nettop, this process only"
+  },
+  {
+   "site_id": "microsoft_compass_creek_leesburg_r2",
+   "bytes_total": 33664259,
+   "bytes_method": "nettop, this process only"
+  },
+  {
+   "site_id": "microsoft_compass_creek_leesburg_r3",
+   "bytes_total": 80595880,
+   "bytes_method": "nettop, this process only"
+  },
+  {
+   "site_id": "natelli_vance",
+   "bytes_total": 233994502,
+   "bytes_method": "nettop, this process only"
+  },
+  {
+   "site_id": "newhill_apex",
+   "bytes_total": 581085163,
+   "bytes_method": "nettop, this process only"
+  },
+  {
+   "site_id": "project_nova_sdc_ashburn",
+   "bytes_total": -384769876,
+   "bytes_method": "nettop, this process only"
+  },
+  {
+   "site_id": "project_nova_sdc_ashburn_r0",
+   "bytes_total": 90213176,
+   "bytes_method": "nettop, this process only"
+  },
+  {
+   "site_id": "project_nova_sdc_ashburn_r1",
+   "bytes_total": 94700219,
+   "bytes_method": "nettop, this process only"
+  },
+  {
+   "site_id": "project_nova_sdc_ashburn_r2",
+   "bytes_total": 74921081,
+   "bytes_method": "nettop, this process only"
+  },
+  {
+   "site_id": "project_nova_sdc_ashburn_r3",
+   "bytes_total": 27905435,
+   "bytes_method": "nettop, this process only"
+  },
+  {
+   "site_id": "switch_douglas_the_keep",
+   "bytes_total": 69447577,
+   "bytes_method": "nettop, this process only"
+  },
+  {
+   "site_id": "switch_douglas_the_keep_r0",
+   "bytes_total": 402243584,
+   "bytes_method": "psutil, machine-wide (upper bound)"
+  },
+  {
+   "site_id": "switch_douglas_the_keep_r1",
+   "bytes_total": 175009792,
+   "bytes_method": "psutil, machine-wide (upper bound)"
+  },
+  {
+   "site_id": "switch_douglas_the_keep_r2",
+   "bytes_total": 373591040,
+   "bytes_method": "psutil, machine-wide (upper bound)"
+  },
+  {
+   "site_id": "switch_douglas_the_keep_r3",
+   "bytes_total": 181995520,
+   "bytes_method": "psutil, machine-wide (upper bound)"
+  },
+  {
+   "site_id": "waterside_north_sterling",
+   "bytes_total": 234441545,
+   "bytes_method": "nettop, this process only"
+  },
+  {
+   "site_id": "waterside_north_sterling_r0",
+   "bytes_total": 61804991,
+   "bytes_method": "nettop, this process only"
+  },
+  {
+   "site_id": "waterside_north_sterling_r1",
+   "bytes_total": 45194437,
+   "bytes_method": "nettop, this process only"
+  },
+  {
+   "site_id": "waterside_north_sterling_r2",
+   "bytes_total": 24591570,
+   "bytes_method": "nettop, this process only"
+  },
+  {
+   "site_id": "waterside_north_sterling_r3",
+   "bytes_total": 113171627,
+   "bytes_method": "nettop, this process only"
+  }
+ ],
+ "bytes_total_clamped": 7448317087
+}

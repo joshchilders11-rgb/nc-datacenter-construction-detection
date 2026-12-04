@@ -1,0 +1,43 @@
+{
+ "site_id": "iron_mountain_manassas_va2_r3",
+ "plan": "monthly",
+ "epsg": 32618,
+ "window": [
+  "2018-07-03",
+  "2021-01-03"
+ ],
+ "geobox_shape": [
+  152,
+  144
+ ],
+ "site_pixels": 1022,
+ "ring_pixels": 13791,
+ "ring_pixels_after_landcover": 8529,
+ "lulc_year": 2019,
+ "lulc_items": [
+  "18S-2019"
+ ],
+ "site_area_ha": 11.701373556323746,
+ "analysis_polygon_ha": 10.206445424393586,
+ "ring_area_ha": 137.8592877089383,
+ "parcel_file": "data/raw/parcels/random/iron_mountain_manassas_va2_r3.geojson",
+ "s2": {
+  "solar_days_in_window": 222,
+  "days_read": 32,
+  "days_kept": 29,
+  "baselines": [
+   "02.12"
+  ],
+  "offsets_by_baseline": {
+   "02.12": 0
+  },
+  "metadata_reads": 1,
+  "errors": 0,
+  "bytes": 181876736
+ },
+ "bytes_machine_wide": 221023232,
+ "bytes_total": 69006043,
+ "bytes_method": "nettop, this process only",
+ "seconds_total": 58.8,
+ "finished": "2026-12-04T13:47:11"
+}

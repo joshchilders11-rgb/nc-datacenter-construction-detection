@@ -1,0 +1,54 @@
+{
+ "site_id": "project_nova_sdc_ashburn",
+ "plan": "all",
+ "epsg": 32618,
+ "window": [
+  "2018-07-23",
+  "2021-01-23"
+ ],
+ "geobox_shape": [
+  144,
+  183
+ ],
+ "site_pixels": 1699,
+ "ring_pixels": 16143,
+ "ring_pixels_after_landcover": 11494,
+ "lulc_year": 2019,
+ "lulc_items": [
+  "18S-2019"
+ ],
+ "site_area_ha": 20.21103926276968,
+ "analysis_polygon_ha": 16.942905818605297,
+ "ring_area_ha": 161.45053401351717,
+ "parcel_file": "data/raw/parcels/va/project_nova_sdc_ashburn.geojson",
+ "s2": {
+  "solar_days_in_window": 208,
+  "days_read": 208,
+  "days_kept": 138,
+  "baselines": [
+   "02.12"
+  ],
+  "offsets_by_baseline": {
+   "02.12": 0,
+   "05.00": -1000
+  },
+  "metadata_reads": 2,
+  "errors": 1,
+  "bytes": 2673224704
+ },
+ "s1": {
+  "orbit_state": "ascending",
+  "days_by_state": {
+   "ascending": 69,
+   "descending": 2
+  },
+  "days_read": 69,
+  "errors": 0,
+  "bytes": 890404864
+ },
+ "bytes_total": -384769876,
+ "bytes_method": "nettop, this process only",
+ "bytes_machine_wide": 3646161920,
+ "seconds_total": 765.5,
+ "finished": "2026-12-04T14:10:47"
+}

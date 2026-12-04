@@ -84,6 +84,36 @@ def load_all_parcels(rows):
     return out
 
 
+READ_RULE = "one tile per solar day where one tile covers the window; else all tiles mosaicked"
+
+
+def run_metadata():
+    """Recorded in every manifest so reruns can be told apart from the first pass."""
+    import subprocess
+    try:
+        commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=PROJECT, capture_output=True, text=True, check=True).stdout.strip()
+    except Exception:
+        commit = "unknown"
+    return {"read_rule": READ_RULE, "code_commit": commit}
+
+
+def bytes_record(p_start, p_end, machine):
+    """bytes_total for a manifest: the per-process nettop delta when nettop answered on
+    both sides and saw traffic, else the machine-wide psutil delta (an upper bound),
+    clamped at zero and labelled when the counter went backwards."""
+    rec = {"bytes_machine_wide": int(machine)}
+    if p_start is not None and p_end is not None and p_end > p_start:
+        rec["bytes_total"] = int(p_end - p_start)
+        rec["bytes_method"] = "nettop, this process only"
+    elif machine < 0:
+        rec["bytes_total"] = 0
+        rec["bytes_method"] = "psutil, machine-wide counter went negative; recorded as 0"
+    else:
+        rec["bytes_total"] = int(machine)
+        rec["bytes_method"] = "psutil, machine-wide (upper bound)"
+    return rec
+
+
 def budget_total():
     """Sum of bytes_total over every site manifest. Manifests are the record, so
     several runner processes can share the folder without a write race."""
@@ -144,7 +174,7 @@ def run_site(row, parcels, cat, do_s1=True, plan=None):
     keep, lulc_year, lulc_items = imagery.lulc_keep_mask(cat, gbox, lulc_year_for(row))
     ring_mask_lc = ring_mask & keep
     start, end = time_window(row)
-    log = {"site_id": sid, "plan": plan, "epsg": epsg, "window": [start.isoformat(), end.isoformat()],
+    log = {"site_id": sid, "plan": plan, **run_metadata(), "epsg": epsg, "window": [start.isoformat(), end.isoformat()],
            "geobox_shape": list(gbox.shape), "site_pixels": int(site_mask.sum()), "ring_pixels": int(ring_mask.sum()),
            "ring_pixels_after_landcover": int(ring_mask_lc.sum()), "lulc_year": lulc_year, "lulc_items": lulc_items,
            "site_area_ha": site.area / 1e4, "analysis_polygon_ha": poly.area / 1e4, "ring_area_ha": ring.area / 1e4,
@@ -221,17 +251,7 @@ def run_site(row, parcels, cat, do_s1=True, plan=None):
             log["s1"] = {"days_by_state": {}, "note": "no Sentinel-1 RTC items in the window"}
 
     p_end = imagery.process_received_bytes()
-    machine = max(0, int(imagery.received_bytes() - b_start))
-    log["bytes_machine_wide"] = machine
-    # The per-process figure is used when nettop answered on both sides and saw traffic
-    # (a strictly positive delta); otherwise the machine-wide figure, an upper bound.
-    nettop_ok = p_start is not None and p_end is not None and p_end > p_start
-    if nettop_ok:
-        log["bytes_total"] = int(p_end - p_start)
-        log["bytes_method"] = "nettop, this process only"
-    else:
-        log["bytes_total"] = machine
-        log["bytes_method"] = "psutil, machine-wide (upper bound)"
+    log.update(bytes_record(p_start, p_end, int(imagery.received_bytes() - b_start)))
     log["seconds_total"] = round(time.time() - t_start, 1)
     log["finished"] = dt.datetime.now().isoformat(timespec="seconds")
     (OUT / f"{sid}_manifest.json").write_text(json.dumps(log, indent=1, default=str))

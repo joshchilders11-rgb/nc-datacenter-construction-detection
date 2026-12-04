@@ -1,0 +1,44 @@
+{
+ "site_id": "project_nova_sdc_ashburn_r2",
+ "plan": "monthly",
+ "epsg": 32618,
+ "window": [
+  "2018-07-23",
+  "2021-01-23"
+ ],
+ "geobox_shape": [
+  151,
+  146
+ ],
+ "site_pixels": 917,
+ "ring_pixels": 14145,
+ "ring_pixels_after_landcover": 14118,
+ "lulc_year": 2019,
+ "lulc_items": [
+  "18S-2019",
+  "17S-2019"
+ ],
+ "site_area_ha": 11.076056785445504,
+ "analysis_polygon_ha": 9.205170026009423,
+ "ring_area_ha": 141.45261020840843,
+ "parcel_file": "data/raw/parcels/random/project_nova_sdc_ashburn_r2.geojson",
+ "s2": {
+  "solar_days_in_window": 208,
+  "days_read": 31,
+  "days_kept": 31,
+  "baselines": [
+   "02.12"
+  ],
+  "offsets_by_baseline": {
+   "02.12": 0
+  },
+  "metadata_reads": 1,
+  "errors": 0,
+  "bytes": 325059584
+ },
+ "bytes_machine_wide": 383156224,
+ "bytes_total": 74921081,
+ "bytes_method": "nettop, this process only",
+ "seconds_total": 81.4,
+ "finished": "2026-12-04T14:07:07"
+}
