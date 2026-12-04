@@ -119,5 +119,6 @@ def confusion_table(positives, negatives):
     t["detection_rate"] = detected / len(scored) if scored else None
     t["false_alarm_rate"] = fa / len(negatives) if negatives else None
     t["meets_detection_target"] = t["detection_rate"] is not None and t["detection_rate"] >= DETECTION_TARGET
+    t["meets_detection_target_all"] = t["detection_rate_all"] is not None and t["detection_rate_all"] >= DETECTION_TARGET
     t["meets_false_alarm_target"] = t["false_alarm_rate"] is not None and t["false_alarm_rate"] <= FALSE_ALARM_TARGET
     return t

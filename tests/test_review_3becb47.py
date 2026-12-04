@@ -1,0 +1,91 @@
+"""Tests added after the in-project security read of commit 3becb47 (memo Section 10, item 12)."""
+
+import datetime as dt
+import json
+from types import SimpleNamespace
+
+import numpy as np
+import pytest
+
+import run_series
+import validate
+from s2_harmonize import HarmonizationError, offsets_from_product_metadata, require_band_offsets
+
+
+def test_budget_stop_sits_under_the_40_gb_decision_with_room_for_one_site():
+    assert run_series.BUDGET_STOP_BYTES <= 40e9 - 1e9
+    assert run_series.budget_reached(run_series.BUDGET_STOP_BYTES)  # >= not >
+
+
+def test_budget_total_includes_bytes_of_earlier_runs_of_a_forced_site(tmp_path, monkeypatch):
+    monkeypatch.setattr(run_series, "OUT", tmp_path)
+    (tmp_path / "a_manifest.json").write_text(json.dumps({"site_id": "a", "bytes_total": 100, "bytes_prior_runs": 250}))
+    (tmp_path / "b_manifest.json").write_text(json.dumps({"site_id": "b", "bytes_total": 10}))
+    assert run_series.budget_total() == 360
+
+
+def test_require_band_offsets_fails_when_a_band_is_missing_after_the_offset_baseline():
+    with pytest.raises(HarmonizationError):
+        require_band_offsets({"B02": -1000, "B04": -1000, "B08": -1000}, ["B02", "B04", "B08", "B11"], needs=True)
+    require_band_offsets({}, ["B02", "B04", "B08", "B11"], needs=False)  # pre-04.00: no offsets expected
+
+
+def test_zero_quantification_value_is_rejected():
+    xml = ('<n1:Level-2A_User_Product xmlns:n1="x"><General_Info><Product_Image_Characteristics>'
+           "<BOA_QUANTIFICATION_VALUE unit=\"none\">0</BOA_QUANTIFICATION_VALUE>"
+           "</Product_Image_Characteristics></General_Info></n1:Level-2A_User_Product>")
+    with pytest.raises(HarmonizationError):
+        offsets_from_product_metadata(xml)
+
+
+def test_implausible_offset_is_rejected():
+    xml = ('<n1:Level-2A_User_Product xmlns:n1="x"><General_Info><Product_Image_Characteristics>'
+           "<BOA_QUANTIFICATION_VALUE unit=\"none\">10000</BOA_QUANTIFICATION_VALUE>"
+           '<BOA_ADD_OFFSET_VALUES_LIST><BOA_ADD_OFFSET band_id="3">500</BOA_ADD_OFFSET></BOA_ADD_OFFSET_VALUES_LIST>'
+           "</Product_Image_Characteristics></General_Info></n1:Level-2A_User_Product>")
+    with pytest.raises(HarmonizationError):
+        offsets_from_product_metadata(xml)
+
+
+def test_error_text_loses_query_strings():
+    msg = "HTTP 403 https://x.blob.core.windows.net/a/b.tif?st=2026&se=2027&sig=SECRET failed"
+    out = run_series.redact(msg)
+    assert "SECRET" not in out and "sig=" not in out and "b.tif" in out
+
+
+def test_site_ids_and_states_are_validated():
+    run_series.check_site_rows([{"site_id": "ok_site_1", "state": "NC"}])
+    with pytest.raises(ValueError):
+        run_series.check_site_rows([{"site_id": "../x", "state": "NC"}])
+    with pytest.raises(ValueError):
+        run_series.check_site_rows([{"site_id": "fine", "state": "XX"}])
+
+
+def test_completeness_status_marks_a_site_with_many_read_errors_incomplete():
+    assert run_series.completeness_status(days_read=100, errors=2) is None
+    assert run_series.completeness_status(days_read=100, errors=25).startswith("incomplete")
+    assert run_series.completeness_status(days_read=3, errors=3).startswith("incomplete")
+
+
+def test_s1_days_are_split_by_orbit_direction():
+    a = SimpleNamespace(properties={"sat:orbit_state": "ascending"}, id="a")
+    d_ = SimpleNamespace(properties={"sat:orbit_state": "descending"}, id="d")
+    days = {dt.date(2021, 1, 1): [a, d_], dt.date(2021, 1, 2): [d_]}
+    states = run_series.split_by_orbit(days)
+    assert [i.id for _, items in states["ascending"] for i in items] == ["a"]
+    assert len(states["descending"]) == 2
+
+
+def test_validation_constants_are_pinned():
+    assert (validate.WINDOW_DAYS, validate.PERMIT_BEFORE_DAYS, validate.PERMIT_AFTER_MONTHS) == (92, 30, 12)
+    assert (validate.AREA_TOLERANCE, validate.DETECTION_TARGET, validate.FALSE_ALARM_TARGET) == (0.25, 0.80, 0.10)
+    assert validate.EXCLUDED_FROM_HEADLINE == {
+        "quarry_commerce_center_chantilly": "prior MR-HI zoning; may have had no vegetation to clear"}
+
+
+def test_confusion_table_reports_an_all_sites_pass_flag():
+    pos = [{"site_id": "a", "detected": True, "excluded_from_headline": False, "cleared": "yes"},
+           {"site_id": "quarry_commerce_center_chantilly", "detected": False, "excluded_from_headline": True, "cleared": "no"}]
+    t = validate.confusion_table(pos, [])
+    assert t["meets_detection_target"] is True
+    assert t["meets_detection_target_all"] is False

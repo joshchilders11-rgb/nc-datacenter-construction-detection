@@ -21,6 +21,7 @@ import argparse
 import csv
 import datetime as dt
 import json
+import re
 import sys
 import time
 from pathlib import Path
@@ -41,14 +42,60 @@ PARCELS = PROJECT / "data" / "raw" / "parcels"
 RANDOM_RECORD = PROJECT / "data" / "random_parcels.json"
 OUT = PROJECT / "outputs" / "series"
 BUDGET = OUT / "budget.json"
-BUDGET_STOP_BYTES = 38 * 1024**3  # stop below the 40 GB streamed-read ceiling
+BUDGET_CEILING_BYTES = 40_000_000_000  # Josh's decision of 2026-12-04: streamed reads up to 40 GB
+LARGEST_SITE_BYTES = 1_500_000_000     # more than any site read so far; the stop leaves this much room
+BUDGET_STOP_BYTES = BUDGET_CEILING_BYTES - LARGEST_SITE_BYTES
+MIN_SITE_PIXELS = 20
+MAX_ERROR_SHARE = 0.2
+SITE_ID_RE = re.compile(r"[a-z0-9_]+")
+STATES = ("GA", "NC", "SC", "VA")
+BUDGET_CHECK_EVERY = 10  # observations between in-site budget checks
+
+
+def budget_reached(total):
+    return total >= BUDGET_STOP_BYTES
+
+
+def redact(msg):
+    """Drop query strings (signed-URL tokens) from error text before it is written."""
+    return re.sub(r"\?[^\s'\"]*", "?<query removed>", str(msg))
+
+
+def check_site_rows(rows):
+    for r in rows:
+        if not SITE_ID_RE.fullmatch(r["site_id"]):
+            raise ValueError(f"site_id {r['site_id']!r} is not [a-z0-9_]+")
+        if r["state"] not in STATES:
+            raise ValueError(f"state {r['state']!r} for {r['site_id']} is not one of {STATES}")
+
+
+def completeness_status(days_read, errors):
+    """None when the series is usable; an 'incomplete' status when too many reads failed."""
+    if days_read and errors / days_read > MAX_ERROR_SHARE:
+        return f"incomplete: {errors} of {days_read} reads failed"
+    return None
+
+
+def split_by_orbit(days):
+    """Sentinel-1 solar days split by orbit direction, item by item (a day with
+    both directions contributes to both, not to the first item's direction)."""
+    states = {}
+    for d, items in days.items():
+        by = {}
+        for i in items:
+            by.setdefault(i.properties["sat:orbit_state"], []).append(i)
+        for st, its in by.items():
+            states.setdefault(st, []).append((d, its))
+    return states
 MONTHLY_ATTEMPTS = 3
 MIN_RING_PIXELS = 100  # one hectare of usable ring; below this there is no series to build
 
 
 def load_sites():
     with open(SITES, newline="", encoding="utf-8") as f:
-        return list(csv.DictReader(f))
+        rows = list(csv.DictReader(f))
+    check_site_rows(rows)
+    return rows
 
 
 def parcel_path(site_id, state):
@@ -117,7 +164,11 @@ def bytes_record(p_start, p_end, machine):
 def budget_total():
     """Sum of bytes_total over every site manifest. Manifests are the record, so
     several runner processes can share the folder without a write race."""
-    return sum(max(0, int(json.loads(p.read_text()).get("bytes_total", 0) or 0)) for p in OUT.glob("*_manifest.json"))
+    total = 0
+    for p in OUT.glob("*_manifest.json"):
+        m = json.loads(p.read_text())
+        total += max(0, int(m.get("bytes_total", 0) or 0)) + max(0, int(m.get("bytes_prior_runs", 0) or 0))
+    return total
 
 
 def budget_add(site_id, rec):
@@ -133,7 +184,7 @@ def budget_add(site_id, rec):
 
 def site_geometry(row, parcels):
     gdf = parcels[row["site_id"]]
-    lon, lat = gdf.geometry.union_all().centroid.coords[0]
+    lon, lat = gdf.to_crs(4326).geometry.union_all().centroid.coords[0]
     epsg = local_utm_epsg(lon, lat)
     site = gdf.to_crs(epsg).geometry.union_all()
     others = [g.to_crs(epsg).geometry.union_all() for sid, g in parcels.items() if sid != row["site_id"]]
@@ -162,10 +213,30 @@ def lulc_year_for(row):
 
 
 def run_site(row, parcels, cat, do_s1=True, plan=None):
+    """Runs the site; if anything raises, a manifest with status 'failed: ...' and
+    the bytes read so far is still written, so the budget never loses them."""
     sid = row["site_id"]
     t_start = time.time()
     b_start = imagery.received_bytes()
     p_start = imagery.process_received_bytes()
+    prior = 0
+    mp = OUT / f"{sid}_manifest.json"
+    if mp.exists():  # --force rerun: carry earlier runs' bytes forward
+        old = json.loads(mp.read_text())
+        prior = max(0, int(old.get("bytes_total", 0) or 0)) + max(0, int(old.get("bytes_prior_runs", 0) or 0))
+    try:
+        return _run_site(row, parcels, cat, do_s1, plan, sid, t_start, b_start, p_start, prior)
+    except Exception as e:
+        log = {"site_id": sid, "plan": plan, **run_metadata(), "status": f"failed: {redact(e)[:200]}",
+               "bytes_prior_runs": prior, "seconds_total": round(time.time() - t_start, 1),
+               "finished": dt.datetime.now().isoformat(timespec="seconds"), "s2": {"days_read": 0, "days_kept": 0, "baselines": [], "bytes": 0}}
+        log.update(bytes_record(p_start, imagery.process_received_bytes(), int(imagery.received_bytes() - b_start)))
+        mp.write_text(json.dumps(log, indent=1, default=str))
+        budget_add(sid, log)
+        raise
+
+
+def _run_site(row, parcels, cat, do_s1, plan, sid, t_start, b_start, p_start, prior):
     plan = plan or plan_for(row)
     epsg, site, poly, ring = site_geometry(row, parcels)
     gbox = imagery.aligned_geobox(ring.bounds, epsg)
@@ -174,16 +245,17 @@ def run_site(row, parcels, cat, do_s1=True, plan=None):
     keep, lulc_year, lulc_items = imagery.lulc_keep_mask(cat, gbox, lulc_year_for(row))
     ring_mask_lc = ring_mask & keep
     start, end = time_window(row)
-    log = {"site_id": sid, "plan": plan, **run_metadata(), "epsg": epsg, "window": [start.isoformat(), end.isoformat()],
+    log = {"site_id": sid, "plan": plan, **run_metadata(), "bytes_prior_runs": prior, "epsg": epsg, "window": [start.isoformat(), end.isoformat()],
            "geobox_shape": list(gbox.shape), "site_pixels": int(site_mask.sum()), "ring_pixels": int(ring_mask.sum()),
            "ring_pixels_after_landcover": int(ring_mask_lc.sum()), "lulc_year": lulc_year, "lulc_items": lulc_items,
            "site_area_ha": site.area / 1e4, "analysis_polygon_ha": poly.area / 1e4, "ring_area_ha": ring.area / 1e4,
            "parcel_file": str(parcel_path(sid, row["state"]).relative_to(PROJECT))}
     if ring_mask_lc.sum() < 0.2 * ring_mask.sum():
         log["ring_note"] = "fewer than 20 percent of ring pixels survive the land-cover rule"
-    if ring_mask_lc.sum() < MIN_RING_PIXELS:
-        # no usable ring means no site-minus-ring series; say so and read nothing
-        log.update(status="ring empty after the land-cover rule", bytes_total=0, seconds_total=round(time.time() - t_start, 1),
+    if site_mask.sum() < MIN_SITE_PIXELS or ring_mask_lc.sum() < MIN_RING_PIXELS:
+        # no usable site or ring means no site-minus-ring series; say so and read nothing
+        why = "site polygon too small after the inward buffer" if site_mask.sum() < MIN_SITE_PIXELS else "ring empty after the land-cover rule"
+        log.update(status=why, bytes_total=0, seconds_total=round(time.time() - t_start, 1),
                    finished=dt.datetime.now().isoformat(timespec="seconds"), s2={"days_read": 0, "days_kept": 0, "baselines": [], "bytes": 0})
         (OUT / f"{sid}_manifest.json").write_text(json.dumps(log, indent=1, default=str))
         budget_add(sid, log)
@@ -209,17 +281,29 @@ def run_site(row, parcels, cat, do_s1=True, plan=None):
             return imagery.s2_observation(items, gbox, site_mask, ring_mask_lc, offsets)
         except Exception as e:  # a failed read is recorded, not hidden
             return {"date": d.isoformat(), "item_ids": ";".join(i.id for i in items), "n_items": len(items), "kept": False,
-                    "error": str(e)[:200], "baseline": items[0].properties.get("s2:processing_baseline"), "offset_applied": None}
+                    "error": redact(e)[:200], "baseline": items[0].properties.get("s2:processing_baseline"), "offset_applied": None}
+    def over_budget():
+        # checked inside the site every BUDGET_CHECK_EVERY observations, this site's bytes included
+        return budget_reached(budget_total() + prior + max(0, int(imagery.received_bytes() - b_start)))
+    stopped = False
     if plan == "all":
-        for d, items in candidates:
+        for n, (d, items) in enumerate(candidates):
+            if n and n % BUDGET_CHECK_EVERY == 0 and over_budget():
+                stopped = True
+                break
             s2_rows.append(observe(d, items))
     else:
-        for month_days in candidates:
+        for n, month_days in enumerate(candidates):
+            if n and n % BUDGET_CHECK_EVERY == 0 and over_budget():
+                stopped = True
+                break
             for d, items in month_days:
                 rec = observe(d, items)
                 s2_rows.append(rec)
                 if rec.get("kept"):
                     break
+    if stopped:
+        log["status"] = f"incomplete: stopped inside the site at the streamed-read budget after {len(s2_rows)} reads"
     kept = [r for r in s2_rows if r.get("kept")]
     assert_harmonized([{"datetime": dt.datetime.fromisoformat(r["date"]), "baseline": r["baseline"], "offset_applied": r["offset_applied"]} for r in kept])
     log["s2"] = {"solar_days_in_window": len(days), "days_read": len(s2_rows), "days_kept": len(kept),
@@ -228,13 +312,14 @@ def run_site(row, parcels, cat, do_s1=True, plan=None):
                  "metadata_reads": offsets.reads, "errors": sum(1 for r in s2_rows if r.get("error")),
                  "bytes": int(sum(r.get("bytes", 0) for r in s2_rows))}
     _write_csv(OUT / f"{sid}_s2.csv", s2_rows)
+    inc = completeness_status(len(s2_rows), log["s2"]["errors"])
+    if inc and not log.get("status"):
+        log["status"] = inc
 
     # ---- Sentinel-1 (controls only)
-    if do_s1 and plan == "all":
+    if do_s1 and plan == "all" and not stopped:
         s1_days = imagery.s1_search(cat, gbox, start, end)
-        states = {}
-        for d, items in s1_days.items():
-            states.setdefault(items[0].properties["sat:orbit_state"], []).append((d, items))
+        states = split_by_orbit(s1_days)
         if states:
             chosen = max(states, key=lambda k: len(states[k]))
             s1_rows = []
@@ -242,7 +327,7 @@ def run_site(row, parcels, cat, do_s1=True, plan=None):
                 try:
                     s1_rows.append(imagery.s1_observation(items, gbox, site_mask, ring_mask_lc))
                 except Exception as e:
-                    s1_rows.append({"date": d.isoformat(), "item_ids": ";".join(i.id for i in items), "error": str(e)[:200]})
+                    s1_rows.append({"date": d.isoformat(), "item_ids": ";".join(i.id for i in items), "error": redact(e)[:200]})
             _write_csv(OUT / f"{sid}_s1.csv", s1_rows)
             log["s1"] = {"orbit_state": chosen, "days_by_state": {k: len(v) for k, v in states.items()},
                          "days_read": len(s1_rows), "errors": sum(1 for r in s1_rows if r.get("error")),
@@ -300,14 +385,23 @@ def main(argv):
         if sid not in parcels:
             print(f"{sid}: no parcel geometry; skipped", flush=True)
             continue
-        if (OUT / f"{sid}_manifest.json").exists() and not a.force:
-            print(f"{sid}: manifest exists; skipped (use --force)", flush=True)
-            continue
-        if budget_total() > BUDGET_STOP_BYTES:
-            print(f"budget stop: {budget_total() / 1024**3:.1f} GiB received so far", flush=True)
+        mp = OUT / f"{sid}_manifest.json"
+        if mp.exists() and not a.force:
+            st = json.loads(mp.read_text()).get("status", "") or ""
+            if st.startswith(("incomplete", "failed")):
+                print(f"{sid}: earlier run {st!r}; rerunning", flush=True)
+            else:
+                print(f"{sid}: manifest exists; skipped (use --force)", flush=True)
+                continue
+        if budget_reached(budget_total()):
+            print(f"budget stop: {budget_total() / 1e9:.2f} GB received so far (stop at {BUDGET_STOP_BYTES / 1e9:.1f} GB)", flush=True)
             return 2
         print(f"{sid}: start {dt.datetime.now():%H:%M:%S} plan={a.plan or plan_for(r)}", flush=True)
-        log = run_site(r, parcels, cat, do_s1=not a.no_s1, plan=a.plan)
+        try:
+            log = run_site(r, parcels, cat, do_s1=not a.no_s1, plan=a.plan)
+        except Exception as e:
+            print(f"{sid}: FAILED {redact(e)[:200]}", flush=True)
+            continue
         s2 = log["s2"]
         print(f"{sid}: done in {log['seconds_total']}s, {log['bytes_total'] / 1e6:.0f} MB; S2 {s2['days_kept']}/{s2['days_read']} days kept"
               f" (baselines {s2['baselines']}); S1 {log.get('s1', {}).get('days_read', 0)} days; total so far {budget_total() / 1e9:.2f} GB", flush=True)

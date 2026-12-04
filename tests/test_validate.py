@@ -100,7 +100,7 @@ def test_negative_scoring():
 
 
 def test_confusion_table_counts_and_rates():
-    pos = [{"detected": True}, {"detected": True}, {"detected": False}, {"detected": False, "excluded_from_headline": True}]
+    pos = [{"detected": True}, {"detected": True}, {"detected": False}, {"detected": False, "excluded_from_headline": True, "site_id": "quarry_commerce_center_chantilly"}]
     neg = [{"false_alarm": False, "uncertain": False}] * 9 + [{"false_alarm": True, "uncertain": False}]
     t = confusion_table(pos, neg)
     assert t["positives_scored"] == 3 and t["detected"] == 2
@@ -110,7 +110,7 @@ def test_confusion_table_counts_and_rates():
     assert t["meets_detection_target"] is False and t["meets_false_alarm_target"] is True
     # the all-sites rate is always reported next to the headline rate
     assert t["positives_all"] == 4 and t["detected_all"] == 2 and t["detection_rate_all"] == pytest.approx(0.5)
-    assert t["excluded"] == [None] or len(t["excluded"]) == 1
+    assert t["excluded"] == ["quarry_commerce_center_chantilly"]
 
 
 def test_control_area_rule_25_percent():

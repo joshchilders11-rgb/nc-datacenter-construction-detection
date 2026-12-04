@@ -9,6 +9,7 @@ between the start and end of each read, so the figure is an upper bound.
 """
 
 import datetime as dt
+import os
 import time
 
 import numpy as np
@@ -23,7 +24,7 @@ from rasterio import features
 from shapely.geometry import box, shape
 
 from geometry import ring_landcover_keep
-from s2_harmonize import common_offsets, needs_offset, offsets_from_product_metadata, to_reflectance
+from s2_harmonize import common_offsets, needs_offset, offsets_from_product_metadata, require_band_offsets, to_reflectance
 from series_core import indices, polygon_stats, scl_valid_mask
 
 CATALOG = "https://planetarycomputer.microsoft.com/api/stac/v1"
@@ -34,8 +35,14 @@ UA = {"User-Agent": "research-client/1.0"}
 LULC_YEARS = (2017, 2023)
 
 
+# HTTP timeouts and retries for the GDAL reads behind odc-stac, and for the STAC client.
+for _k, _v in (("GDAL_HTTP_TIMEOUT", "120"), ("GDAL_HTTP_MAX_RETRY", "3"), ("GDAL_HTTP_RETRY_DELAY", "5")):
+    os.environ.setdefault(_k, _v)
+STAC_TIMEOUT = 60
+
+
 def open_catalog():
-    return pystac_client.Client.open(CATALOG, modifier=pc.sign_inplace)
+    return pystac_client.Client.open(CATALOG, modifier=pc.sign_inplace, timeout=STAC_TIMEOUT)
 
 
 def received_bytes():
@@ -189,12 +196,14 @@ def s2_observation(items_day, gbox, site_mask, ring_mask, offsets: OffsetCache):
             if b not in by_baseline:
                 by_baseline[b] = offsets.get(it)
         band_offsets, quant, rec["baseline"] = common_offsets(by_baseline)
+        require_band_offsets(band_offsets, S2_BANDS, needs_offset(rec["baseline"]))
         ds = _load(items_day, S2_BANDS, gbox, "uint16")
         refl = {}
         for b in S2_BANDS:
             off = band_offsets.get(b, 0)
             refl[b] = to_reflectance(ds[b].values, off, quant)
         rec["offset_applied"] = band_offsets.get("B04", 0)
+        rec["offsets_all_bands"] = ";".join(f"{b}={band_offsets.get(b, 0)}" for b in S2_BANDS)
         rec["quantification"] = quant
         ndvi, bsi = indices(refl["B02"], refl["B04"], refl["B08"], refl["B11"])
         for name, arr in (("ndvi", ndvi), ("bsi", bsi)):
@@ -271,7 +280,8 @@ def season_composite(cat, gbox, days, offsets: OffsetCache, max_days=6):
             b = it.properties["s2:processing_baseline"]
             if b not in by_baseline:
                 by_baseline[b] = offsets.get(it)
-        band_offsets, quant, _ = common_offsets(by_baseline)
+        band_offsets, quant, label = common_offsets(by_baseline)
+        require_band_offsets(band_offsets, S2_BANDS, needs_offset(label))
         ds = _load(items, S2_BANDS + ["SCL"], gbox, "uint16")
         valid = scl_valid_mask(ds.SCL.values)
         refl = {b: to_reflectance(ds[b].values, band_offsets.get(b, 0), quant) for b in S2_BANDS}

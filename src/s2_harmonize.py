@@ -55,7 +55,22 @@ def offsets_from_product_metadata(xml_text):
             offsets[band] = int(float(el.text))
     if quant is None:
         raise HarmonizationError("BOA_QUANTIFICATION_VALUE not found in product metadata")
+    if quant <= 0:
+        raise HarmonizationError(f"BOA_QUANTIFICATION_VALUE must be positive, got {quant}")
+    for band, off in offsets.items():
+        if not (-quant <= off <= 0):
+            raise HarmonizationError(f"BOA_ADD_OFFSET for {band} is {off}; expected between -{quant} and 0")
     return offsets, quant
+
+
+def require_band_offsets(band_offsets, bands, needs):
+    """After Processing Baseline 04.00 every band read must carry its own
+    offset; a missing band must never fall back to 0 silently."""
+    if not needs:
+        return
+    missing = [b for b in bands if b not in band_offsets]
+    if missing:
+        raise HarmonizationError(f"BOA_ADD_OFFSET missing for bands {missing}")
 
 
 def to_reflectance(dn, offset, quantification=10000):
