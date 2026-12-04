@@ -63,7 +63,8 @@ URL_RE = r"https?://[^\s'\"<>]+"
 
 def _redact(text):
     from urllib.parse import unquote, urlsplit, urlunsplit
-    for _ in range(5):
+    text = text.replace("\x00", "")  # the placeholder character can never come from the input
+    for _ in range(50):  # decode to a fixed point
         decoded = unquote(text)
         if decoded == text:
             break
@@ -87,7 +88,7 @@ def _redact(text):
     text = re.sub(r"\?[^\s'\"]*", "?<query removed>", text)
     text = re.sub(TOKEN_FIELDS, lambda m: m.group(1) + "=<redacted>", text)
     text = re.sub(LONG_RUN, "<redacted>", text)
-    return re.sub(r"\x00(\d+)\x00", lambda m: kept[int(m.group(1))], text)
+    return re.sub(r"\x00(\d+)\x00", lambda m: kept[int(m.group(1))] if int(m.group(1)) < len(kept) else "<url removed>", text)
 
 
 def redact(msg):

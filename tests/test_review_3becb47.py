@@ -130,3 +130,13 @@ def test_redact_drops_url_userinfo_and_long_path_segments():
     assert "PASSW0RD" not in out and "user:" not in out
     assert "QUJDREVGR0hJSktMTU5PUFFSU1RVVldYWVo0MTIz" not in out
     assert "x.net" in out and "b.tif" in out
+
+
+def test_redact_ignores_injected_placeholders_and_deep_encoding():
+    out = run_series.redact("x \x000\x00 y https://h.net/p?sig=S9")
+    assert "S9" not in out and "\x00" not in out and "h.net/p" in out
+    deep = "sig=DEEP"
+    for _ in range(8):
+        from urllib.parse import quote
+        deep = quote(deep, safe="")
+    assert "DEEP" not in run_series.redact("err " + deep)
