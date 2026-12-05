@@ -2,5 +2,60 @@
  "site_id": "microsoft_lyle_creek",
  "role": "positive_control",
  "state": "NC",
- "status": "incomplete: stopped inside the site at the streamed-read budget after 150 reads"
+ "county": "Catawba",
+ "status": "ok",
+ "plan": "all",
+ "window": [
+  "2022-09-01",
+  "2025-03-31"
+ ],
+ "kept_days": 185,
+ "detection_obs": 185,
+ "thresholds_used": {
+  "ndvi_drop": 0.03834117916490183,
+  "bsi_rise": 0.03068269991289956,
+  "percentile": 95,
+  "n_calibration": 30
+ },
+ "operating_percentile": "95",
+ "cleared": "yes",
+ "reason": "both indices pass, windows overlap",
+ "break_date": "2023-12-22",
+ "window_break": null,
+ "ndvi_step": -0.32540651323864284,
+ "bsi_step": 0.16399241650095225,
+ "ndvi_break": "2024-01-04",
+ "bsi_break": "2023-12-09",
+ "ndvi_window": [
+  "2023-12-19",
+  "2024-01-28"
+ ],
+ "bsi_window": [
+  "2023-11-19",
+  "2024-01-08"
+ ],
+ "first_obs": "2022-09-13",
+ "last_obs": "2025-03-28",
+ "break_window": [
+  "2023-12-19",
+  "2024-01-08"
+ ],
+ "sensitivity": {
+  "90": "yes",
+  "97.5": "yes"
+ },
+ "fragile": false,
+ "s1": {
+  "agreement": "disagree",
+  "n_obs": 66,
+  "vh_step": -1.1985393834985263,
+  "vh_break": "2024-03-08",
+  "vh_window": [
+   "2024-02-25",
+   "2024-03-20"
+  ],
+  "orbit_state": "ascending"
+ },
+ "cleared_ha": null,
+ "detected_at": "2026-12-04T21:19:04"
 }

@@ -2,5 +2,57 @@
  "site_id": "quarry_commerce_center_chantilly",
  "role": "positive_control",
  "state": "VA",
- "status": "failed: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+ "county": "Loudoun",
+ "status": "ok",
+ "plan": "all",
+ "window": [
+  "2016-08-07",
+  "2019-02-07"
+ ],
+ "kept_days": 94,
+ "detection_obs": 94,
+ "thresholds_used": {
+  "ndvi_drop": 0.03834117916490183,
+  "bsi_rise": 0.03068269991289956,
+  "percentile": 95,
+  "n_calibration": 30
+ },
+ "operating_percentile": "95",
+ "cleared": "uncertain",
+ "reason": "both indices pass but windows do not overlap",
+ "break_date": null,
+ "window_break": null,
+ "ndvi_step": -0.6081674295988361,
+ "bsi_step": 0.1787384149472711,
+ "ndvi_break": "2018-04-30",
+ "bsi_break": "2018-01-07",
+ "ndvi_window": [
+  "2018-04-29",
+  "2018-05-09"
+ ],
+ "bsi_window": [
+  "2017-12-07",
+  "2018-01-14"
+ ],
+ "first_obs": "2016-08-12",
+ "last_obs": "2019-02-05",
+ "break_window": null,
+ "sensitivity": {
+  "90": "uncertain",
+  "97.5": "uncertain"
+ },
+ "fragile": false,
+ "s1": {
+  "agreement": "agree",
+  "n_obs": 65,
+  "vh_step": -0.8726837293672414,
+  "vh_break": "2018-04-17",
+  "vh_window": [
+   "2017-11-18",
+   "2018-05-05"
+  ],
+  "orbit_state": "ascending"
+ },
+ "cleared_ha": null,
+ "detected_at": "2026-12-04T21:19:04"
 }

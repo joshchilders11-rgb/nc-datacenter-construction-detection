@@ -1,19 +1,61 @@
 {
  "site_id": "vantage_va2_sterling",
- "plan": null,
+ "plan": "monthly",
  "read_rule": "one tile per solar day where one tile covers the window; else all tiles mosaicked",
- "code_commit": "b4b2996",
- "status": "failed: HTTPSConnectionPool(host='<redacted>', port=443): Max retries exceeded with url: /api/stac/v1/search (Caused by NameResolutionError(\"HTTPSConnection(host='<redacted>', port=443): Failed to resolve '<r",
- "bytes_prior_runs": 0,
- "seconds_total": 5.1,
- "finished": "2026-12-04T17:27:23",
+ "code_commit": "c4fb019",
+ "bytes_prior_runs": 14336,
+ "epsg": 32618,
+ "window": [
+  "2017-01-01",
+  "2026-12-04"
+ ],
+ "geobox_shape": [
+  133,
+  143
+ ],
+ "site_pixels": 637,
+ "ring_pixels": 12201,
+ "ring_pixels_after_landcover": 1573,
+ "lulc_year": 2017,
+ "lulc_items": [
+  "18S-2017"
+ ],
+ "site_area_ha": 7.478562199865836,
+ "analysis_polygon_ha": 6.342630293757333,
+ "ring_area_ha": 122.02838516975876,
+ "parcel_file": "data/raw/parcels/va/vantage_va2_sterling.geojson",
+ "ring_note": "fewer than 20 percent of ring pixels survive the land-cover rule",
  "s2": {
-  "days_read": 0,
-  "days_kept": 0,
-  "baselines": [],
-  "bytes": 0
+  "solar_days_in_window": 866,
+  "days_read": 124,
+  "days_kept": 117,
+  "baselines": [
+   "02.12",
+   "03.00",
+   "04.00",
+   "05.09",
+   "05.10",
+   "05.11",
+   "05.12",
+   "05.13"
+  ],
+  "offsets_by_baseline": {
+   "02.12": 0,
+   "03.00": 0,
+   "04.00": -1000,
+   "05.10": -1000,
+   "05.09": -1000,
+   "05.11": -1000,
+   "05.12": -1000,
+   "05.13": -1000
+  },
+  "metadata_reads": 8,
+  "errors": 0,
+  "bytes": 241912832
  },
- "bytes_machine_wide": 14336,
- "bytes_total": 14336,
- "bytes_method": "psutil, machine-wide (upper bound)"
+ "bytes_machine_wide": 274471936,
+ "bytes_total": 226914202,
+ "bytes_method": "nettop, this process only",
+ "seconds_total": 141.8,
+ "finished": "2026-12-04T21:18:24"
 }

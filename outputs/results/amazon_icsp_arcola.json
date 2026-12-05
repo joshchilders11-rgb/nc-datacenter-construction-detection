@@ -2,5 +2,50 @@
  "site_id": "amazon_icsp_arcola",
  "role": "watch",
  "state": "VA",
- "status": "incomplete: 198 of 259 reads failed"
+ "county": "Loudoun",
+ "status": "ok",
+ "plan": "monthly",
+ "window": [
+  "2017-01-01",
+  "2026-12-04"
+ ],
+ "kept_days": 116,
+ "detection_obs": 116,
+ "thresholds_used": {
+  "ndvi_drop": 0.03834117916490183,
+  "bsi_rise": 0.03068269991289956,
+  "percentile": 95,
+  "n_calibration": 30
+ },
+ "operating_percentile": "95",
+ "cleared": "uncertain",
+ "reason": "one index passes, the other does not",
+ "break_date": null,
+ "window_break": null,
+ "ndvi_step": -0.13080773584486075,
+ "bsi_step": -0.03650242881925385,
+ "ndvi_break": "2021-09-30",
+ "bsi_break": "2023-03-01",
+ "ndvi_window": [
+  "2021-09-15",
+  "2022-05-15"
+ ],
+ "bsi_window": [
+  "2019-05-15",
+  "2023-09-15"
+ ],
+ "first_obs": "2017-01-15",
+ "last_obs": "2026-12-15",
+ "break_window": null,
+ "sensitivity": {
+  "90": "uncertain",
+  "97.5": "uncertain"
+ },
+ "fragile": false,
+ "s1": {
+  "agreement": "no data",
+  "n_obs": 0
+ },
+ "cleared_ha": null,
+ "detected_at": "2026-12-04T21:19:04"
 }

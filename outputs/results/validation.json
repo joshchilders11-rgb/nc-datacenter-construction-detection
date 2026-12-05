@@ -1,32 +1,35 @@
 {
- "scored_at": "2026-12-04T18:08:54",
+ "scored_at": "2026-12-04T21:19:06",
  "rules": "memo Section 7, numbers in src/validate.py",
  "confusion": {
-  "positives_scored": 11,
-  "detected": 3,
-  "missed": 8,
-  "negatives_scored": 30,
+  "positives_scored": 13,
+  "detected": 4,
+  "missed": 9,
+  "negatives_scored": 32,
   "false_alarms": 3,
-  "negatives_uncertain": 3,
-  "excluded": [],
-  "positives_all": 11,
-  "detected_all": 3,
-  "detection_rate_all": 0.2727272727272727,
-  "detection_rate": 0.2727272727272727,
-  "false_alarm_rate": 0.1,
+  "negatives_uncertain": 4,
+  "excluded": [
+   "quarry_commerce_center_chantilly"
+  ],
+  "positives_all": 14,
+  "detected_all": 4,
+  "detection_rate_all": 0.2857142857142857,
+  "detection_rate": 0.3076923076923077,
+  "false_alarm_rate": 0.09375,
   "meets_detection_target": false,
   "meets_detection_target_all": false,
   "meets_false_alarm_target": true
  },
  "date_error_day_precision": {
-  "n": 1,
+  "n": 2,
   "label": "indicative",
   "values": [
-   16
+   16,
+   318
   ],
-  "median_days": 16.0,
-  "share_within_92": 1.0,
-  "meets_median_target": true
+  "median_days": 167.0,
+  "share_within_92": 0.5,
+  "meets_median_target": false
  },
  "positives": [
   {
@@ -62,6 +65,23 @@
    "s1": "disagree",
    "ndvi_break": "2024-04-20",
    "bsi_break": "2024-04-13"
+  },
+  {
+   "site_id": "microsoft_lyle_creek",
+   "rule": "month",
+   "accept_from": "2023-11-30",
+   "accept_to": "2024-07-01",
+   "cleared": "yes",
+   "break_date": "2023-12-22",
+   "detected": true,
+   "reason": "break inside the accept window",
+   "date_error_days": null,
+   "area_ok": null,
+   "excluded_from_headline": false,
+   "fragile": false,
+   "s1": "disagree",
+   "ndvi_break": "2024-01-04",
+   "bsi_break": "2023-12-09"
   },
   {
    "site_id": "dcblox_greenville",
@@ -215,6 +235,40 @@
    "s1": "disagree",
    "ndvi_break": "2021-10-29",
    "bsi_break": "2022-10-06"
+  },
+  {
+   "site_id": "true_north_compass_leesburg",
+   "rule": "day",
+   "accept_from": "2019-02-11",
+   "accept_to": "2019-08-14",
+   "cleared": "yes",
+   "break_date": "2018-06-30",
+   "detected": false,
+   "reason": "break outside the accept window",
+   "date_error_days": 318,
+   "area_ok": null,
+   "excluded_from_headline": false,
+   "fragile": false,
+   "s1": "disagree",
+   "ndvi_break": "2018-06-29",
+   "bsi_break": "2018-07-01"
+  },
+  {
+   "site_id": "quarry_commerce_center_chantilly",
+   "rule": "lower_bound",
+   "accept_from": "2018-01-08",
+   "accept_to": "2019-01-02",
+   "cleared": "uncertain",
+   "break_date": null,
+   "detected": false,
+   "reason": "uncertain",
+   "date_error_days": null,
+   "area_ok": null,
+   "excluded_from_headline": true,
+   "fragile": false,
+   "s1": "agree",
+   "ndvi_break": "2018-04-30",
+   "bsi_break": "2018-01-07"
   }
  ],
  "negatives": [
@@ -223,6 +277,15 @@
    "false_alarm": false,
    "uncertain": true,
    "site_id": "newhill_apex",
+   "kind": "withdrawn or denied site",
+   "fragile": false,
+   "relaxed": "uncertain"
+  },
+  {
+   "cleared": "uncertain",
+   "false_alarm": false,
+   "uncertain": true,
+   "site_id": "tract_mooresville",
    "kind": "withdrawn or denied site",
    "fragile": false,
    "relaxed": "uncertain"
@@ -295,6 +358,15 @@
    "false_alarm": false,
    "uncertain": false,
    "site_id": "microsoft_lyle_creek_r3",
+   "kind": "random parcel, evaluation half",
+   "fragile": false,
+   "relaxed": "no"
+  },
+  {
+   "cleared": "no",
+   "false_alarm": false,
+   "uncertain": false,
+   "site_id": "tract_mooresville_r2",
    "kind": "random parcel, evaluation half",
    "fragile": false,
    "relaxed": "no"
@@ -502,16 +574,6 @@
    "why": "no series"
   },
   {
-   "site_id": "microsoft_lyle_creek",
-   "role": "positive_control",
-   "why": "incomplete: stopped inside the site at the streamed-read budget after 150 reads"
-  },
-  {
-   "site_id": "tract_mooresville",
-   "role": "negative_control",
-   "why": "failed: HTTPSConnectionPool(host='<redacted>', port=443): Max retries exceeded with url: /api/stac/v1/search (Caused by NameResolutionError(\"HTTPSConnection(host='<redacted>', port=443): Failed to resolve '<r"
-  },
-  {
    "site_id": "dcblox_north_augusta",
    "role": "positive_control",
    "why": "no series"
@@ -519,21 +581,6 @@
   {
    "site_id": "meta_newton_stanton_springs",
    "role": "positive_control",
-   "why": "no series"
-  },
-  {
-   "site_id": "true_north_compass_leesburg",
-   "role": "positive_control",
-   "why": "failed: (\"Connection broken: BrokenPipeError(32, 'Broken pipe')\", BrokenPipeError(32, 'Broken pipe'))"
-  },
-  {
-   "site_id": "quarry_commerce_center_chantilly",
-   "role": "positive_control",
-   "why": "failed: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
-  },
-  {
-   "site_id": "tract_mooresville_r2",
-   "role": "random evaluation parcel",
    "why": "no series"
   },
   {
@@ -549,10 +596,10 @@
  ],
  "diagnostic_relaxed_overlap": {
   "label": "post-hoc diagnostic, not a result: both indices pass and their break dates are within 92 days of each other, instead of the Section 6 rule that the 95 percent windows overlap; no threshold changed",
-  "positives_detected_relaxed_headline": 4,
-  "positives_scored_headline": 11,
+  "positives_detected_relaxed_headline": 5,
+  "positives_scored_headline": 13,
   "negatives_false_alarm_relaxed": 3,
-  "negatives_scored": 30,
+  "negatives_scored": 32,
   "per_site": [
    {
     "site_id": "amazon_richmond",
@@ -562,6 +609,12 @@
    },
    {
     "site_id": "microsoft_boyd_farms",
+    "relaxed": "yes",
+    "detected_relaxed": true,
+    "excluded_from_headline": false
+   },
+   {
+    "site_id": "microsoft_lyle_creek",
     "relaxed": "yes",
     "detected_relaxed": true,
     "excluded_from_headline": false
@@ -619,6 +672,18 @@
     "relaxed": "uncertain",
     "detected_relaxed": false,
     "excluded_from_headline": false
+   },
+   {
+    "site_id": "true_north_compass_leesburg",
+    "relaxed": "yes",
+    "detected_relaxed": false,
+    "excluded_from_headline": false
+   },
+   {
+    "site_id": "quarry_commerce_center_chantilly",
+    "relaxed": "uncertain",
+    "detected_relaxed": false,
+    "excluded_from_headline": true
    }
   ]
  }

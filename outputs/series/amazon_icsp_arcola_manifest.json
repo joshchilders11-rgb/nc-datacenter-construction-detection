@@ -2,8 +2,8 @@
  "site_id": "amazon_icsp_arcola",
  "plan": "monthly",
  "read_rule": "one tile per solar day where one tile covers the window; else all tiles mosaicked",
- "code_commit": "b4b2996",
- "bytes_prior_runs": 0,
+ "code_commit": "097ff13",
+ "bytes_prior_runs": 880819200,
  "epsg": 32618,
  "window": [
   "2017-01-01",
@@ -26,22 +26,35 @@
  "parcel_file": "data/raw/parcels/va/amazon_icsp_arcola.geojson",
  "s2": {
   "solar_days_in_window": 866,
-  "days_read": 259,
-  "days_kept": 50,
+  "days_read": 130,
+  "days_kept": 116,
   "baselines": [
-   "02.12"
+   "02.12",
+   "03.00",
+   "04.00",
+   "05.09",
+   "05.10",
+   "05.11",
+   "05.12",
+   "05.13"
   ],
   "offsets_by_baseline": {
-   "02.12": 0
+   "02.12": 0,
+   "03.00": 0,
+   "04.00": -1000,
+   "05.10": -1000,
+   "05.09": -1000,
+   "05.11": -1000,
+   "05.12": -1000,
+   "05.13": -1000
   },
-  "metadata_reads": 1,
-  "errors": 198,
-  "bytes": 491041792
+  "metadata_reads": 8,
+  "errors": 0,
+  "bytes": 440220672
  },
- "status": "incomplete: 198 of 259 reads failed",
- "bytes_machine_wide": 880819200,
- "bytes_total": 880819200,
- "bytes_method": "psutil, machine-wide (upper bound)",
- "seconds_total": 5703.6,
- "finished": "2026-12-04T17:27:18"
+ "bytes_machine_wide": 472736768,
+ "bytes_total": 444571167,
+ "bytes_method": "nettop, this process only",
+ "seconds_total": 182.5,
+ "finished": "2026-12-04T21:16:03"
 }

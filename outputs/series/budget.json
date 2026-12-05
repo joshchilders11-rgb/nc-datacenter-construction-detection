@@ -30,16 +30,22 @@
   "finished": "2026-12-04T14:16:41"
  },
  "amazon_icsp_arcola": {
-  "bytes_total": 880819200,
-  "seconds": 5703.6,
+  "bytes_total": 444571167,
+  "seconds": 182.5,
   "plan": "monthly",
-  "finished": "2026-12-04T17:27:18"
+  "finished": "2026-12-04T21:16:03"
  },
  "amazon_richmond": {
   "bytes_total": 271342969,
   "seconds": 1146.7,
   "plan": "all",
   "finished": "2026-12-04T14:34:21"
+ },
+ "amazon_richmond_r0__area": {
+  "bytes_total": 53526528,
+  "seconds": null,
+  "plan": null,
+  "finished": "2026-12-04T18:05:40"
  },
  "amazon_richmond_r0": {
   "bytes_total": 141138401,
@@ -324,10 +330,10 @@
   "finished": "2026-12-04T15:09:04"
  },
  "microsoft_lyle_creek": {
-  "bytes_total": 684995701,
-  "seconds": 208.7,
+  "bytes_total": 1598355460,
+  "seconds": 429.5,
   "plan": "all",
-  "finished": "2026-12-04T18:04:28"
+  "finished": "2026-12-04T20:46:01"
  },
  "microsoft_lyle_creek_r0": {
   "bytes_total": 91410711,
@@ -444,10 +450,10 @@
   "finished": "2026-12-04T14:55:04"
  },
  "quarry_commerce_center_chantilly": {
-  "bytes_total": 101323776,
-  "seconds": 806.4,
-  "plan": null,
-  "finished": "2026-12-04T17:23:23"
+  "bytes_total": 208942990,
+  "seconds": 196.9,
+  "plan": "all",
+  "finished": "2026-12-04T21:09:24"
  },
  "quarry_commerce_center_chantilly_r0": {
   "bytes_total": 54471848,
@@ -504,10 +510,10 @@
   "finished": "2026-12-04T14:38:59"
  },
  "tract_mooresville": {
-  "bytes_total": 446978048,
-  "seconds": 3609.0,
-  "plan": null,
-  "finished": "2026-12-04T17:27:19"
+  "bytes_total": 95405428,
+  "seconds": 981.2,
+  "plan": "all",
+  "finished": "2026-12-04T21:02:22"
  },
  "tract_mooresville_r0": {
   "bytes_total": 50145944,
@@ -522,10 +528,10 @@
   "finished": "2026-12-04T15:23:42"
  },
  "tract_mooresville_r2": {
-  "bytes_total": 1717139456,
-  "seconds": 9169.9,
+  "bytes_total": 712995584,
+  "seconds": 211.6,
   "plan": "monthly",
-  "finished": "2026-12-04T17:56:32"
+  "finished": "2026-12-04T21:12:58"
  },
  "tract_mooresville_r3": {
   "bytes_total": 223836232,
@@ -534,10 +540,10 @@
   "finished": "2026-12-04T17:59:14"
  },
  "true_north_compass_leesburg": {
-  "bytes_total": 1355268096,
-  "seconds": 6358.9,
-  "plan": null,
-  "finished": "2026-12-04T17:09:51"
+  "bytes_total": 523998208,
+  "seconds": 224.7,
+  "plan": "all",
+  "finished": "2026-12-04T21:06:07"
  },
  "true_north_compass_leesburg_r0": {
   "bytes_total": 108647742,
@@ -564,10 +570,10 @@
   "finished": "2026-12-04T14:22:18"
  },
  "vantage_va2_sterling": {
-  "bytes_total": 14336,
-  "seconds": 5.1,
-  "plan": null,
-  "finished": "2026-12-04T17:27:23"
+  "bytes_total": 226914202,
+  "seconds": 141.8,
+  "plan": "monthly",
+  "finished": "2026-12-04T21:18:24"
  },
  "waterside_north_sterling": {
   "bytes_total": 551961605,
@@ -599,5 +605,5 @@
   "plan": "monthly",
   "finished": "2026-12-04T14:02:20"
  },
- "_total_bytes": 33568269860
+ "_total_bytes": 32246440814
 }

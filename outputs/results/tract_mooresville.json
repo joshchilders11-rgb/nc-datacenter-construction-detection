@@ -2,5 +2,57 @@
  "site_id": "tract_mooresville",
  "role": "negative_control",
  "state": "NC",
- "status": "failed: HTTPSConnectionPool(host='<redacted>', port=443): Max retries exceeded with url: /api/stac/v1/search (Caused by NameResolutionError(\"HTTPSConnection(host='<redacted>', port=443): Failed to resolve '<r"
+ "county": "Iredell",
+ "status": "ok",
+ "plan": "all",
+ "window": [
+  "2017-01-01",
+  "2026-12-04"
+ ],
+ "kept_days": 635,
+ "detection_obs": 635,
+ "thresholds_used": {
+  "ndvi_drop": 0.03834117916490183,
+  "bsi_rise": 0.03068269991289956,
+  "percentile": 95,
+  "n_calibration": 30
+ },
+ "operating_percentile": "95",
+ "cleared": "uncertain",
+ "reason": "one index passes, the other does not",
+ "break_date": null,
+ "window_break": null,
+ "ndvi_step": -0.027926196530511673,
+ "bsi_step": 0.04078684879041459,
+ "ndvi_break": "2024-03-03",
+ "bsi_break": "2024-03-03",
+ "ndvi_window": [
+  "2024-01-31",
+  "2024-03-16"
+ ],
+ "bsi_window": [
+  "2024-02-07",
+  "2024-03-16"
+ ],
+ "first_obs": "2017-01-29",
+ "last_obs": "2026-12-03",
+ "break_window": null,
+ "sensitivity": {
+  "90": "uncertain",
+  "97.5": "uncertain"
+ },
+ "fragile": false,
+ "s1": {
+  "agreement": "disagree",
+  "n_obs": 251,
+  "vh_step": -0.5028596123757852,
+  "vh_break": "2023-12-03",
+  "vh_window": [
+   "2023-11-09",
+   "2023-12-15"
+  ],
+  "orbit_state": "ascending"
+ },
+ "cleared_ha": null,
+ "detected_at": "2026-12-04T21:19:04"
 }

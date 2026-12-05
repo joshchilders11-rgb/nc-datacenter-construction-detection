@@ -2,8 +2,8 @@
  "site_id": "microsoft_lyle_creek",
  "plan": "all",
  "read_rule": "one tile per solar day where one tile covers the window; else all tiles mosaicked",
- "code_commit": "a18caab",
- "bytes_prior_runs": 31406080,
+ "code_commit": "e69346c",
+ "bytes_prior_runs": 716401781,
  "epsg": 32617,
  "window": [
   "2022-09-01",
@@ -24,28 +24,38 @@
  "analysis_polygon_ha": 84.29598501054242,
  "ring_area_ha": 251.07524683243585,
  "parcel_file": "data/raw/parcels/nc/microsoft_lyle_creek.geojson",
- "status": "incomplete: stopped inside the site at the streamed-read budget after 150 reads",
  "s2": {
   "solar_days_in_window": 251,
-  "days_read": 150,
-  "days_kept": 112,
+  "days_read": 251,
+  "days_kept": 185,
   "baselines": [
    "04.00",
    "05.09",
-   "05.10"
+   "05.10",
+   "05.11"
   ],
   "offsets_by_baseline": {
    "05.10": -1000,
    "04.00": -1000,
-   "05.09": -1000
+   "05.09": -1000,
+   "05.11": -1000
   },
-  "metadata_reads": 3,
+  "metadata_reads": 4,
   "errors": 0,
-  "bytes": 717832192
+  "bytes": 1212371968
  },
- "bytes_machine_wide": 724019200,
- "bytes_total": 684995701,
+ "s1": {
+  "orbit_state": "ascending",
+  "days_by_state": {
+   "ascending": 66
+  },
+  "days_read": 66,
+  "errors": 0,
+  "bytes": 475540480
+ },
+ "bytes_machine_wide": 1694400512,
+ "bytes_total": 1598355460,
  "bytes_method": "nettop, this process only",
- "seconds_total": 208.7,
- "finished": "2026-12-04T18:04:28"
+ "seconds_total": 429.5,
+ "finished": "2026-12-04T20:46:01"
 }

@@ -2,8 +2,8 @@
  "site_id": "tract_mooresville_r2",
  "plan": "monthly",
  "read_rule": "one tile per solar day where one tile covers the window; else all tiles mosaicked",
- "code_commit": "b4b2996",
- "bytes_prior_runs": 0,
+ "code_commit": "bc8d861",
+ "bytes_prior_runs": 1717139456,
  "epsg": 32617,
  "window": [
   "2017-01-01",
@@ -26,22 +26,35 @@
  "parcel_file": "data/raw/parcels/random/tract_mooresville_r2.geojson",
  "s2": {
   "solar_days_in_window": 892,
-  "days_read": 255,
-  "days_kept": 52,
+  "days_read": 121,
+  "days_kept": 119,
   "baselines": [
-   "02.12"
+   "02.12",
+   "03.00",
+   "04.00",
+   "05.09",
+   "05.10",
+   "05.11",
+   "05.12",
+   "05.13"
   ],
   "offsets_by_baseline": {
-   "02.12": 0
+   "02.12": 0,
+   "03.00": 0,
+   "04.00": -1000,
+   "05.10": -1000,
+   "05.09": -1000,
+   "05.11": -1000,
+   "05.12": -1000,
+   "05.13": -1000
   },
-  "metadata_reads": 1,
-  "errors": 188,
-  "bytes": 980354048
+  "metadata_reads": 8,
+  "errors": 0,
+  "bytes": 804933632
  },
- "status": "incomplete: 188 of 255 reads failed",
- "bytes_machine_wide": 1717139456,
- "bytes_total": 1717139456,
- "bytes_method": "psutil, machine-wide (upper bound)",
- "seconds_total": 9169.9,
- "finished": "2026-12-04T17:56:32"
+ "bytes_machine_wide": 826305536,
+ "bytes_total": 712995584,
+ "bytes_method": "nettop, this process only",
+ "seconds_total": 211.6,
+ "finished": "2026-12-04T21:12:58"
 }

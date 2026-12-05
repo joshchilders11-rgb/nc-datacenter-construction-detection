@@ -1,19 +1,56 @@
 {
  "site_id": "quarry_commerce_center_chantilly",
- "plan": null,
+ "plan": "all",
  "read_rule": "one tile per solar day where one tile covers the window; else all tiles mosaicked",
- "code_commit": "b4b2996",
- "status": "failed: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
- "bytes_prior_runs": 0,
- "seconds_total": 806.4,
- "finished": "2026-12-04T17:23:23",
+ "code_commit": "bc8d861",
+ "bytes_prior_runs": 101323776,
+ "epsg": 32618,
+ "window": [
+  "2016-08-07",
+  "2019-02-07"
+ ],
+ "geobox_shape": [
+  162,
+  160
+ ],
+ "site_pixels": 1578,
+ "ring_pixels": 14711,
+ "ring_pixels_after_landcover": 4072,
+ "lulc_year": 2017,
+ "lulc_items": [
+  "18S-2017"
+ ],
+ "site_area_ha": 17.571322890382284,
+ "analysis_polygon_ha": 15.788899024290874,
+ "ring_area_ha": 147.17453135096622,
+ "parcel_file": "data/raw/parcels/va/quarry_commerce_center_chantilly.geojson",
  "s2": {
-  "days_read": 0,
-  "days_kept": 0,
-  "baselines": [],
-  "bytes": 0
+  "solar_days_in_window": 160,
+  "days_read": 160,
+  "days_kept": 94,
+  "baselines": [
+   "02.12"
+  ],
+  "offsets_by_baseline": {
+   "02.12": 0
+  },
+  "metadata_reads": 1,
+  "errors": 0,
+  "bytes": 296946688
  },
- "bytes_machine_wide": 101323776,
- "bytes_total": 101323776,
- "bytes_method": "psutil, machine-wide (upper bound)"
+ "s1": {
+  "orbit_state": "ascending",
+  "days_by_state": {
+   "ascending": 65,
+   "descending": 1
+  },
+  "days_read": 65,
+  "errors": 0,
+  "bytes": 215572480
+ },
+ "bytes_machine_wide": 533442560,
+ "bytes_total": 208942990,
+ "bytes_method": "nettop, this process only",
+ "seconds_total": 196.9,
+ "finished": "2026-12-04T21:09:24"
 }
