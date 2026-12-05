@@ -58,7 +58,18 @@ def mark(role, status, placed, size=90):
     """How one site is drawn. No located parcel: a small gray x, whatever the role."""
     if placed != "parcel" or status == "not analyzed":
         return {"marker": "x", "color": palette.RESULT["not analyzed"], "size": size * 0.35, "edge": None}
+    if role not in SHAPES:
+        raise ValueError(f"no map shape for role {role!r}; add it to SHAPES")
     return {"marker": SHAPES[role], "color": palette.RESULT[status], "size": size, "edge": palette.INK}
+
+
+def drawn_counts(pts):
+    """Legend counts, taken from the same rule that draws each point."""
+    out = {}
+    for r in pts.itertuples():
+        key = "not analyzed" if mark(r.role, r.status, r.placed)["marker"] == "x" else r.status
+        out[key] = out.get(key, 0) + 1
+    return out
 
 
 def legend_entries(counts):
@@ -144,7 +155,7 @@ def main(argv):
         sp.set_edgecolor(palette.RULE)
     fig.text(0.245, 0.33, "Controls and watch\nsites in Virginia,\nSouth Carolina\nand Georgia", fontsize=9, color=palette.MUTED, va="center")
 
-    counts = nc["status"].value_counts().to_dict()
+    counts = drawn_counts(nc)
     handles = [Line2D([], [], ls="", label=label, **kw) for label, kw in legend_entries(counts)]
     fig.legend(handles=handles, loc="lower center", ncol=4, bbox_to_anchor=(0.5, 0.06), columnspacing=1.6, handletextpad=0.4)
     fig.text(0.02, 0.955, TITLE, fontsize=15, weight="bold", va="center")

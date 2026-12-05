@@ -12,9 +12,16 @@ PROJECT = Path(__file__).resolve().parents[1]
 NAMES = PROJECT / "data" / "display_names.csv"
 
 
+PLAIN = re.compile(r"[A-Za-z0-9 ,.'&()/-]+")   # names are shown in map popups: plain name characters only
+
+
 def load_names(path=NAMES):
     with open(path, newline="") as f:
-        return {r["site_id"]: r["display_name"] for r in csv.DictReader(f)}
+        names = {r["site_id"]: r["display_name"] for r in csv.DictReader(f)}
+    for sid, name in names.items():
+        if not PLAIN.fullmatch(name):
+            raise ValueError(f"display name for {sid} has characters outside letters, digits and simple punctuation: {name!r}")
+    return names
 
 
 class Labels:

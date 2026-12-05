@@ -99,13 +99,13 @@ def plot_site(row, res, out, names=None):
             ax.axvline(_d(res["break_date"]), color=C_BREAK, lw=1.0, ls=":", label="combined break date")
     axes[-1].xaxis.set_major_locator(mdates.YearLocator())
     axes[-1].xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
-    handles, labels = [], []
+    handles, legend_text = [], []
     for ax in axes:
         for h, l in zip(*ax.get_legend_handles_labels()):
-            if l not in labels:
+            if l not in legend_text:
                 handles.append(h)
-                labels.append(l)
-    fig.legend(handles, labels, loc="lower center", ncol=3, fontsize=8, bbox_to_anchor=(0.5, -0.01))
+                legend_text.append(l)
+    fig.legend(handles, legend_text, loc="lower center", ncol=3, fontsize=8, bbox_to_anchor=(0.5, -0.01))
     th = res.get("thresholds_used") or {}
     frag = "; fragile across the threshold band" if res.get("fragile") else ""
     names = names or labels.for_site_table()

@@ -35,3 +35,11 @@ def test_figure_scripts_hold_no_hex_colors_and_use_the_shared_style():
 def test_matplotlib_scripts_apply_the_style_sheet():
     for name in FIGURE_SCRIPTS[:4]:
         assert "palette.use()" in (SRC / name).read_text(), f"{name} does not apply the style sheet"
+
+
+def test_no_function_in_plots_reuses_the_name_of_the_labels_module():
+    """plots.py imports the labels module; a local list of the same name hides it."""
+    import ast
+    tree = ast.parse((Path(__file__).resolve().parents[1] / "src" / "plots.py").read_text())
+    stores = [n.id for n in ast.walk(tree) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)]
+    assert "labels" not in stores

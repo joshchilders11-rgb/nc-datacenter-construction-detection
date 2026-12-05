@@ -45,3 +45,20 @@ def test_legend_has_eight_entries_or_fewer_and_american_spelling():
     text = " ".join(labels) + statewide_map.TITLE + statewide_map.NOTE
     assert "colour" not in text.lower() and "analys" not in text.lower()
     assert statewide_map.TITLE == "Did satellites see the clearing? North Carolina data-center sites"
+
+
+def test_legend_counts_come_from_what_is_drawn():
+    """A site drawn as a gray x is counted as not analyzed even if a result file exists for it."""
+    import pandas as pd
+    pts = pd.DataFrame([
+        {"role": "announced", "status": "detected", "placed": "parcel"},
+        {"role": "announced", "status": "detected", "placed": "county"},
+        {"role": "watch", "status": "not analyzed", "placed": "county"},
+    ])
+    assert statewide_map.drawn_counts(pts) == {"detected": 1, "not analyzed": 2}
+
+
+def test_an_unknown_role_is_an_error_not_a_guess():
+    import pytest
+    with pytest.raises(ValueError, match="role"):
+        statewide_map.mark("mystery_role", "detected", "parcel")

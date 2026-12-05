@@ -52,3 +52,12 @@ def test_humanize_leaves_paths_and_code_alone():
 def test_no_site_code_survives_in_prose():
     assert L.codes_left("Microsoft, Boyd Farms and aligned_iad03_sterling") == ["aligned_iad03_sterling"]
     assert L.codes_left("path outputs/figures/series/aligned_iad03_sterling.png") == []
+
+
+def test_display_names_with_markup_characters_are_refused(tmp_path):
+    """Names go into map popups and tooltips, so only plain name characters are allowed."""
+    import pytest
+    bad = tmp_path / "names.csv"
+    bad.write_text('site_id,display_name\nx_site,"Acme `${alert(1)}` <b>"\n')
+    with pytest.raises(ValueError, match="x_site"):
+        labels.load_names(bad)
