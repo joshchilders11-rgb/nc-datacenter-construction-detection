@@ -13,7 +13,7 @@ from s2_harmonize import HarmonizationError, offsets_from_product_metadata, requ
 
 
 def test_budget_stop_sits_under_the_40_gb_decision_with_room_for_one_site():
-    assert run_series.BUDGET_STOP_BYTES <= 40e9 - 1e9
+    assert run_series.BUDGET_STOP_BYTES <= 46e9 - 0.5e9  # cap 46 GB from 20:35 on 2026-12-04 (memo Section 10, item 18)
     assert run_series.budget_reached(run_series.BUDGET_STOP_BYTES)  # >= not >
 
 
