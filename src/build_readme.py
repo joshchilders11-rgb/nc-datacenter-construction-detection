@@ -61,11 +61,16 @@ def test_count():
     return int(m.group(1)) if m else "unknown"
 
 
-def positive_table(v, rows_by_id):
+def positive_table(v, results):
+    """One row per scored positive; the 'why' is the detect.py reason (the validation file
+    repeats the bare decision for a miss)."""
     out = ["| Site | Date rule | Accept window | Decision | Break date | NDVI break | BSI break | Sentinel-1 | Detected | Why |", "|---|---|---|---|---|---|---|---|---|---|"]
     for p in v["positives"]:
+        why = p.get("reason") or ""
+        if why in ("uncertain", "no", "yes", ""):
+            why = (results.get(p["site_id"]) or {}).get("reason") or why
         out.append(f"| {p['site_id']} | {p['rule']} | {p['accept_from']} to {p['accept_to']} | {p['cleared']} | {p.get('break_date') or ''} | {p.get('ndvi_break') or ''} | "
-                   f"{p.get('bsi_break') or ''} | {p.get('s1') or ''} | {'yes' if p['detected'] else 'no'} | {p.get('reason') or ''}"
+                   f"{p.get('bsi_break') or ''} | {p.get('s1') or ''} | {'yes' if p['detected'] else 'no'} | {why}"
                    f"{'; fragile across the band' if p.get('fragile') else ''}{'; excluded from the headline' if p.get('excluded_from_headline') else ''} |")
     return "\n".join(out)
 
@@ -93,6 +98,87 @@ def role_summary(rows, results, role):
     return {"n": n, "yes": yes, "uncertain": unc, "no": no, "none": none,
             "text": f"{len(yes)} called cleared: {', '.join(yes) or 'none'}. {len(unc)} uncertain: {', '.join(unc) or 'none'}. "
                     f"{len(no)} not detected: {', '.join(no) or 'none'}. {len(none)} with no series: {', '.join(none) or 'none'}."}
+
+WORDS = {0: "no", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}
+
+
+def date_error_text(v):
+    """Wording for the day-precision date error, built from the per-site rows of validation.json:
+    every day-precision control with a break date is named with its error and whether it was
+    detected, so the headline never implies more timing evidence than there is."""
+    de = v["date_error_day_precision"]
+    sites = [p for p in v["positives"] if p.get("rule") == "day" and p.get("date_error_days") is not None]
+    if not sites:
+        return {"date_error_sentence": "There was no day-precision control with a break date, so timing could not be checked against a recorded groundbreaking.",
+                "date_error_met": "not testable", "date_error_sample": "no day-precision date error"}
+    n = len(sites)
+    parts = [f"{p['site_id']} ({'detected' if p['detected'] else 'not detected'}) broke {p['date_error_days']} days from the recorded groundbreaking" for p in sites]
+    within = sum(1 for p in sites if p["date_error_days"] <= 92)
+    sentence = (f"Timing could be checked on {WORDS.get(n, n)} control{'s' if n != 1 else ''} with a day-precision groundbreaking date: "
+                + "; ".join(parts) + ".")
+    met = "yes" if (de.get("meets_median_target") and (de.get("share_within_92") or 0) >= 0.8) else "no"
+    met += f" (median {de['median_days']:.0f} days; {within} of {n} within 92 days)"
+    sample = f"{WORDS.get(n, n)} day-precision date error{'s' if n != 1 else ''}"
+    return {"date_error_sentence": sentence, "date_error_met": met, "date_error_sample": sample}
+
+
+def nc_positive_text(rows, v):
+    """One sentence on how the North Carolina positive controls scored, from the site table and validation.json."""
+    nc = {r["site_id"] for r in rows if r["role"] == "positive_control" and r["state"] == "NC"}
+    ps = [p for p in v["positives"] if p["site_id"] in nc and not p.get("excluded_from_headline")]
+    det = sum(1 for p in ps if p["detected"])
+    unc = sum(1 for p in ps if not p["detected"] and p.get("cleared") == "uncertain")
+    no = len(ps) - det - unc
+    bits = [f"{det} detected"] + ([f"{unc} uncertain"] if unc else []) + ([f"{no} not detected"] if no else [])
+    return f"Of the {len(ps)} North Carolina positive controls, {', '.join(bits[:-1]) + ' and ' + bits[-1] if len(bits) > 1 else bits[0]}."
+
+def miss_rows():
+    """(site, reading) for every headline miss in docs/miss_diagnosis.md: false alarms and sites
+    excluded from the headline are left out."""
+    out = []
+    for l in MISS_DIAGNOSIS.read_text().splitlines():
+        if not l.startswith("|") or l.startswith("|---") or l.startswith("| Site"):
+            continue
+        cells = [c.strip() for c in l.strip().strip("|").split("|")]
+        site = cells[0]
+        if "false alarm" in site or "excluded from the headline" in site:
+            continue
+        out.append((site.split(" ")[0], cells[-1]))
+    return out
+
+
+def miss_categories():
+    """Count the Reading column by its leading phrase, in Josh's four categories."""
+    cats = {"indices disagreed on timing": [], "cleared before the series began": [], "not visibly cleared": [], "other": []}
+    for site, reading in miss_rows():
+        r = reading.lower()
+        if r.startswith("cleared but indices disagreed on timing"):
+            cats["indices disagreed on timing"].append(site)
+        elif r.startswith("cleared before the series began"):
+            cats["cleared before the series began"].append(site)
+        elif r.startswith("not visibly cleared"):
+            cats["not visibly cleared"].append(site)
+        else:
+            cats["other"].append(site)
+    return cats
+
+
+def miss_summary():
+    """One sentence for the README, counted from the diagnosis table."""
+    c = miss_categories()
+    n = sum(len(v) for v in c.values())
+    others = [m.group(1) for _, reading in miss_rows() for m in [re.search(r"\(other: ([^)]*)\)", reading)] if m]
+    other_text = "; ".join(dict.fromkeys(others)) if others else "other"
+    def part(k, phrase):
+        m = len(c[k])
+        return f"{m} {phrase}" if m else None
+    parts = [x for x in (part("indices disagreed on timing", "where the parcel was cleared but the two indices broke at different times"),
+                         part("cleared before the series began", "where the parcel was cleared before the series began"),
+                         part("not visibly cleared", "not visibly cleared at the parcel scale"),
+                         part("other", f"other ({other_text})")) if x]
+    visible = n - len(c["not visibly cleared"])
+    return (f"The aerial photographs show clearing at {visible} of the {n} misses; the diagnosis table (docs/miss_diagnosis.md) sorts them as "
+            + ", ".join(parts[:-1]) + (" and " if len(parts) > 1 else "") + parts[-1] + ".")
 
 
 def budget_numbers():
@@ -136,7 +222,7 @@ def values():
         "date_error_values": ", ".join(str(x) for x in de["values"]),
         "relaxed_detected": diag["positives_detected_relaxed_headline"], "relaxed_false_alarms": diag["negatives_false_alarm_relaxed"],
         "calibration_excluded": v["calibration_parcels_excluded"], "not_scored_n": len(v.get("not_scored", [])),
-        "positive_table": positive_table(v, {r["site_id"]: r for r in rows}), "not_scored_list": not_scored_list(v), "miss_table": miss_table(),
+        "positive_table": positive_table(v, results), "not_scored_list": not_scored_list(v), "miss_table": miss_table(),
         "announced_text": ann["text"], "watch_text": watch["text"], "n_announced_yes": len(ann["yes"]), "n_watch_yes": len(watch["yes"]),
         "chips_n": len(chips["chips"]), "chips_sites_n": len({c["site_id"] for c in chips["chips"].values()}),
         "test_count": test_count(), "today": dt.date.today().isoformat(),
@@ -147,6 +233,11 @@ def values():
     }
     val.update(confusion_numbers(v))
     val.update(budget_numbers())
+    val.update(date_error_text(v))
+    val["nc_positive_text"] = nc_positive_text(rows, v)
+    val["miss_summary"] = miss_summary()
+    val["n_upper_bound"] = sum(1 for p in v["positives"] if p.get("rule") == "upper_bound")
+    val["n_upper_bound_word"] = WORDS.get(val["n_upper_bound"], str(val["n_upper_bound"])).capitalize()
     val["meets_detection"] = "no" if not v["confusion"]["meets_detection_target"] else "yes"
     val["meets_false_alarm"] = "yes" if v["confusion"]["meets_false_alarm_target"] else "no"
     return val

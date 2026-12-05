@@ -1,6 +1,6 @@
 # 04. Can free satellite data confirm when North Carolina's announced data-center sites were cleared?
 
-**The short answer: not reliably, with the rules fixed in advance.** Against sites with a documented construction date, the method found clearing in {{detected}} of {{positives_scored}} ({{detection_pct}} percent). The target set before any imagery was read was 80 percent. It did meet the false-alarm target: {{false_alarms}} of {{negatives_scored}} undeveloped parcels ({{false_alarm_pct}} percent) were wrongly called cleared, against a ceiling of 10 percent. When the method does fire, it is close on timing: the one day-precision detection was {{date_error_values}} days from the recorded groundbreaking. The misses are diagnosed below from aerial photographs, and most of them are failures of the rule's timing test, not failures to see the clearing.
+**The short answer: not reliably, with the rules fixed in advance.** Against sites with a documented construction date, the method found clearing in {{detected}} of {{positives_scored}} ({{detection_pct}} percent). The target set before any imagery was read was 80 percent. It did meet the false-alarm target: {{false_alarms}} of {{negatives_scored}} undeveloped parcels ({{false_alarm_pct}} percent) were wrongly called cleared, against a ceiling of 10 percent. {{date_error_sentence}} {{miss_summary}}
 
 ![North Carolina sites by result](outputs/figures/statewide_map.png)
 
@@ -37,7 +37,7 @@ Scored on {{scored_at}}. Headline rates are on the pre-registered rule; nothing 
 |---|---|---|---|
 | Detection rate on positive controls | {{detected}} of {{positives_scored}} ({{detection_pct}} percent) | at least 80 percent | {{meets_detection}} |
 | False-alarm rate on negatives | {{false_alarms}} of {{negatives_scored}} ({{false_alarm_pct}} percent), {{negatives_uncertain}} uncertain | at most 10 percent | {{meets_false_alarm}} |
-| Date error, day-precision detections (n = {{date_error_n}}, indicative) | median {{date_error_median}} days; {{date_error_within_pct}} percent within 92 days | median at most 45 days; 80 percent within 92 days | yes, on one site |
+| Date error, day-precision detections (n = {{date_error_n}}, indicative) | median {{date_error_median}} days; {{date_error_within_pct}} percent within 92 days | median at most 45 days; 80 percent within 92 days | {{date_error_met}} |
 | Cleared area | not scored | within 25 percent for two thirds | not scored |
 
 ![Validation figure](outputs/figures/validation.png)
@@ -60,7 +60,7 @@ For every positive control and every false alarm, NAIP photographs from the year
 
 {{miss_table}}
 
-In short: the clearing is visible in the photographs at every miss that has a photograph after the event. The method missed them for three reasons: the two indices broke at different times (the overlap test), the clearing happened before the series began (upper-bound controls), or the control ring was itself under construction and moved more than the site.
+{{miss_summary}} The overlap test (both indices must break inside overlapping windows) is the rule's weakest part; the upper-bound controls could not be detected by any rule on these series, which begin after the clearing; and the ring contamination comes from controls whose neighbours were under construction at the same time.
 
 ![Microsoft Boyd Farms, NAIP 2012 to 2025](outputs/figures/microsoft_boyd_farms_naip.gif)
 
@@ -75,9 +75,9 @@ Per-site figures with the two series, the fitted windows and the sourced date ar
 
 ## Limits
 
-- **Sample size.** {{positives_scored}} scored positives and one day-precision detection; the rates have wide uncertainty and the date error is a single number.
-- **Controls are not North Carolina.** Most dated controls are in Loudoun County, Virginia, where data-center pads sit next to other data-center pads; the ring-contamination misses come from there. The three NC positives behave differently from the Virginia ones.
-- **Upper-bound dates.** Two controls have only a "construction under way by" date, and the series start too late to see their clearing.
+- **Sample size.** {{positives_scored}} scored positives and {{date_error_sample}}; the rates have wide uncertainty.
+- **Controls are not North Carolina.** Most dated controls are in Loudoun County, Virginia, where data-center pads sit next to other data-center pads; the ring-contamination misses come from there. {{nc_positive_text}}
+- **Upper-bound dates.** {{n_upper_bound_word}} controls have only a "construction under way by" date, and the series start too late to see their clearing.
 - **Streamed-read budget.** {{total_gb}} GB were read against a {{cap_gb}} GB cap ({{stopped_gb}} GB in {{stopped_n}} runs that failed or stopped, {{prior_gb}} GB in earlier attempts, {{first_pass_gb}} GB in a first pass replaced by the one-tile rule, {{chips_gb}} GB in NAIP chips); {{machine_wide_n}} of {{manifests_n}} series manifests measured bytes machine-wide and are upper bounds. The cleared-area step was dropped because its pixel thresholds could not be calibrated within the cap; an area from an uncalibrated threshold is not reported.
 - **Sentinel-1** was read only for the controls and used as a flag (agree/disagree), never in the decision.
 
