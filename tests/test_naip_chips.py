@@ -87,3 +87,24 @@ def test_tile_loop_stops_at_the_budget_and_caps_the_tile_count(geo):
     calls.clear()
     *_, info = naip_chips.read_chip([Item(i) for i in range(naip_chips.MAX_TILES + 5)], square, site, "EPSG:26917", over_budget=lambda: False, opener=opener)
     assert len(calls) == naip_chips.MAX_TILES and info["tiles_offered"] == naip_chips.MAX_TILES + 5
+
+
+def test_budget_is_checked_after_a_failed_first_tile_too(geo):
+    site, square = geo
+    calls = []
+
+    @contextmanager
+    def opener(it):
+        calls.append(it.id)
+        raise RuntimeError("boom")
+        yield
+
+    with pytest.raises(naip_chips.ChipReadError):
+        naip_chips.read_chip([Item(0), Item(1)], square, site, "EPSG:26917", over_budget=lambda: True, opener=opener)
+    assert calls == ["item0"]
+
+
+def test_chip_entry_is_marked_incomplete_when_a_tile_failed_or_the_budget_stopped():
+    assert naip_chips.chip_status({"tiles_offered": 2, "tiles_read": 2, "errors": [], "stopped": False}) == "ok"
+    assert naip_chips.chip_status({"tiles_offered": 2, "tiles_read": 1, "errors": ["x"], "stopped": False}).startswith("incomplete")
+    assert naip_chips.chip_status({"tiles_offered": 3, "tiles_read": 1, "errors": [], "stopped": True}).startswith("incomplete")

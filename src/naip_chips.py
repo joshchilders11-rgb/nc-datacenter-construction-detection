@@ -102,6 +102,16 @@ def chip_square(site_utm, epsg):
 MAX_TILES = 9  # a chip square is under 3 km on a side; more same-year tiles than this is a search error
 
 
+def chip_status(info):
+    """ok when every offered tile (up to MAX_TILES) was read; otherwise an incomplete note."""
+    wanted = min(info["tiles_offered"], MAX_TILES)
+    if info["stopped"]:
+        return f"incomplete: streamed-read budget reached after {info['tiles_read']} of {wanted} tiles"
+    if info["errors"] or info["tiles_read"] < wanted:
+        return f"incomplete: {info['tiles_read']} of {wanted} tiles read; {len(info['errors'])} failed"
+    return "ok"
+
+
 class ChipReadError(RuntimeError):
     """No tile of a chip could be read; carries the bytes record of the attempt."""
 
@@ -130,8 +140,8 @@ def read_chip(items, square, site_utm, epsg, over_budget=None, opener=None):
     p0, m0 = imagery.process_received_bytes(), imagery.received_bytes()
     try:
         with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR", GDAL_HTTP_MERGE_CONSECUTIVE_RANGES="YES"):
-            for it in signed[:MAX_TILES]:
-                if info["tiles_read"] and over_budget():
+            for n, it in enumerate(signed[:MAX_TILES]):
+                if n and over_budget():  # every attempt after the first, failed attempts included
                     info["stopped"] = True
                     break
                 try:
@@ -165,7 +175,7 @@ def read_chip(items, square, site_utm, epsg, over_budget=None, opener=None):
     finally:
         p1, m1 = imagery.process_received_bytes(), imagery.received_bytes()
         rec = bytes_record(p0, p1, int(m1 - m0))
-    if crs0 is None:
+    if not info["tiles_read"]:
         raise ChipReadError("no tile could be read: " + "; ".join(info["errors"]), rec)
     outline = gpd.GeoSeries([site_utm], crs=epsg).to_crs(crs0).iloc[0]
     return canvas, tuple(sq), outline, str(crs0), rec, info
@@ -246,7 +256,7 @@ def make_chip(man, row, res, kind, day, note, parcels, label):
     date = dates[-1]
     key = f"{sid}_{year}"
     out = CHIPS / f"{key}.png"
-    if key in man["chips"] and out.exists() and man["chips"][key].get("mosaic"):
+    if key in man["chips"] and out.exists() and man["chips"][key].get("status") == "ok":
         return key, "kept"
     if budget_total() >= BUDGET_STOP_BYTES:
         return key, "not read: streamed-read budget reached"
@@ -265,7 +275,8 @@ def make_chip(man, row, res, kind, day, note, parcels, label):
     if key in man["chips"]:
         man["bytes_prior_runs"] = int(man.get("bytes_prior_runs", 0)) + int(man["chips"][key].get("bytes_total", 0))
     man["chips"][key] = {"site_id": sid, "kind": kind, "item_ids": [i.id for i in items], "dates": [d.isoformat() for d in dates], "year": year,
-                         "mosaic": True, "note": note, "file": str(out.relative_to(PROJECT)), **rec, **{k: info[k] for k in ("tiles_offered", "tiles_read", "errors", "stopped")},
+                         "mosaic": True, "status": chip_status(info), "note": note, "file": str(out.relative_to(PROJECT)), **rec,
+                         **{k: info[k] for k in ("tiles_offered", "tiles_read", "errors", "stopped")},
                          "read_at": dt.datetime.now().isoformat(timespec="seconds")}
     save_manifest(man)
     return key, f"{rec['bytes_total'] / 1e6:.1f} MB"

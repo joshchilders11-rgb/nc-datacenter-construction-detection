@@ -16,7 +16,12 @@
    "bytes_machine_wide": 15228928,
    "bytes_total": 3109826,
    "bytes_method": "nettop, this process only",
-   "read_at": "2026-12-04T21:03:43"
+   "read_at": "2026-12-04T21:03:43",
+   "tiles_offered": 1,
+   "tiles_read": 1,
+   "errors": [],
+   "stopped": false,
+   "status": "ok"
   },
   "amazon_richmond_2025": {
    "site_id": "amazon_richmond",
@@ -34,7 +39,12 @@
    "bytes_machine_wide": 13109248,
    "bytes_total": 3043113,
    "bytes_method": "nettop, this process only",
-   "read_at": "2026-12-04T21:03:54"
+   "read_at": "2026-12-04T21:03:54",
+   "tiles_offered": 1,
+   "tiles_read": 1,
+   "errors": [],
+   "stopped": false,
+   "status": "ok"
   },
   "microsoft_boyd_farms_2022": {
    "site_id": "microsoft_boyd_farms",
@@ -52,7 +62,12 @@
    "bytes_machine_wide": 18131968,
    "bytes_total": 4634908,
    "bytes_method": "nettop, this process only",
-   "read_at": "2026-12-04T21:04:05"
+   "read_at": "2026-12-04T21:04:05",
+   "tiles_offered": 1,
+   "tiles_read": 1,
+   "errors": [],
+   "stopped": false,
+   "status": "ok"
   },
   "microsoft_boyd_farms_2025": {
    "site_id": "microsoft_boyd_farms",
@@ -70,7 +85,12 @@
    "bytes_machine_wide": 15932416,
    "bytes_total": 4388564,
    "bytes_method": "nettop, this process only",
-   "read_at": "2026-12-04T21:04:16"
+   "read_at": "2026-12-04T21:04:16",
+   "tiles_offered": 1,
+   "tiles_read": 1,
+   "errors": [],
+   "stopped": false,
+   "status": "ok"
   },
   "microsoft_lyle_creek_2022": {
    "site_id": "microsoft_lyle_creek",
@@ -88,7 +108,12 @@
    "bytes_machine_wide": 17670144,
    "bytes_total": 6954701,
    "bytes_method": "nettop, this process only",
-   "read_at": "2026-12-04T21:04:28"
+   "read_at": "2026-12-04T21:04:28",
+   "tiles_offered": 1,
+   "tiles_read": 1,
+   "errors": [],
+   "stopped": false,
+   "status": "ok"
   },
   "microsoft_lyle_creek_2025": {
    "site_id": "microsoft_lyle_creek",
@@ -106,7 +131,12 @@
    "bytes_machine_wide": 12533760,
    "bytes_total": 6248310,
    "bytes_method": "nettop, this process only",
-   "read_at": "2026-12-04T21:04:39"
+   "read_at": "2026-12-04T21:04:39",
+   "tiles_offered": 1,
+   "tiles_read": 1,
+   "errors": [],
+   "stopped": false,
+   "status": "ok"
   },
   "dcblox_greenville_2019": {
    "site_id": "dcblox_greenville",
@@ -125,7 +155,12 @@
    "bytes_machine_wide": 15480832,
    "bytes_total": 3557095,
    "bytes_method": "nettop, this process only",
-   "read_at": "2026-12-04T21:04:51"
+   "read_at": "2026-12-04T21:04:51",
+   "tiles_offered": 2,
+   "tiles_read": 2,
+   "errors": [],
+   "stopped": false,
+   "status": "ok"
   },
   "dcblox_greenville_2023": {
    "site_id": "dcblox_greenville",
@@ -143,7 +178,12 @@
    "bytes_machine_wide": 13945856,
    "bytes_total": 4637976,
    "bytes_method": "nettop, this process only",
-   "read_at": "2026-12-04T21:05:02"
+   "read_at": "2026-12-04T21:05:02",
+   "tiles_offered": 1,
+   "tiles_read": 1,
+   "errors": [],
+   "stopped": false,
+   "status": "ok"
   },
   "iron_mountain_manassas_va2_2016": {
    "site_id": "iron_mountain_manassas_va2",
@@ -161,7 +201,12 @@
    "bytes_machine_wide": 16513024,
    "bytes_total": 3157426,
    "bytes_method": "nettop, this process only",
-   "read_at": "2026-12-04T21:05:13"
+   "read_at": "2026-12-04T21:05:13",
+   "tiles_offered": 1,
+   "tiles_read": 1,
+   "errors": [],
+   "stopped": false,
+   "status": "ok"
   },
   "iron_mountain_manassas_va2_2021": {
    "site_id": "iron_mountain_manassas_va2",
@@ -179,7 +224,12 @@
    "bytes_machine_wide": 21352448,
    "bytes_total": 4734948,
    "bytes_method": "nettop, this process only",
-   "read_at": "2026-12-04T21:05:24"
+   "read_at": "2026-12-04T21:05:24",
+   "tiles_offered": 1,
+   "tiles_read": 1,
+   "errors": [],
+   "stopped": false,
+   "status": "ok"
   },
   "switch_douglas_the_keep_2015": {
    "site_id": "switch_douglas_the_keep",
@@ -198,7 +248,12 @@
    "bytes_machine_wide": 22606848,
    "bytes_total": 4823837,
    "bytes_method": "nettop, this process only",
-   "read_at": "2026-12-04T21:05:35"
+   "read_at": "2026-12-04T21:05:35",
+   "tiles_offered": 2,
+   "tiles_read": 2,
+   "errors": [],
+   "stopped": false,
+   "status": "ok"
   },
   "switch_douglas_the_keep_2019": {
    "site_id": "switch_douglas_the_keep",
@@ -217,7 +272,12 @@
    "bytes_machine_wide": 33796096,
    "bytes_total": 8076098,
    "bytes_method": "nettop, this process only",
-   "read_at": "2026-12-04T21:05:47"
+   "read_at": "2026-12-04T21:05:47",
+   "tiles_offered": 2,
+   "tiles_read": 2,
+   "errors": [],
+   "stopped": false,
+   "status": "ok"
   },
   "microsoft_compass_creek_leesburg_2018": {
    "site_id": "microsoft_compass_creek_leesburg",
@@ -239,7 +299,12 @@
    "bytes_machine_wide": 37507072,
    "bytes_total": 13839727,
    "bytes_method": "nettop, this process only",
-   "read_at": "2026-12-04T21:06:01"
+   "read_at": "2026-12-04T21:06:01",
+   "tiles_offered": 5,
+   "tiles_read": 5,
+   "errors": [],
+   "stopped": false,
+   "status": "ok"
   },
   "microsoft_compass_creek_leesburg_2021": {
    "site_id": "microsoft_compass_creek_leesburg",
@@ -262,7 +327,12 @@
    "bytes_machine_wide": 14226432,
    "bytes_total": 13236396,
    "bytes_method": "nettop, this process only",
-   "read_at": "2026-12-04T21:06:15"
+   "read_at": "2026-12-04T21:06:15",
+   "tiles_offered": 5,
+   "tiles_read": 5,
+   "errors": [],
+   "stopped": false,
+   "status": "ok"
   },
   "microsoft_arcola_business_park_2018": {
    "site_id": "microsoft_arcola_business_park",
@@ -281,7 +351,12 @@
    "bytes_machine_wide": 23187456,
    "bytes_total": 9522824,
    "bytes_method": "nettop, this process only",
-   "read_at": "2026-12-04T21:06:27"
+   "read_at": "2026-12-04T21:06:27",
+   "tiles_offered": 2,
+   "tiles_read": 2,
+   "errors": [],
+   "stopped": false,
+   "status": "ok"
   },
   "microsoft_arcola_business_park_2023": {
    "site_id": "microsoft_arcola_business_park",
@@ -300,7 +375,12 @@
    "bytes_machine_wide": 17344512,
    "bytes_total": 8571450,
    "bytes_method": "nettop, this process only",
-   "read_at": "2026-12-04T21:06:38"
+   "read_at": "2026-12-04T21:06:38",
+   "tiles_offered": 2,
+   "tiles_read": 2,
+   "errors": [],
+   "stopped": false,
+   "status": "ok"
   },
   "waterside_north_sterling_2018": {
    "site_id": "waterside_north_sterling",
@@ -318,7 +398,12 @@
    "bytes_machine_wide": 16777216,
    "bytes_total": 5137185,
    "bytes_method": "nettop, this process only",
-   "read_at": "2026-12-04T21:06:49"
+   "read_at": "2026-12-04T21:06:49",
+   "tiles_offered": 1,
+   "tiles_read": 1,
+   "errors": [],
+   "stopped": false,
+   "status": "ok"
   },
   "waterside_north_sterling_2021": {
    "site_id": "waterside_north_sterling",
@@ -336,7 +421,12 @@
    "bytes_machine_wide": 13292544,
    "bytes_total": 4810159,
    "bytes_method": "nettop, this process only",
-   "read_at": "2026-12-04T21:07:00"
+   "read_at": "2026-12-04T21:07:00",
+   "tiles_offered": 1,
+   "tiles_read": 1,
+   "errors": [],
+   "stopped": false,
+   "status": "ok"
   },
   "project_nova_sdc_ashburn_2018": {
    "site_id": "project_nova_sdc_ashburn",
@@ -355,7 +445,12 @@
    "bytes_machine_wide": 27824128,
    "bytes_total": 9216019,
    "bytes_method": "nettop, this process only",
-   "read_at": "2026-12-04T21:07:13"
+   "read_at": "2026-12-04T21:07:13",
+   "tiles_offered": 2,
+   "tiles_read": 2,
+   "errors": [],
+   "stopped": false,
+   "status": "ok"
   },
   "project_nova_sdc_ashburn_2021": {
    "site_id": "project_nova_sdc_ashburn",
@@ -374,7 +469,12 @@
    "bytes_machine_wide": 19544064,
    "bytes_total": 8634285,
    "bytes_method": "nettop, this process only",
-   "read_at": "2026-12-04T21:07:25"
+   "read_at": "2026-12-04T21:07:25",
+   "tiles_offered": 2,
+   "tiles_read": 2,
+   "errors": [],
+   "stopped": false,
+   "status": "ok"
   },
   "loudoun_gateway_amazon_iad214_2021": {
    "site_id": "loudoun_gateway_amazon_iad214",
@@ -393,7 +493,12 @@
    "bytes_machine_wide": 20457472,
    "bytes_total": 5100371,
    "bytes_method": "nettop, this process only",
-   "read_at": "2026-12-04T21:07:36"
+   "read_at": "2026-12-04T21:07:36",
+   "tiles_offered": 2,
+   "tiles_read": 2,
+   "errors": [],
+   "stopped": false,
+   "status": "ok"
   },
   "loudoun_gateway_amazon_iad214_2023": {
    "site_id": "loudoun_gateway_amazon_iad214",
@@ -412,7 +517,12 @@
    "bytes_machine_wide": 18576384,
    "bytes_total": 4114950,
    "bytes_method": "nettop, this process only",
-   "read_at": "2026-12-04T21:07:47"
+   "read_at": "2026-12-04T21:07:47",
+   "tiles_offered": 2,
+   "tiles_read": 2,
+   "errors": [],
+   "stopped": false,
+   "status": "ok"
   },
   "aligned_iad03_sterling_2021": {
    "site_id": "aligned_iad03_sterling",
@@ -431,7 +541,12 @@
    "bytes_machine_wide": 16227328,
    "bytes_total": 5557621,
    "bytes_method": "nettop, this process only",
-   "read_at": "2026-12-04T21:08:00"
+   "read_at": "2026-12-04T21:08:00",
+   "tiles_offered": 2,
+   "tiles_read": 2,
+   "errors": [],
+   "stopped": false,
+   "status": "ok"
   },
   "aligned_iad03_sterling_2023": {
    "site_id": "aligned_iad03_sterling",
@@ -450,7 +565,12 @@
    "bytes_machine_wide": 17928192,
    "bytes_total": 6029802,
    "bytes_method": "nettop, this process only",
-   "read_at": "2026-12-04T21:08:12"
+   "read_at": "2026-12-04T21:08:12",
+   "tiles_offered": 2,
+   "tiles_read": 2,
+   "errors": [],
+   "stopped": false,
+   "status": "ok"
   },
   "true_north_compass_leesburg_2018": {
    "site_id": "true_north_compass_leesburg",
@@ -468,7 +588,12 @@
    "bytes_machine_wide": 15095808,
    "bytes_total": 3316184,
    "bytes_method": "nettop, this process only",
-   "read_at": "2026-12-04T21:08:23"
+   "read_at": "2026-12-04T21:08:23",
+   "tiles_offered": 1,
+   "tiles_read": 1,
+   "errors": [],
+   "stopped": false,
+   "status": "ok"
   },
   "true_north_compass_leesburg_2021": {
    "site_id": "true_north_compass_leesburg",
@@ -486,7 +611,12 @@
    "bytes_machine_wide": 13394944,
    "bytes_total": 3297245,
    "bytes_method": "nettop, this process only",
-   "read_at": "2026-12-04T21:08:33"
+   "read_at": "2026-12-04T21:08:33",
+   "tiles_offered": 1,
+   "tiles_read": 1,
+   "errors": [],
+   "stopped": false,
+   "status": "ok"
   },
   "quarry_commerce_center_chantilly_2016": {
    "site_id": "quarry_commerce_center_chantilly",
@@ -504,7 +634,12 @@
    "bytes_machine_wide": 22452224,
    "bytes_total": 6349806,
    "bytes_method": "nettop, this process only",
-   "read_at": "2026-12-04T21:08:44"
+   "read_at": "2026-12-04T21:08:44",
+   "tiles_offered": 1,
+   "tiles_read": 1,
+   "errors": [],
+   "stopped": false,
+   "status": "ok"
   },
   "quarry_commerce_center_chantilly_2021": {
    "site_id": "quarry_commerce_center_chantilly",
@@ -522,7 +657,12 @@
    "bytes_machine_wide": 17945600,
    "bytes_total": 4825952,
    "bytes_method": "nettop, this process only",
-   "read_at": "2026-12-04T21:08:55"
+   "read_at": "2026-12-04T21:08:55",
+   "tiles_offered": 1,
+   "tiles_read": 1,
+   "errors": [],
+   "stopped": false,
+   "status": "ok"
   },
   "newhill_apex_r0_2022": {
    "site_id": "newhill_apex_r0",
@@ -540,7 +680,12 @@
    "bytes_machine_wide": 23798784,
    "bytes_total": 6762637,
    "bytes_method": "nettop, this process only",
-   "read_at": "2026-12-04T21:09:07"
+   "read_at": "2026-12-04T21:09:07",
+   "tiles_offered": 1,
+   "tiles_read": 1,
+   "errors": [],
+   "stopped": false,
+   "status": "ok"
   },
   "newhill_apex_r0_2025": {
    "site_id": "newhill_apex_r0",
@@ -558,7 +703,12 @@
    "bytes_machine_wide": 27437056,
    "bytes_total": 6772376,
    "bytes_method": "nettop, this process only",
-   "read_at": "2026-12-04T21:09:18"
+   "read_at": "2026-12-04T21:09:18",
+   "tiles_offered": 1,
+   "tiles_read": 1,
+   "errors": [],
+   "stopped": false,
+   "status": "ok"
   },
   "newhill_apex_r3_2016": {
    "site_id": "newhill_apex_r3",
@@ -576,7 +726,12 @@
    "bytes_machine_wide": 5111808,
    "bytes_total": 4556576,
    "bytes_method": "nettop, this process only",
-   "read_at": "2026-12-04T21:09:30"
+   "read_at": "2026-12-04T21:09:30",
+   "tiles_offered": 1,
+   "tiles_read": 1,
+   "errors": [],
+   "stopped": false,
+   "status": "ok"
   },
   "newhill_apex_r3_2018": {
    "site_id": "newhill_apex_r3",
@@ -594,7 +749,12 @@
    "bytes_machine_wide": 17178624,
    "bytes_total": 3150904,
    "bytes_method": "nettop, this process only",
-   "read_at": "2026-12-04T21:09:40"
+   "read_at": "2026-12-04T21:09:40",
+   "tiles_offered": 1,
+   "tiles_read": 1,
+   "errors": [],
+   "stopped": false,
+   "status": "ok"
   },
   "iron_mountain_manassas_va2_r2_2018": {
    "site_id": "iron_mountain_manassas_va2_r2",
@@ -617,7 +777,12 @@
    "bytes_machine_wide": 41163776,
    "bytes_total": 11857484,
    "bytes_method": "nettop, this process only",
-   "read_at": "2026-12-04T21:09:55"
+   "read_at": "2026-12-04T21:09:55",
+   "tiles_offered": 5,
+   "tiles_read": 5,
+   "errors": [],
+   "stopped": false,
+   "status": "ok"
   },
   "iron_mountain_manassas_va2_r2_2021": {
    "site_id": "iron_mountain_manassas_va2_r2",
@@ -640,7 +805,12 @@
    "bytes_machine_wide": 30653440,
    "bytes_total": 11462832,
    "bytes_method": "nettop, this process only",
-   "read_at": "2026-12-04T21:10:09"
+   "read_at": "2026-12-04T21:10:09",
+   "tiles_offered": 5,
+   "tiles_read": 5,
+   "errors": [],
+   "stopped": false,
+   "status": "ok"
   },
   "iron_mountain_manassas_va2_r3_2018": {
    "site_id": "iron_mountain_manassas_va2_r3",
@@ -661,7 +831,12 @@
    "bytes_machine_wide": 34305024,
    "bytes_total": 8807959,
    "bytes_method": "nettop, this process only",
-   "read_at": "2026-12-04T21:10:22"
+   "read_at": "2026-12-04T21:10:22",
+   "tiles_offered": 4,
+   "tiles_read": 4,
+   "errors": [],
+   "stopped": false,
+   "status": "ok"
   },
   "iron_mountain_manassas_va2_r3_2021": {
    "site_id": "iron_mountain_manassas_va2_r3",
@@ -682,7 +857,12 @@
    "bytes_machine_wide": 32440320,
    "bytes_total": 7970460,
    "bytes_method": "nettop, this process only",
-   "read_at": "2026-12-04T21:10:34"
+   "read_at": "2026-12-04T21:10:34",
+   "tiles_offered": 4,
+   "tiles_read": 4,
+   "errors": [],
+   "stopped": false,
+   "status": "ok"
   },
   "microsoft_boyd_farms_2012": {
    "site_id": "microsoft_boyd_farms",
@@ -700,7 +880,12 @@
    "bytes_machine_wide": 34313216,
    "bytes_total": 7329129,
    "bytes_method": "nettop, this process only",
-   "read_at": "2026-12-04T21:10:51"
+   "read_at": "2026-12-04T21:10:51",
+   "tiles_offered": 1,
+   "tiles_read": 1,
+   "errors": [],
+   "stopped": false,
+   "status": "ok"
   },
   "microsoft_boyd_farms_2014": {
    "site_id": "microsoft_boyd_farms",
@@ -718,7 +903,12 @@
    "bytes_machine_wide": 25335808,
    "bytes_total": 6586334,
    "bytes_method": "nettop, this process only",
-   "read_at": "2026-12-04T21:11:02"
+   "read_at": "2026-12-04T21:11:02",
+   "tiles_offered": 1,
+   "tiles_read": 1,
+   "errors": [],
+   "stopped": false,
+   "status": "ok"
   },
   "microsoft_boyd_farms_2016": {
    "site_id": "microsoft_boyd_farms",
@@ -736,7 +926,12 @@
    "bytes_machine_wide": 24884224,
    "bytes_total": 6748763,
    "bytes_method": "nettop, this process only",
-   "read_at": "2026-12-04T21:11:13"
+   "read_at": "2026-12-04T21:11:13",
+   "tiles_offered": 1,
+   "tiles_read": 1,
+   "errors": [],
+   "stopped": false,
+   "status": "ok"
   },
   "microsoft_boyd_farms_2018": {
    "site_id": "microsoft_boyd_farms",
@@ -754,7 +949,12 @@
    "bytes_machine_wide": 22099968,
    "bytes_total": 3130699,
    "bytes_method": "nettop, this process only",
-   "read_at": "2026-12-04T21:11:24"
+   "read_at": "2026-12-04T21:11:24",
+   "tiles_offered": 1,
+   "tiles_read": 1,
+   "errors": [],
+   "stopped": false,
+   "status": "ok"
   },
   "microsoft_boyd_farms_2020": {
    "site_id": "microsoft_boyd_farms",
@@ -772,7 +972,12 @@
    "bytes_machine_wide": 23332864,
    "bytes_total": 3236210,
    "bytes_method": "nettop, this process only",
-   "read_at": "2026-12-04T21:11:35"
+   "read_at": "2026-12-04T21:11:35",
+   "tiles_offered": 1,
+   "tiles_read": 1,
+   "errors": [],
+   "stopped": false,
+   "status": "ok"
   }
  },
  "bytes_prior_runs": 331565447,
