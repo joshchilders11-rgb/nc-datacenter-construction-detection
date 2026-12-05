@@ -42,6 +42,7 @@ PARCELS = PROJECT / "data" / "raw" / "parcels"
 RANDOM_RECORD = PROJECT / "data" / "random_parcels.json"
 OUT = PROJECT / "outputs" / "series"
 BUDGET = OUT / "budget.json"
+CHIPS_MANIFEST = PROJECT / "outputs" / "chips" / "manifest.json"  # NAIP chip reads (Step 5) count toward the same cap
 BUDGET_CEILING_BYTES = 46_000_000_000  # Josh's decisions of 2026-12-04: 40 GB, raised to 46 GB at 20:35 for the seven reruns (memo Section 10, item 18)
 LARGEST_SITE_BYTES = 1_500_000_000     # more than any site read so far; the stop leaves this much room
 MAX_UNCHECKED_BURST_BYTES = 250_000_000  # worst case between in-site checks: 10 months x 3 attempts x ~6 MB, or 10 days plus one Sentinel-1 read
@@ -212,7 +213,25 @@ def budget_total():
     fp = OUT / "first_pass" / "README.json"  # series read before the one-tile rule were streamed too
     if fp.exists():
         total += max(0, int(json.loads(fp.read_text()).get("bytes_total_clamped", 0) or 0))
+    if CHIPS_MANIFEST.exists():
+        total += max(0, int(json.loads(CHIPS_MANIFEST.read_text()).get("bytes_total", 0) or 0))
     return total
+
+
+def read_s1_days(days, read, over_budget, check_every=BUDGET_CHECK_EVERY):
+    """Read the Sentinel-1 days in order, recording a failed read instead of
+    raising, and stop when over_budget() says so at every check_every-th day
+    (the same in-site check the Sentinel-2 loops make). Returns (rows, stopped)."""
+    rows = []
+    for n, (d, items) in enumerate(days):
+        if n and n % check_every == 0 and over_budget():
+            return rows, True
+        try:
+            rows.append(read(d, items))
+        except Exception as e:  # a failed read is recorded, not hidden
+            rows.append({"date": d.isoformat() if hasattr(d, "isoformat") else str(d),
+                         "item_ids": ";".join(getattr(i, "id", str(i)) for i in items), "error": redact(e)[:200]})
+    return rows, False
 
 
 def budget_add(site_id, rec):
@@ -366,16 +385,14 @@ def _run_site(row, parcels, cat, do_s1, plan, sid, t_start, b_start, p_start, pr
         states = split_by_orbit(s1_days)
         if states:
             chosen = max(states, key=lambda k: len(states[k]))
-            s1_rows = []
-            for d, items in states[chosen]:
-                try:
-                    s1_rows.append(imagery.s1_observation(items, gbox, site_mask, ring_mask_lc))
-                except Exception as e:
-                    s1_rows.append({"date": d.isoformat(), "item_ids": ";".join(i.id for i in items), "error": redact(e)[:200]})
+            s1_rows, s1_stopped = read_s1_days(states[chosen], lambda d, items: imagery.s1_observation(items, gbox, site_mask, ring_mask_lc), over_budget)
             _write_csv(OUT / f"{sid}_s1.csv", s1_rows)
             log["s1"] = {"orbit_state": chosen, "days_by_state": {k: len(v) for k, v in states.items()},
                          "days_read": len(s1_rows), "errors": sum(1 for r in s1_rows if r.get("error")),
                          "bytes": int(sum(r.get("bytes", 0) for r in s1_rows))}
+            if s1_stopped:
+                log["s1"]["note"] = f"stopped at the streamed-read budget after {len(s1_rows)} of {len(states[chosen])} days"
+                log["status"] = f"incomplete: Sentinel-1 stopped inside the site at the streamed-read budget after {len(s1_rows)} days"
         else:
             log["s1"] = {"days_by_state": {}, "note": "no Sentinel-1 RTC items in the window"}
 

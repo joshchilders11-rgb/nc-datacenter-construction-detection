@@ -182,3 +182,37 @@ def test_calibrate_skips_parcels_whose_manifest_carries_a_status(tmp_path, monke
     (tmp_path / "p_manifest.json").write_text(json.dumps({"site_id": "p", "plan": "monthly", "status": "incomplete: 188 of 255 reads failed"}))
     (tmp_path / "p_s2.csv").write_text("date,kept,diff_ndvi,diff_bsi\n2020-01-01,True,0.1,0.1\n")
     assert calibrate.steps_for("p") is None
+
+
+def test_s1_day_loop_stops_at_the_budget_like_the_s2_loop():
+    # the Sentinel-1 phase had no in-site budget check (in-project security read, 2026-12-04 20:55)
+    calls = []
+    def read(d, items):
+        calls.append(d)
+        return {"date": str(d), "bytes": 1}
+    days = [(i, ["item"]) for i in range(25)]
+    over = iter([False, True])  # first check (day 10) passes, second (day 20) says stop
+    rows, stopped = run_series.read_s1_days(days, read, lambda: next(over), check_every=10)
+    assert stopped is True
+    assert len(rows) == 20 and len(calls) == 20
+
+
+def test_s1_day_loop_records_a_failed_read_and_goes_on():
+    def read(d, items):
+        if d == 1:
+            raise RuntimeError("boom https://x.example/a?sig=secret")
+        return {"date": str(d), "bytes": 1}
+    rows, stopped = run_series.read_s1_days([(0, ["a"]), (1, ["b"]), (2, ["c"])], read, lambda: False, check_every=10)
+    assert stopped is False
+    assert [("error" in r) for r in rows] == [False, True, False]
+    assert "secret" not in rows[1]["error"]
+
+
+def test_budget_total_counts_the_naip_chip_manifest(tmp_path, monkeypatch):
+    monkeypatch.setattr(run_series, "OUT", tmp_path)
+    monkeypatch.setattr(run_series, "CHIPS_MANIFEST", tmp_path / "chips" / "manifest.json")
+    (tmp_path / "a_manifest.json").write_text(json.dumps({"site_id": "a", "bytes_total": 100}))
+    assert run_series.budget_total() == 100
+    (tmp_path / "chips").mkdir()
+    (tmp_path / "chips" / "manifest.json").write_text(json.dumps({"bytes_total": 7}))
+    assert run_series.budget_total() == 107

@@ -1,0 +1,167 @@
+"""Interactive check map of every site polygon and control ring, coloured by
+result, with a popup per site (Josh's request of 2026-12-04, Part 1 item 5).
+
+Usage:
+  python src/check_map.py                 # outputs/check_map.html, every parcel (not committed)
+  python src/check_map.py --public        # outputs/results_map.html, parcels from layers whose
+                                          # terms allow redistribution only (memo Section 8)
+
+Categories (one colour each, Okabe-Ito palette, readable with colour-vision
+deficiency; a dashed outline marks the control ring, which carries no colour):
+  detected                 positive control, break inside the accept window
+  missed                   positive control scored and not detected
+  false alarm              negative control or random parcel called cleared
+  uncertain                any site whose decision was uncertain
+  break found, unvalidated announced or watch site called cleared (no sourced date to check)
+  no break                 any other site with a series and a "no"
+  not scored               no series, or a failed or incomplete run
+"""
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import folium
+import geopandas as gpd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from run_series import load_all_parcels, load_sites, random_rows, site_geometry  # noqa: E402
+import validate  # noqa: E402
+
+PROJECT = Path(__file__).resolve().parents[1]
+RESULTS = PROJECT / "outputs" / "results"
+OUT_ALL = PROJECT / "outputs" / "check_map.html"
+OUT_PUBLIC = PROJECT / "outputs" / "results_map.html"
+
+# Parcel layers whose terms, as read in docs/geometry_2026-12-04/, allow redistribution: NC OneMap
+# (free and unrestricted use), Loudoun County VA (public, acknowledgement requested), York County SC
+# (no redistribution restriction found). Every other layer (Greenville SC: member use; Dorchester SC:
+# no redistribution in digital form; Prince William VA: redistribution not addressed; Douglas, Rockdale
+# and Fulton GA: no terms published, county to be asked) stays out of the committed map, where those
+# sites are shown as a centroid marker instead of a polygon.
+PUBLISHABLE = {("NC", None), ("VA", "Loudoun"), ("SC", "York")}
+
+
+def publishable(row):
+    return (row["state"], None) in PUBLISHABLE or (row["state"], row["county"]) in PUBLISHABLE
+
+COLOURS = {
+    "detected": "#009E73",
+    "missed": "#D55E00",
+    "false alarm": "#CC79A7",
+    "uncertain": "#E69F00",
+    "break found, unvalidated": "#0072B2",
+    "no break": "#56B4E9",
+    "not scored": "#999999",
+}
+ORDER = list(COLOURS)
+
+
+def category(row, res, validation):
+    """One of the ORDER labels for a site row and its detect.py result."""
+    if res is None or res.get("status") != "ok":
+        return "not scored"
+    role = row["role"]
+    cleared = res.get("cleared")
+    if role == "positive_control":
+        hit = next((p for p in validation.get("positives", []) if p["site_id"] == row["site_id"]), None)
+        if hit is not None and hit.get("detected"):
+            return "detected"
+        return "uncertain" if cleared == "uncertain" else "missed"
+    if role in ("negative_control", "random_control"):
+        return {"yes": "false alarm", "uncertain": "uncertain"}.get(cleared, "no break")
+    return {"yes": "break found, unvalidated", "uncertain": "uncertain"}.get(cleared, "no break")
+
+
+def popup_html(row, res, cat):
+    def f(x, nd=3):
+        return "" if x is None else (f"{x:.{nd}f}" if isinstance(x, float) else str(x))
+    lines = [f"<b>{row['site_id']}</b>", f"{row.get('name', '')}", f"{row['role'].replace('_', ' ')}, {row['county']} County, {row['state']}",
+             f"<b>{cat}</b>"]
+    if row["role"] == "random_control":
+        lines.append(row.get("notes", ""))  # names the control site and the calibration or evaluation half
+    if res is None:
+        lines.append("no series (no manifest)")
+    elif res.get("status") != "ok":
+        lines.append(f"status: {str(res.get('status'))[:120]}")
+    else:
+        lines += [f"decision: {res.get('cleared')} ({res.get('reason')})",
+                  f"break date: {res.get('break_date') or ''}; NDVI break {res.get('ndvi_break') or ''}; BSI break {res.get('bsi_break') or ''}",
+                  f"steps: NDVI {f(res.get('ndvi_step'))}, BSI {f(res.get('bsi_step'))}; thresholds NDVI drop {f(res['thresholds_used']['ndvi_drop'])}, BSI rise {f(res['thresholds_used']['bsi_rise'])}",
+                  f"Sentinel-1: {res.get('s1', {}).get('agreement')}; fragile across the band: {res.get('fragile')}",
+                  f"kept days {res.get('kept_days')}, plan {res.get('plan')}, window {res.get('window')}"]
+        if row["role"] in ("positive_control", "negative_control") and row["role"] == "positive_control":
+            lo, hi = validate.accept_window(row)
+            lines.append(f"accept window ({validate.date_rule(row)}): {lo} to {hi}")
+    lines.append(f"result file: outputs/results/{row['site_id']}.json")
+    return "<br>".join(lines)
+
+
+def build(public=False):
+    rows = load_sites()
+    rows = rows + random_rows(rows)
+    parcels = load_all_parcels(rows)
+    validation = json.loads((RESULTS / "validation.json").read_text()) if (RESULTS / "validation.json").exists() else {}
+    m = folium.Map(tiles="CartoDB positron", control_scale=True)
+    groups = {c: folium.FeatureGroup(name=c, show=True) for c in ORDER}
+    bounds = []
+    counts = {c: 0 for c in ORDER}
+    left_out = []
+    for row in rows:
+        sid = row["site_id"]
+        if sid not in parcels:
+            continue
+        rp = RESULTS / f"{sid}.json"
+        res = json.loads(rp.read_text()) if rp.exists() else None
+        cat = category(row, res, validation)
+        counts[cat] += 1
+        epsg, site, poly, ring = site_geometry(row, parcels)
+        g = gpd.GeoSeries([poly, ring], crs=epsg).to_crs(4326)
+        colour = COLOURS[cat]
+        popup = folium.Popup(popup_html(row, res, cat), max_width=420)
+        if public and not publishable(row):
+            # the layer's terms do not allow the polygon to be redistributed: a marker at the centroid,
+            # whose location is already public through the site table's address or parcel number
+            left_out.append(sid)
+            c = g.iloc[0].centroid
+            folium.CircleMarker([c.y, c.x], radius=7, color=colour, fill=True, fill_color=colour, fill_opacity=0.7,
+                                tooltip=f"{sid}: {cat} (polygon not redistributable)", popup=popup).add_to(groups[cat])
+            bounds.append([[c.y - 0.005, c.x - 0.005], [c.y + 0.005, c.x + 0.005]])
+            continue
+        folium.GeoJson(g.iloc[1].__geo_interface__, style_function=lambda _f, c=colour: {"color": c, "weight": 1, "dashArray": "4 4", "fill": False},
+                       tooltip=f"{sid}: control ring").add_to(groups[cat])
+        folium.GeoJson(g.iloc[0].__geo_interface__, style_function=lambda _f, c=colour: {"color": c, "weight": 2, "fillColor": c, "fillOpacity": 0.45},
+                       tooltip=f"{sid}: {cat}", popup=popup).add_to(groups[cat])
+        b = g.iloc[1].bounds
+        bounds.append([[b[1], b[0]], [b[3], b[2]]])
+    for c in ORDER:
+        groups[c].add_to(m)
+    folium.LayerControl(collapsed=False).add_to(m)
+    if bounds:
+        m.fit_bounds([[min(b[0][0] for b in bounds), min(b[0][1] for b in bounds)], [max(b[1][0] for b in bounds), max(b[1][1] for b in bounds)]])
+    legend = "".join(f'<div><span style="display:inline-block;width:14px;height:14px;background:{COLOURS[c]};margin-right:6px;vertical-align:middle"></span>{c} ({counts[c]})</div>' for c in ORDER)
+    note = ("Polygons only where the parcel layer's terms allow redistribution (NC OneMap, Loudoun County VA, York County SC); "
+            "elsewhere a marker at the parcel centroid. Random parcels include the calibration half, which was not scored." if public
+            else "Check map, not for redistribution: includes parcels from layers whose terms do not allow it. "
+                 "Random parcels include the calibration half, which was not scored.")
+    m.get_root().html.add_child(folium.Element(
+        f'<div style="position:fixed;bottom:30px;left:10px;z-index:9999;background:white;padding:10px 12px;border:1px solid #888;font:13px sans-serif">'
+        f'<b>Data-center sites and controls, 2026-12-04</b><br>filled polygon = analysis parcel; dashed = control ring (100 to 500 m)<br>{legend}'
+        f'<div style="margin-top:6px;max-width:360px;color:#444">{note} Basemap CartoDB Positron (OpenStreetMap contributors).</div></div>'))
+    out = OUT_PUBLIC if public else OUT_ALL
+    m.save(str(out))
+    print(f"wrote {out}; counts {counts}; left out {left_out}")
+    return out
+
+
+def main(argv):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--public", action="store_true")
+    a = ap.parse_args(argv)
+    build(public=a.public)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
