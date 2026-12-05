@@ -322,8 +322,28 @@ def values():
     return val
 
 
+BRITISH = re.compile(r"\b(colour\w*|neighbour\w*|catalogue\w*|licence\w*|metres?|centres?|grey|analys(?:e|ed|ing)|favour\w*|behaviour\w*|"
+                     r"\w+(?:is|ys)(?:ation|ations)|organis\w*|recognis\w*|harmonis\w*|digitis\w*|labelled|modelled|programme)\b", re.I)
+
+
+def finish(text, names):
+    """Last pass over the rendered README: site codes in prose become readable names (the
+    county on first mention), and British spellings are an error, since the public text is
+    American throughout. Paths and code spans are left alone."""
+    out = names.humanize(text)
+    left = names.codes_left(out)
+    if left:
+        raise ValueError(f"site codes left in the README: {sorted(set(left))}")
+    brit = sorted({m.group(0).lower() for m in BRITISH.finditer(out)})
+    if brit:
+        raise ValueError(f"British spelling in the README: {brit}")
+    return out
+
+
 def build():
-    return HEADER.format(date=dt.date.today().isoformat()) + render(TEMPLATE.read_text(), values())
+    import labels
+    body = render(TEMPLATE.read_text(), values())
+    return HEADER.format(date=dt.date.today().isoformat()) + finish(body, labels.for_site_table())
 
 
 def main(argv):

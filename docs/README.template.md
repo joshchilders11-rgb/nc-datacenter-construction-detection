@@ -1,8 +1,18 @@
 # 04. Can free satellite data confirm when North Carolina's announced data-center sites were cleared?
 
-**The short answer: not reliably, with the rules fixed in advance.** Against sites with a documented construction date, the method found clearing in {{detected}} of {{positives_scored}} ({{detection_pct}} percent). The target set before any imagery was read was 80 percent. It did meet the false-alarm target: {{false_alarms}} of {{negatives_scored}} undeveloped parcels ({{false_alarm_pct}} percent) were wrongly called cleared, against a ceiling of 10 percent. {{date_error_sentence}} {{miss_summary}}
+## In short
 
-![North Carolina sites by result](outputs/figures/statewide_map.png)
+![Map of North Carolina data-center sites, colored by what the satellite rule found](outputs/figures/statewide_map.png)
+
+- **The question.** Can free satellite images show when an announced data-center site has been cleared for construction?
+- **The answer.** Not reliably. A rule fixed before any image was read found the clearing at {{detected}} of {{positives_scored}} sites with a construction date on the public record ({{detection_pct}} percent; the target was 80). It did stay quiet where nothing was built: {{false_alarms}} false alarms on {{negatives_scored}} undeveloped parcels ({{false_alarm_pct}} percent; the ceiling was 10).
+- **Why it matters.** North Carolina has dozens of announced projects, and permits say what is planned, not whether ground has been broken. A method that misses most known sites cannot be used to say a site is untouched, so a "not detected" on the map above is not evidence of no construction.
+
+[Read the details](#the-answer-in-more-detail), look at the [validation figure](#results), or open the interactive map (`outputs/results_map.html`, also on the project site under `docs/`).
+
+## The answer in more detail
+
+Against sites with a documented construction date, the method found clearing in {{detected}} of {{positives_scored}} ({{detection_pct}} percent). The target set before any imagery was read was 80 percent. It did meet the false-alarm target: {{false_alarms}} of {{negatives_scored}} undeveloped parcels ({{false_alarm_pct}} percent) were wrongly called cleared, against a ceiling of 10 percent. {{date_error_sentence}} {{miss_summary}}
 
 ## The question and why it matters
 
@@ -13,7 +23,7 @@ North Carolina has dozens of announced data-center projects. Announcements, rezo
 - **Site table** (`data/sites.csv`): {{n_sites}} rows, {{n_nc}} in North Carolina plus {{n_va}} Virginia, {{n_sc}} South Carolina and {{n_ga}} Georgia sites used as controls. Roles: {{n_positive}} positive controls (a sourced construction date), {{n_negative}} negative controls (denied or withdrawn), {{n_announced}} announced North Carolina sites, {{n_watch}} watch sites (parcel known, no usable date) and {{n_not_analyzable}} sites with only a town- or county-level location. Every value comes from a record that was opened (county, state, court or SEC record, permit portal, or the developer's own page); news was a lead, never a source. Dates carry only the precision the record gives and are blank where it is silent.
 - **Random parcels** (`data/random_parcels.json`): {{n_random}} undeveloped parcels drawn at random near the controls (seed 20261204), split in half: a calibration half that set the thresholds and an evaluation half that was scored as negatives.
 - **Parcel geometry** from county parcel layers (NC OneMap, Loudoun, Prince William, Greenville, York, Dorchester, Douglas, Rockdale, Fulton). Raw layers stay out of the repository; the committed interactive map shows polygons only where a layer's terms allow redistribution.
-- **Imagery** read as windows from the Microsoft Planetary Computer STAC catalogue, never downloaded whole: Sentinel-2 L2A (with the January 2022 reflectance offset applied once, per scene, from each scene's metadata), Sentinel-1 RTC, and NAIP for the reference chips. Contains modified Copernicus Sentinel data 2016 to 2026. Sentinel-1 RTC is processed by Catalyst (CC-BY-4.0); ring land cover is Impact Observatory's 10 m annual map (CC-BY-4.0); NAIP is public domain (USDA FSA).
+- **Imagery** read as windows from the Microsoft Planetary Computer STAC catalog, never downloaded whole: Sentinel-2 L2A (with the January 2022 reflectance offset applied once, per scene, from each scene's metadata), Sentinel-1 RTC, and NAIP for the reference chips. Contains modified Copernicus Sentinel data 2016 to 2026. Sentinel-1 RTC is processed by Catalyst (CC-BY-4.0); ring land cover is Impact Observatory's 10 m annual map (CC-BY-4.0); NAIP is public domain (USDA FSA).
 
 ## Method
 
@@ -60,7 +70,7 @@ NAIP photographs from the years that bracket the event were cut to the parcel fo
 
 {{miss_table}}
 
-{{miss_summary}} The overlap test (both indices must break inside overlapping windows) is the rule's weakest part; the upper-bound controls could not be detected by any rule on these series, which begin after the clearing; and the ring contamination comes from controls whose neighbours were under construction at the same time.
+{{miss_summary}} The overlap test (both indices must break inside overlapping windows) is the rule's weakest part; the upper-bound controls could not be detected by any rule on these series, which begin after the clearing; and the ring contamination comes from controls whose neighbors were under construction at the same time.
 
 ![Microsoft Boyd Farms, NAIP 2012 to 2025](outputs/figures/microsoft_boyd_farms_naip.gif)
 
@@ -71,7 +81,7 @@ These calls are not validated: a method that found {{detected}} of {{positives_s
 - Announced sites ({{n_announced}}): {{announced_text}}
 - Watch sites ({{n_watch}}): {{watch_text}}
 
-Per-site figures with the two series, the fitted windows and the sourced date are in `outputs/figures/series/`. The interactive map `outputs/results_map.html` shows every site and ring coloured by result, with parcel polygons where the county's terms allow and a centroid marker elsewhere.
+Per-site figures with the two series, the fitted windows and the sourced date are in `outputs/figures/series/`. The interactive map `outputs/results_map.html` shows every site and ring colored by result, with parcel polygons where the county's terms allow and a centroid marker elsewhere.
 
 ## Limits
 
@@ -87,14 +97,14 @@ Rules worth testing, each of which must be tested on new held-out sites and not 
 
 1. **A single-index rule or an "either index" rule.** {{misses_one_index}} misses had one index pass its threshold and {{misses_both_apart}} had both pass with fitted windows that did not overlap; requiring both to agree in time cost more than it saved.
 2. **A longer overlap window**, or testing the break dates instead of the fitted windows (the 92-day diagnostic above is the candidate).
-3. **A ring that excludes land under construction**, using the land-cover map's "built" class per year rather than once, so a neighbouring pad cannot drag the baseline.
+3. **A ring that excludes land under construction**, using the land-cover map's "built" class per year rather than once, so a neighboring pad cannot drag the baseline.
 4. **Series that start earlier** for upper-bound controls, so that clearing before the record date is inside the window.
 5. **More North Carolina controls** as the current announced sites acquire dates, so the validation is in the geography the question is about.
 6. **A calibrated cleared-area step** with its pixel thresholds frozen from the calibration half before any site is digitized.
 
 ## Reproducing
 
-`requirements.txt` pins the environment. `python -m pytest tests -q` runs {{test_count}} tests; each names the fault it catches and the site-table checks are also run on a copy with one fault planted. The pipeline, in order: `build_sites.py`, `sample_random_parcels.py`, `run_series.py`, `calibrate.py`, `detect.py`, `score.py`, `naip_chips.py`, `plots.py`, `statewide_map.py`, `validation_figure.py`, `check_map.py --public`, `build_readme.py`. `docs/SCOPING_MEMO.md` holds the plan, the validation rules, the measured sizes and licences, every blocked source and every deviation.
+`requirements.txt` pins the environment. `python -m pytest tests -q` runs {{test_count}} tests; each names the fault it catches and the site-table checks are also run on a copy with one fault planted. The pipeline, in order: `build_sites.py`, `sample_random_parcels.py`, `run_series.py`, `calibrate.py`, `detect.py`, `score.py`, `naip_chips.py`, `plots.py`, `statewide_map.py`, `validation_figure.py`, `check_map.py --public`, `build_readme.py`. `docs/SCOPING_MEMO.md` holds the plan, the validation rules, the measured sizes and licenses, every blocked source and every deviation.
 
 ## What is not here
 

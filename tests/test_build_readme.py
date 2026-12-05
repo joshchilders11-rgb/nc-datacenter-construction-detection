@@ -159,3 +159,36 @@ def test_chips_text_counts_chip_sites_by_what_they_are():
 
 def test_plural_adds_an_s_only_when_needed():
     assert build_readme.plural(1, "site") == "1 site" and build_readme.plural(2, "site") == "2 sites"
+
+
+# --- presentation pass, 2026-12-05 ---
+
+def _top(text):
+    """The text between the title and the second-level heading that follows 'In short'."""
+    start = text.index("## In short")
+    return text[start:text.index("\n## ", start + 5)]
+
+
+def test_template_opens_with_in_short_one_image_three_bullets_and_a_link_down():
+    t = build_readme.TEMPLATE.read_text()
+    assert t.index("## In short") < t.index("\n## ", t.index("## In short") + 5)
+    top = _top(t)
+    assert top.count("![") == 1
+    assert sum(1 for l in top.splitlines() if l.startswith("- **")) == 3
+    assert "](#" in top
+    assert "memo" not in top.lower() and "section" not in top.lower()
+
+
+def test_finish_puts_readable_names_in_place_of_site_codes():
+    import labels
+    names = labels.Labels([{"site_id": "microsoft_boyd_farms", "county": "Catawba", "state": "NC"}], {"microsoft_boyd_farms": "Microsoft, Boyd Farms"})
+    out = build_readme.finish("microsoft_boyd_farms was found; see `outputs/figures/series/microsoft_boyd_farms.png`", names)
+    assert out == "Microsoft, Boyd Farms (Catawba County) was found; see `outputs/figures/series/microsoft_boyd_farms.png`"
+
+
+def test_finish_refuses_british_spelling_in_public_text():
+    import labels
+    import pytest
+    names = labels.Labels([], {})
+    with pytest.raises(ValueError):
+        build_readme.finish("coloured by result", names)
