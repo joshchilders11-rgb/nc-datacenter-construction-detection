@@ -27,6 +27,7 @@ from pathlib import Path
 
 import folium
 import geopandas as gpd
+import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from run_series import load_all_parcels, load_sites, random_rows, site_geometry  # noqa: E402
@@ -48,6 +49,61 @@ PUBLISHABLE = {("NC", None), ("VA", "Loudoun"), ("SC", "York")}
 
 def publishable(row):
     return (row["state"], None) in PUBLISHABLE or (row["state"], row["county"]) in PUBLISHABLE
+
+# Basemaps (checked 2026-12-05): USGS The National Map tile caches need no key and are public
+# domain. The USGS Topo service's copyrightText, read from its REST page that day, is "USGS The
+# National Map: National Boundaries Dataset, 3DEP Elevation Program, Geographic Names Information
+# System, National Hydrography Dataset, National Land Cover Database, National Structures Dataset,
+# and National Transportation Dataset; USGS Global Ecosystems; U.S. Census Bureau TIGER/Line data;
+# USFS Road data; Natural Earth Data; U.S. Department of State HIU; NOAA National Centers for
+# Environmental Information. Data refreshed September 4, 2026-v1.2"; the Imagery Only service's is
+# "USDA, USGS The National Map: Orthoimagery. Data refreshed June, 2024.v1.2". The attribution bar
+# carries the short credit so it fits on one line. If a USGS tile does not load when the map is
+# built, the map falls back to the OpenStreetMap standard tiles with the attribution their policy
+# requires. No basemap with an API key.
+USGS_LAYERS = [
+    {"name": "USGS Topo", "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}",
+     "attr": "USGS The National Map (USGS Topo), public domain"},
+    {"name": "USGS Imagery Only", "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
+     "attr": "USDA, USGS The National Map: Orthoimagery, public domain"},
+]
+OSM_LAYER = {"name": "OpenStreetMap", "url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+             "attr": "&copy; OpenStreetMap contributors (ODbL)"}
+PROBE_TILE = USGS_LAYERS[0]["url"].format(z=7, y=50, x=35)  # a tile over the Carolinas
+
+
+def probe_tile(url):
+    """True when the tile URL answers with an image; never raises."""
+    try:
+        r = requests.get(url, timeout=10, headers={"User-Agent": "research-client/1.0"})
+        return r.status_code == 200 and r.headers.get("content-type", "").startswith("image/")
+    except Exception:
+        return False
+
+
+def choose_basemap(probe=probe_tile):
+    if probe(PROBE_TILE):
+        return {"layers": USGS_LAYERS, "note": "Basemap: USGS The National Map, USGS Topo (default) and USGS Imagery Only, public domain."}
+    return {"layers": [OSM_LAYER], "note": "Basemap: OpenStreetMap standard tiles (USGS tiles did not load when this map was built); map data &copy; OpenStreetMap contributors, ODbL."}
+
+
+def region_views(bounds_by_site):
+    """{state: [[south, west], [north, east]]} over every site's bounds, NC first, then by state name."""
+    views = {}
+    for _sid, (state, b) in bounds_by_site.items():
+        v = views.get(state)
+        views[state] = b if v is None else [[min(v[0][0], b[0][0]), min(v[0][1], b[0][1])], [max(v[1][0], b[1][0]), max(v[1][1], b[1][1])]]
+    order = sorted(views, key=lambda st: (st != "NC", st))
+    return {st: views[st] for st in order}
+
+
+def region_buttons(map_name, views):
+    """A fixed box of buttons, one per state, each fitting the map to that state's sites."""
+    btns = "".join(f'<button style="margin:2px;font:12px sans-serif" onclick="{map_name}.fitBounds({json.dumps(b)})">{html.escape(st)}</button>'
+                   for st, b in views.items())
+    return (f'<div style="position:fixed;top:10px;left:50px;z-index:9999;background:white;padding:6px 8px;border:1px solid #888;font:12px sans-serif">'
+            f'zoom to: {btns}</div>')
+
 
 COLOURS = {
     "detected": "#009E73",
@@ -115,9 +171,12 @@ def build(public=False):
     rows = rows + random_rows(rows)
     parcels = load_all_parcels(rows)
     validation = json.loads((RESULTS / "validation.json").read_text()) if (RESULTS / "validation.json").exists() else {}
-    m = folium.Map(tiles="CartoDB positron", control_scale=True)
+    basemap = choose_basemap()
+    m = folium.Map(tiles=None, control_scale=True)
+    for i, layer in enumerate(basemap["layers"]):
+        folium.TileLayer(tiles=layer["url"], attr=layer["attr"], name=layer["name"], show=(i == 0), max_zoom=16).add_to(m)
     groups = {c: folium.FeatureGroup(name=c, show=True) for c in ORDER}
-    bounds = []
+    bounds = {}
     counts = {c: 0 for c in ORDER}
     left_out = []
     for row in rows:
@@ -137,21 +196,26 @@ def build(public=False):
             # whose location is already public through the site table's address or parcel number
             left_out.append(sid)
             c = g.iloc[0].centroid
-            folium.CircleMarker([c.y, c.x], radius=7, color=colour, fill=True, fill_color=colour, fill_opacity=0.7,
+            folium.CircleMarker([c.y, c.x], radius=9, color=colour, fill=True, fill_color=colour, fill_opacity=0.7,
                                 tooltip=f"{html.escape(sid)}: {cat} (polygon not redistributable)", popup=popup).add_to(groups[cat])
-            bounds.append([[c.y - 0.005, c.x - 0.005], [c.y + 0.005, c.x + 0.005]])
+            bounds[sid] = (row["state"], [[c.y - 0.005, c.x - 0.005], [c.y + 0.005, c.x + 0.005]])
             continue
+        c = g.iloc[0].centroid  # a marker under the polygon so the site is visible at statewide zoom
+        folium.CircleMarker([c.y, c.x], radius=9, color=colour, weight=1, fill=True, fill_color=colour, fill_opacity=0.6,
+                            tooltip=f"{html.escape(sid)}: {cat}").add_to(groups[cat])
         folium.GeoJson(g.iloc[1].__geo_interface__, style_function=lambda _f, c=colour: {"color": c, "weight": 1, "dashArray": "4 4", "fill": False},
                        tooltip=f"{html.escape(sid)}: control ring").add_to(groups[cat])
         folium.GeoJson(g.iloc[0].__geo_interface__, style_function=lambda _f, c=colour: {"color": c, "weight": 2, "fillColor": c, "fillOpacity": 0.45},
                        tooltip=f"{html.escape(sid)}: {cat}", popup=popup).add_to(groups[cat])
         b = g.iloc[1].bounds
-        bounds.append([[b[1], b[0]], [b[3], b[2]]])
+        bounds[sid] = (row["state"], [[b[1], b[0]], [b[3], b[2]]])
     for c in ORDER:
         groups[c].add_to(m)
     folium.LayerControl(collapsed=False).add_to(m)
-    if bounds:
-        m.fit_bounds([[min(b[0][0] for b in bounds), min(b[0][1] for b in bounds)], [max(b[1][0] for b in bounds), max(b[1][1] for b in bounds)]])
+    views = region_views(bounds)
+    if views:
+        m.fit_bounds(next(iter(views.values())))  # North Carolina by default; the buttons reach the other states
+        m.get_root().html.add_child(folium.Element(region_buttons(m.get_name(), views)))
     legend = "".join(f'<div><span style="display:inline-block;width:14px;height:14px;background:{COLOURS[c]};margin-right:6px;vertical-align:middle"></span>{c} ({counts[c]})</div>' for c in ORDER)
     note = ("Polygons only where the parcel layer's terms allow redistribution (NC OneMap, Loudoun County VA, York County SC); "
             "elsewhere a marker at the parcel centroid. Calibration-half random parcels have their own colour: their decisions are not results." if public
@@ -160,10 +224,10 @@ def build(public=False):
     m.get_root().html.add_child(folium.Element(
         f'<div style="position:fixed;bottom:30px;left:10px;z-index:9999;background:white;padding:10px 12px;border:1px solid #888;font:13px sans-serif">'
         f'<b>Data-center sites and controls, 2026-12-04</b><br>filled polygon = analysis parcel; dashed = control ring (100 to 500 m)<br>{legend}'
-        f'<div style="margin-top:6px;max-width:360px;color:#444">{note} Basemap CartoDB Positron (OpenStreetMap contributors).</div></div>'))
+        f'<div style="margin-top:6px;max-width:360px;color:#444">{note} {basemap["note"]}</div></div>'))
     out = OUT_PUBLIC if public else OUT_ALL
     m.save(str(out))
-    print(f"wrote {out}; counts {counts}; left out {left_out}")
+    print(f"wrote {out}; basemap {[l['name'] for l in basemap['layers']]}; views {list(views)}; counts {counts}; left out {left_out}")
     return out
 
 

@@ -15,6 +15,7 @@ Written at the end of the session that finished Steps 5 to 7 (memo Section 10, i
 - Security read (in-project, by a separate agent; the /security-review plugin cannot run from this session's working directory): no key, token, password, personal email or individual's name in the tree; `git grep` for signed-URL patterns over HEAD matches only test fixtures.
 - `.gitignore` keeps out `**/data/raw/`, `outputs/series/logs/`, `outputs/chips/superseded_per_date/`, `outputs/chips/*.log`, `outputs/check_map.html` (the non-redistributable map), `.env`, caches. Working tree clean after the closing commit.
 - Root `README.md` entry for project 04 updated to the final result.
+- 2026-12-05: the interactive maps' basemap replaced with USGS The National Map tiles (no key, public domain; OpenStreetMap fallback), checked headless with no watermark tiles (memo item 22).
 
 ## Still open
 
