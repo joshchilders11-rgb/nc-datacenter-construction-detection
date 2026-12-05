@@ -21,6 +21,7 @@ def test_budget_stop_sits_under_the_approved_cap_with_room_for_the_unchecked_bur
 
 def test_budget_total_includes_bytes_of_earlier_runs_of_a_forced_site(tmp_path, monkeypatch):
     monkeypatch.setattr(run_series, "OUT", tmp_path)
+    monkeypatch.setattr(run_series, "CHIPS_MANIFEST", tmp_path / "chips" / "manifest.json")
     (tmp_path / "a_manifest.json").write_text(json.dumps({"site_id": "a", "bytes_total": 100, "bytes_prior_runs": 250}))
     (tmp_path / "b_manifest.json").write_text(json.dumps({"site_id": "b", "bytes_total": 10}))
     assert run_series.budget_total() == 360
@@ -170,6 +171,7 @@ def test_fresh_sign_rewrites_every_asset_href_through_the_signer(monkeypatch):
 
 def test_budget_total_counts_the_first_pass_series_set_aside(tmp_path, monkeypatch):
     monkeypatch.setattr(run_series, "OUT", tmp_path)
+    monkeypatch.setattr(run_series, "CHIPS_MANIFEST", tmp_path / "chips" / "manifest.json")
     (tmp_path / "a_manifest.json").write_text(json.dumps({"site_id": "a", "bytes_total": 100}))
     (tmp_path / "first_pass").mkdir()
     (tmp_path / "first_pass" / "README.json").write_text(json.dumps({"bytes_total_clamped": 40}))

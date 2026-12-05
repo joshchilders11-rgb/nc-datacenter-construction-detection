@@ -18,6 +18,7 @@ deficiency; a dashed outline marks the control ring, which carries no colour):
 """
 
 import argparse
+import html
 import json
 import sys
 from pathlib import Path
@@ -74,27 +75,33 @@ def category(row, res, validation):
     return {"yes": "break found, unvalidated", "uncertain": "uncertain"}.get(cleared, "no break")
 
 
-def popup_html(row, res, cat):
+def popup_html(row, res, cat, public=False):
+    """Popup text; every interpolated value is HTML-escaped. In public mode a failed or
+    incomplete run is shown as a fixed label, never as the backend's error text."""
+    def e(x):
+        return html.escape("" if x is None else str(x))
+
     def f(x, nd=3):
-        return "" if x is None else (f"{x:.{nd}f}" if isinstance(x, float) else str(x))
-    lines = [f"<b>{row['site_id']}</b>", f"{row.get('name', '')}", f"{row['role'].replace('_', ' ')}, {row['county']} County, {row['state']}",
-             f"<b>{cat}</b>"]
+        return "" if x is None else (f"{x:.{nd}f}" if isinstance(x, float) else e(x))
+    lines = [f"<b>{e(row['site_id'])}</b>", e(row.get('name', '')),
+             f"{e(row['role'].replace('_', ' '))}, {e(row['county'])} County, {e(row['state'])}", f"<b>{e(cat)}</b>"]
     if row["role"] == "random_control":
-        lines.append(row.get("notes", ""))  # names the control site and the calibration or evaluation half
+        lines.append(e(row.get("notes", "")))  # names the control site and the calibration or evaluation half
     if res is None:
         lines.append("no series (no manifest)")
     elif res.get("status") != "ok":
-        lines.append(f"status: {str(res.get('status'))[:120]}")
+        lines.append("status: run incomplete or failed (see the result file)" if public else f"status: {e(str(res.get('status'))[:120])}")
     else:
-        lines += [f"decision: {res.get('cleared')} ({res.get('reason')})",
-                  f"break date: {res.get('break_date') or ''}; NDVI break {res.get('ndvi_break') or ''}; BSI break {res.get('bsi_break') or ''}",
-                  f"steps: NDVI {f(res.get('ndvi_step'))}, BSI {f(res.get('bsi_step'))}; thresholds NDVI drop {f(res['thresholds_used']['ndvi_drop'])}, BSI rise {f(res['thresholds_used']['bsi_rise'])}",
-                  f"Sentinel-1: {res.get('s1', {}).get('agreement')}; fragile across the band: {res.get('fragile')}",
-                  f"kept days {res.get('kept_days')}, plan {res.get('plan')}, window {res.get('window')}"]
-        if row["role"] in ("positive_control", "negative_control") and row["role"] == "positive_control":
+        th = res.get("thresholds_used") or {}
+        lines += [f"decision: {e(res.get('cleared'))} ({e(res.get('reason'))})",
+                  f"break date: {e(res.get('break_date') or '')}; NDVI break {e(res.get('ndvi_break') or '')}; BSI break {e(res.get('bsi_break') or '')}",
+                  f"steps: NDVI {f(res.get('ndvi_step'))}, BSI {f(res.get('bsi_step'))}; thresholds NDVI drop {f(th.get('ndvi_drop'))}, BSI rise {f(th.get('bsi_rise'))}",
+                  f"Sentinel-1: {e((res.get('s1') or {}).get('agreement'))}; fragile across the band: {e(res.get('fragile'))}",
+                  f"kept days {e(res.get('kept_days'))}, plan {e(res.get('plan'))}, window {e(res.get('window'))}"]
+        if row["role"] == "positive_control":
             lo, hi = validate.accept_window(row)
-            lines.append(f"accept window ({validate.date_rule(row)}): {lo} to {hi}")
-    lines.append(f"result file: outputs/results/{row['site_id']}.json")
+            lines.append(f"accept window ({e(validate.date_rule(row))}): {e(lo)} to {e(hi)}")
+    lines.append(f"result file: outputs/results/{e(row['site_id'])}.json")
     return "<br>".join(lines)
 
 
@@ -119,20 +126,20 @@ def build(public=False):
         epsg, site, poly, ring = site_geometry(row, parcels)
         g = gpd.GeoSeries([poly, ring], crs=epsg).to_crs(4326)
         colour = COLOURS[cat]
-        popup = folium.Popup(popup_html(row, res, cat), max_width=420)
+        popup = folium.Popup(popup_html(row, res, cat, public=public), max_width=420)
         if public and not publishable(row):
             # the layer's terms do not allow the polygon to be redistributed: a marker at the centroid,
             # whose location is already public through the site table's address or parcel number
             left_out.append(sid)
             c = g.iloc[0].centroid
             folium.CircleMarker([c.y, c.x], radius=7, color=colour, fill=True, fill_color=colour, fill_opacity=0.7,
-                                tooltip=f"{sid}: {cat} (polygon not redistributable)", popup=popup).add_to(groups[cat])
+                                tooltip=f"{html.escape(sid)}: {cat} (polygon not redistributable)", popup=popup).add_to(groups[cat])
             bounds.append([[c.y - 0.005, c.x - 0.005], [c.y + 0.005, c.x + 0.005]])
             continue
         folium.GeoJson(g.iloc[1].__geo_interface__, style_function=lambda _f, c=colour: {"color": c, "weight": 1, "dashArray": "4 4", "fill": False},
-                       tooltip=f"{sid}: control ring").add_to(groups[cat])
+                       tooltip=f"{html.escape(sid)}: control ring").add_to(groups[cat])
         folium.GeoJson(g.iloc[0].__geo_interface__, style_function=lambda _f, c=colour: {"color": c, "weight": 2, "fillColor": c, "fillOpacity": 0.45},
-                       tooltip=f"{sid}: {cat}", popup=popup).add_to(groups[cat])
+                       tooltip=f"{html.escape(sid)}: {cat}", popup=popup).add_to(groups[cat])
         b = g.iloc[1].bounds
         bounds.append([[b[1], b[0]], [b[3], b[2]]])
     for c in ORDER:
