@@ -133,11 +133,11 @@ def read_chip(items, square, site_utm, epsg, over_budget=None, opener=None):
         over_budget = lambda: budget_total() >= BUDGET_STOP_BYTES  # noqa: E731
     if opener is None:
         opener = lambda it: rasterio.open(it.assets["image"].href)  # noqa: E731
+    p0, m0 = imagery.process_received_bytes(), imagery.received_bytes()  # before signing: that round trip counts too
     signed = imagery.fresh_sign(items)
     canvas = np.zeros((PX, PX, 3), np.uint8)
     crs0 = sq = res = None
     info = {"tiles_offered": len(items), "tiles_read": 0, "errors": [], "stopped": False}
-    p0, m0 = imagery.process_received_bytes(), imagery.received_bytes()
     try:
         with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR", GDAL_HTTP_MERGE_CONSECUTIVE_RANGES="YES"):
             for n, it in enumerate(signed[:MAX_TILES]):
@@ -177,7 +177,10 @@ def read_chip(items, square, site_utm, epsg, over_budget=None, opener=None):
         rec = bytes_record(p0, p1, int(m1 - m0))
     if not info["tiles_read"]:
         raise ChipReadError("no tile could be read: " + "; ".join(info["errors"]), rec)
-    outline = gpd.GeoSeries([site_utm], crs=epsg).to_crs(crs0).iloc[0]
+    try:
+        outline = gpd.GeoSeries([site_utm], crs=epsg).to_crs(crs0).iloc[0]
+    except Exception as e:  # after a successful read: keep the bytes and the redacted cause
+        raise ChipReadError("outline failed after the read: " + redact(e)[:200], rec)
     return canvas, tuple(sq), outline, str(crs0), rec, info
 
 

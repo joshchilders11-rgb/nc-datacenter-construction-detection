@@ -36,7 +36,24 @@ def render(template, values):
     missing = sorted(keys - set(values))
     if missing:
         raise KeyError(f"unfilled placeholders: {missing}")
-    return re.sub(r"{{(\w+)}}", lambda m: str(values[m.group(1)]), template)
+    out = re.sub(r"{{(\w+)}}", lambda m: str(values[m.group(1)]), template)
+    if "{{" in out or "}}" in out:
+        raise ValueError("malformed placeholder left in the rendered text")
+    return out
+
+
+def plural(n, word):
+    return f"{n} {word}{'' if n == 1 else 's'}"
+
+
+def _escape_pipes(x):
+    if isinstance(x, str):
+        return x.replace("|", "\\|")
+    if isinstance(x, dict):
+        return {k: _escape_pipes(v) for k, v in x.items()}
+    if isinstance(x, list):
+        return [_escape_pipes(v) for v in x]
+    return x
 
 
 def pct(x):
@@ -61,7 +78,7 @@ def test_count():
     return int(m.group(1)) if m else "unknown"
 
 
-def positive_table(v, results):
+def _positive_table_raw(v, results):
     """One row per scored positive; the 'why' is the detect.py reason (the validation file
     repeats the bare decision for a miss)."""
     out = ["| Site | Date rule | Accept window | Decision | Break date | NDVI break | BSI break | Sentinel-1 | Detected | Why |", "|---|---|---|---|---|---|---|---|---|---|"]
@@ -73,6 +90,11 @@ def positive_table(v, results):
                    f"{p.get('bsi_break') or ''} | {p.get('s1') or ''} | {'yes' if p['detected'] else 'no'} | {why}"
                    f"{'; fragile across the band' if p.get('fragile') else ''}{'; excluded from the headline' if p.get('excluded_from_headline') else ''} |")
     return "\n".join(out)
+
+
+def positive_table(v, results):
+    """The per-positive table; a "|" inside any interpolated text is escaped so it cannot break a column."""
+    return _positive_table_raw(_escape_pipes(v), _escape_pipes(results))
 
 
 def not_scored_list(v):
@@ -140,6 +162,8 @@ def miss_rows():
         if not l.startswith("|") or l.startswith("|---") or l.startswith("| Site"):
             continue
         cells = [c.strip() for c in l.strip().strip("|").split("|")]
+        if len(cells) != 4:
+            raise ValueError(f"docs/miss_diagnosis.md row has {len(cells)} cells, expected 4: {l[:60]}")
         site = cells[0]
         if "false alarm" in site or "excluded from the headline" in site:
             continue
@@ -176,22 +200,72 @@ def miss_summary():
                          part("cleared before the series began", "where the parcel was cleared before the series began"),
                          part("not visibly cleared", "not visibly cleared at the parcel scale"),
                          part("other", f"other ({other_text})")) if x]
-    visible = n - len(c["not visibly cleared"])
-    return (f"The aerial photographs show clearing at {visible} of the {n} misses; the diagnosis table (docs/miss_diagnosis.md) sorts them as "
+    no_photo = sum(1 for _, reading in miss_rows() if "not confirmable" in reading.lower())
+    visible = n - len(c["not visibly cleared"]) - no_photo
+    photo_note = f" ({plural(no_photo, 'miss')} {'has' if no_photo == 1 else 'have'} no photograph after the event yet)" if no_photo else ""
+    return (f"The aerial photographs show clearing at {visible} of the {n} misses{photo_note}; the diagnosis table (docs/miss_diagnosis.md) sorts them as "
             + ", ".join(parts[:-1]) + (" and " if len(parts) > 1 else "") + parts[-1] + ".")
+
+
+def miss_reason_counts(v, results):
+    """Headline misses grouped by the detect.py reason: one index passed, both passed with
+    windows apart, or neither passed."""
+    out = {"one_index": 0, "both_apart": 0, "neither": 0}
+    for p in v["positives"]:
+        if p.get("detected") or p.get("excluded_from_headline"):
+            continue
+        r = (results.get(p["site_id"]) or {}).get("reason") or ""
+        if r.startswith("one index"):
+            out["one_index"] += 1
+        elif "do not overlap" in r:
+            out["both_apart"] += 1
+        elif r.startswith("neither"):
+            out["neither"] += 1
+    return out
+
+
+def series_manifest_paths(folder):
+    """Series manifests only; the area step's composite manifest is named *__area_manifest.json."""
+    return sorted(p for p in Path(folder).glob("*_manifest.json") if not p.name.endswith("__area_manifest.json"))
+
+
+def loudoun_text(rows, v):
+    scored = {p["site_id"] for p in v["positives"] if not p.get("excluded_from_headline")}
+    loud = sum(1 for r in rows if r["site_id"] in scored and r["role"] == "positive_control" and r["state"] == "VA" and r["county"] == "Loudoun")
+    return f"{loud} of the {len(scored)} scored positive controls are in Loudoun County, Virginia"
+
+
+def chips_text(chips, rows, v):
+    """What the chip sites are, counted from the chip manifest, the site table and validation.json."""
+    sites = {c["site_id"] for c in chips["chips"].values()}
+    role = {r["site_id"]: r for r in rows}
+    n_pos = sum(1 for r in rows if r["role"] == "positive_control")
+    pos = sum(1 for s in sites if role.get(s, {}).get("role") == "positive_control")
+    fa = {n["site_id"] for n in v.get("negatives", []) if n.get("false_alarm")}
+    n_fa = sum(1 for s in sites if s in fa)
+    cal = sum(1 for s in sites if "calibration half" in role.get(s, {}).get("notes", ""))
+    other = len(sites) - pos - n_fa - cal
+    parts = [f"{pos} of the {n_pos} positive controls" + (f" (the other {plural(n_pos - pos, 'control')} {'has' if n_pos - pos == 1 else 'have'} no parcel geometry)" if n_pos > pos else ""),
+             plural(n_fa, "scored false alarm")]
+    if cal:
+        parts.append(f"{cal} calibration-half random {'parcel' if cal == 1 else 'parcels'} that the rule also called cleared")
+    if other:
+        parts.append(plural(other, "other site"))
+    return f"{len(chips['chips'])} chips over {len(sites)} sites: " + ", ".join(parts[:-1]) + " and " + parts[-1]
 
 
 def budget_numbers():
     rows = load_sites()
     roles = {r["site_id"]: r["role"] for r in rows + random_rows(rows)}
-    manifests = [json.loads(p.read_text()) for p in sorted(SERIES.glob("*_manifest.json"))]
+    manifests = [json.loads(p.read_text()) for p in sorted(SERIES.glob("*_manifest.json"))]  # area manifest included for its bytes
+    n_series_manifests = len(series_manifest_paths(SERIES))
     s = budget_report.summarize(manifests, roles)
     extra = budget_report.extra_bytes()
     total = s["bytes_total"] + extra["first_pass_bytes"] + extra["chips_bytes"]
     gb = lambda b: f"{b / 1e9:.2f}"
     return {"total_gb": gb(total), "cap_gb": f"{BUDGET_CEILING_BYTES / 1e9:.0f}", "stopped_gb": gb(s["stopped_runs_bytes"]), "stopped_n": len(s["stopped_runs"]),
             "prior_gb": gb(s["prior_runs_bytes"]), "first_pass_gb": gb(extra["first_pass_bytes"]), "chips_gb": gb(extra["chips_bytes"]),
-            "manifests_n": len(manifests), "machine_wide_n": s["bytes_method_counts"].get("psutil, machine-wide (upper bound)", 0),
+            "manifests_n": n_series_manifests, "machine_wide_n": s["bytes_method_counts"].get("psutil, machine-wide (upper bound)", 0),
             "area_gb": gb(s["area_step_bytes"])}
 
 
@@ -236,6 +310,11 @@ def values():
     val.update(date_error_text(v))
     val["nc_positive_text"] = nc_positive_text(rows, v)
     val["miss_summary"] = miss_summary()
+    val["loudoun_text"] = loudoun_text(rows, v)
+    val["chips_text"] = chips_text(chips, allrows, v)  # random parcels carry the calibration-half note
+    mr = miss_reason_counts(v, results)
+    val["misses_one_index"], val["misses_both_apart"], val["misses_neither"] = mr["one_index"], mr["both_apart"], mr["neither"]
+    val["negatives_withdrawn_sites"] = plural(val["negatives_withdrawn_n"], "withdrawn or denied site")
     val["n_upper_bound"] = sum(1 for p in v["positives"] if p.get("rule") == "upper_bound")
     val["n_upper_bound_word"] = WORDS.get(val["n_upper_bound"], str(val["n_upper_bound"])).capitalize()
     val["meets_detection"] = "no" if not v["confusion"]["meets_detection_target"] else "yes"

@@ -84,3 +84,78 @@ def test_miss_summary_counts_the_diagnosis_readings_for_headline_misses_only(tmp
     text = build_readme.miss_summary()
     # the false alarm and the excluded site are not among the 4 misses
     assert "3 of the 4 misses" in text and "ring contamination" in text
+
+
+def test_render_refuses_a_malformed_placeholder_left_in_the_text():
+    with pytest.raises(ValueError, match="placeholder"):
+        build_readme.render("a {{ x }} b", {"x": 1})
+
+
+def test_miss_rows_rejects_a_row_with_the_wrong_number_of_cells(tmp_path, monkeypatch):
+    f = tmp_path / "miss.md"
+    f.write_text("| Site | Headline | What the chips show | Reading |\n|---|---|---|---|\n| a | x | cleared | one | too many |\n")
+    monkeypatch.setattr(build_readme, "MISS_DIAGNOSIS", f)
+    with pytest.raises(ValueError, match="cells"):
+        build_readme.miss_rows()
+
+
+def test_positive_table_escapes_pipes_in_interpolated_text():
+    v = {"positives": [{"site_id": "a", "rule": "day", "accept_from": "2025-01-01", "accept_to": "2025-04-01", "cleared": "uncertain",
+                        "detected": False, "reason": "uncertain", "fragile": False, "excluded_from_headline": False}]}
+    results = {"a": {"reason": "odd | text"}}
+    assert r"odd \| text" in build_readme.positive_table(v, results)
+
+
+def test_miss_summary_excludes_misses_whose_chips_cannot_confirm_clearing(tmp_path, monkeypatch):
+    f = tmp_path / "miss.md"
+    f.write_text("| Site | Headline | What the chips show | Reading |\n|---|---|---|---|\n"
+                 "| a | uncertain | x | cleared but indices disagreed on timing (not confirmable in NAIP yet) |\n"
+                 "| b | no | x | cleared before the series began |\n"
+                 "| c | no | x | not visibly cleared at the parcel scale |\n"
+                 "| d | uncertain | x | cleared; ring (other: ring contamination) |\n")
+    monkeypatch.setattr(build_readme, "MISS_DIAGNOSIS", f)
+    text = build_readme.miss_summary()
+    assert "2 of the 4 misses" in text and "no photograph after the event" in text
+
+
+def test_miss_reason_counts_group_headline_misses_by_the_detect_reason():
+    v = {"positives": [{"site_id": "a", "detected": False, "excluded_from_headline": False},
+                       {"site_id": "b", "detected": False, "excluded_from_headline": False},
+                       {"site_id": "c", "detected": False, "excluded_from_headline": False},
+                       {"site_id": "d", "detected": True, "excluded_from_headline": False},
+                       {"site_id": "e", "detected": False, "excluded_from_headline": True}]}
+    results = {"a": {"reason": "one index passes, the other does not"}, "b": {"reason": "both indices pass but windows do not overlap"},
+               "c": {"reason": "neither index passes its threshold"}, "d": {"reason": "both indices pass, windows overlap"},
+               "e": {"reason": "one index passes, the other does not"}}
+    assert build_readme.miss_reason_counts(v, results) == {"one_index": 1, "both_apart": 1, "neither": 1}
+
+
+def test_series_manifest_paths_leave_out_area_step_manifests(tmp_path):
+    (tmp_path / "a_manifest.json").write_text("{}")
+    (tmp_path / "b__area_manifest.json").write_text("{}")
+    assert [p.name for p in build_readme.series_manifest_paths(tmp_path)] == ["a_manifest.json"]
+
+
+def test_loudoun_text_counts_scored_positives_in_loudoun():
+    rows = [{"site_id": "a", "role": "positive_control", "state": "VA", "county": "Loudoun"},
+            {"site_id": "b", "role": "positive_control", "state": "VA", "county": "Loudoun"},
+            {"site_id": "c", "role": "positive_control", "state": "NC", "county": "Catawba"},
+            {"site_id": "d", "role": "positive_control", "state": "VA", "county": "Loudoun"}]
+    v = {"positives": [{"site_id": "a", "excluded_from_headline": False}, {"site_id": "b", "excluded_from_headline": False},
+                       {"site_id": "c", "excluded_from_headline": False}, {"site_id": "d", "excluded_from_headline": True}]}
+    assert build_readme.loudoun_text(rows, v) == "2 of the 3 scored positive controls are in Loudoun County, Virginia"
+
+
+def test_chips_text_counts_chip_sites_by_what_they_are():
+    chips = {"chips": {"a_2019": {"site_id": "a"}, "a_2021": {"site_id": "a"}, "b_2019": {"site_id": "b"}, "c_2019": {"site_id": "c"},
+                       "fa_2019": {"site_id": "fa"}, "cal_2019": {"site_id": "cal"}}}
+    rows = [{"site_id": "a", "role": "positive_control", "notes": ""}, {"site_id": "b", "role": "positive_control", "notes": ""},
+            {"site_id": "c", "role": "positive_control", "notes": ""}, {"site_id": "d", "role": "positive_control", "notes": ""},
+            {"site_id": "fa", "role": "random_control", "notes": "evaluation half"}, {"site_id": "cal", "role": "random_control", "notes": "calibration half"}]
+    v = {"negatives": [{"site_id": "fa", "false_alarm": True}]}
+    t = build_readme.chips_text(chips, rows, v)
+    assert "6 chips over 5 sites" in t and "3 of the 4 positive controls" in t and "1 scored false alarm" in t and "1 calibration-half" in t
+
+
+def test_plural_adds_an_s_only_when_needed():
+    assert build_readme.plural(1, "site") == "1 site" and build_readme.plural(2, "site") == "2 sites"

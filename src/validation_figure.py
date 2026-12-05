@@ -89,7 +89,7 @@ def main(argv):
     c = validation["confusion"]
     ax.set_title(f"Validation: positives and negatives against the frozen thresholds\n"
                  f"detected {c['detected']} of {c['positives_scored']} positives ({c['detection_rate']:.0%}, target 80%); "
-                 f"false alarms {c['false_alarms']} of {c['negatives_scored']} negatives ({c['false_alarm_rate']:.0%}, target under 10%)", fontsize=10)
+                 f"false alarms {c['false_alarms']} of {c['negatives_scored']} negatives ({c['false_alarm_rate']:.0%}, target at most 10%)", fontsize=10)
     ax.legend(fontsize=8, loc="lower right", title="headline outcome (memo Section 7)", title_fontsize=8)
     fig.text(0.01, 0.01, "Passing both thresholds is necessary, not sufficient: the rule also needs the two break windows to overlap, "
              "so a point in the upper-right quadrant can still be a miss. Triangles up: positive controls; down: negatives and "

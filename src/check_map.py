@@ -15,6 +15,8 @@ deficiency; a dashed outline marks the control ring, which carries no colour):
   break found, unvalidated announced or watch site called cleared (no sourced date to check)
   no break                 any other site with a series and a "no"
   not scored               no series, or a failed or incomplete run
+  calibration half (not scored)  random parcel whose series set the thresholds; its decision is shown
+                           in the popup but is not a result, whatever it is
 """
 
 import argparse
@@ -55,6 +57,7 @@ COLOURS = {
     "break found, unvalidated": "#0072B2",
     "no break": "#56B4E9",
     "not scored": "#999999",
+    "calibration half (not scored)": "#F0E442",
 }
 ORDER = list(COLOURS)
 
@@ -70,6 +73,8 @@ def category(row, res, validation):
         if hit is not None and hit.get("detected"):
             return "detected"
         return "uncertain" if cleared == "uncertain" else "missed"
+    if role == "random_control" and "calibration half" in str(row.get("notes", "")):
+        return "calibration half (not scored)"  # its series set the thresholds, so its decision is not a result
     if role in ("negative_control", "random_control"):
         return {"yes": "false alarm", "uncertain": "uncertain"}.get(cleared, "no break")
     return {"yes": "break found, unvalidated", "uncertain": "uncertain"}.get(cleared, "no break")
@@ -149,9 +154,9 @@ def build(public=False):
         m.fit_bounds([[min(b[0][0] for b in bounds), min(b[0][1] for b in bounds)], [max(b[1][0] for b in bounds), max(b[1][1] for b in bounds)]])
     legend = "".join(f'<div><span style="display:inline-block;width:14px;height:14px;background:{COLOURS[c]};margin-right:6px;vertical-align:middle"></span>{c} ({counts[c]})</div>' for c in ORDER)
     note = ("Polygons only where the parcel layer's terms allow redistribution (NC OneMap, Loudoun County VA, York County SC); "
-            "elsewhere a marker at the parcel centroid. Random parcels include the calibration half, which was not scored." if public
+            "elsewhere a marker at the parcel centroid. Calibration-half random parcels have their own colour: their decisions are not results." if public
             else "Check map, not for redistribution: includes parcels from layers whose terms do not allow it. "
-                 "Random parcels include the calibration half, which was not scored.")
+                 "Calibration-half random parcels have their own colour: their decisions are not results.")
     m.get_root().html.add_child(folium.Element(
         f'<div style="position:fixed;bottom:30px;left:10px;z-index:9999;background:white;padding:10px 12px;border:1px solid #888;font:13px sans-serif">'
         f'<b>Data-center sites and controls, 2026-12-04</b><br>filled polygon = analysis parcel; dashed = control ring (100 to 500 m)<br>{legend}'

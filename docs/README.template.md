@@ -37,12 +37,12 @@ Scored on {{scored_at}}. Headline rates are on the pre-registered rule; nothing 
 |---|---|---|---|
 | Detection rate on positive controls | {{detected}} of {{positives_scored}} ({{detection_pct}} percent) | at least 80 percent | {{meets_detection}} |
 | False-alarm rate on negatives | {{false_alarms}} of {{negatives_scored}} ({{false_alarm_pct}} percent), {{negatives_uncertain}} uncertain | at most 10 percent | {{meets_false_alarm}} |
-| Date error, day-precision detections (n = {{date_error_n}}, indicative) | median {{date_error_median}} days; {{date_error_within_pct}} percent within 92 days | median at most 45 days; 80 percent within 92 days | {{date_error_met}} |
+| Date error, day-precision controls with a break date (n = {{date_error_n}}, indicative) | median {{date_error_median}} days; {{date_error_within_pct}} percent within 92 days | median at most 45 days; 80 percent within 92 days | {{date_error_met}} |
 | Cleared area | not scored | within 25 percent for two thirds | not scored |
 
 ![Validation figure](outputs/figures/validation.png)
 
-The negatives are {{negatives_withdrawn_n}} withdrawn or denied site and {{negatives_random_n}} random parcels from the evaluation half; the {{calibration_excluded}} calibration parcels were excluded. The false alarms are {{false_alarm_sites}}.
+The negatives are {{negatives_withdrawn_sites}} and {{negatives_random_n}} random parcels from the evaluation half; the {{calibration_excluded}} calibration parcels were excluded. The false alarms are {{false_alarm_sites}}.
 
 Per positive control:
 
@@ -56,7 +56,7 @@ A post-hoc diagnostic, which is not a result and changed no rule: relaxing the o
 
 ## What the misses look like in aerial photographs (Step 5, post-hoc)
 
-For every positive control and every false alarm, NAIP photographs from the years that bracket the event were cut to the parcel ({{chips_n}} chips over {{chips_sites_n}} sites in `outputs/chips/`, credit USDA FSA NAIP, public domain). This is diagnosis after the fact, not a new rule.
+NAIP photographs from the years that bracket the event were cut to the parcel for {{chips_text}} (`outputs/chips/`, credit USDA FSA NAIP, public domain). This is diagnosis after the fact, not a new rule.
 
 {{miss_table}}
 
@@ -76,7 +76,7 @@ Per-site figures with the two series, the fitted windows and the sourced date ar
 ## Limits
 
 - **Sample size.** {{positives_scored}} scored positives and {{date_error_sample}}; the rates have wide uncertainty.
-- **Controls are not North Carolina.** Most dated controls are in Loudoun County, Virginia, where data-center pads sit next to other data-center pads; the ring-contamination misses come from there. {{nc_positive_text}}
+- **Controls are not North Carolina.** {{loudoun_text}}, where data-center pads sit next to other data-center pads; the ring-contamination misses come from there. {{nc_positive_text}}
 - **Upper-bound dates.** {{n_upper_bound_word}} controls have only a "construction under way by" date, and the series start too late to see their clearing.
 - **Streamed-read budget.** {{total_gb}} GB were read against a {{cap_gb}} GB cap ({{stopped_gb}} GB in {{stopped_n}} runs that failed or stopped, {{prior_gb}} GB in earlier attempts, {{first_pass_gb}} GB in a first pass replaced by the one-tile rule, {{chips_gb}} GB in NAIP chips); {{machine_wide_n}} of {{manifests_n}} series manifests measured bytes machine-wide and are upper bounds. The cleared-area step was dropped because its pixel thresholds could not be calibrated within the cap; an area from an uncalibrated threshold is not reported.
 - **Sentinel-1** was read only for the controls and used as a flag (agree/disagree), never in the decision.
@@ -85,7 +85,7 @@ Per-site figures with the two series, the fitted windows and the sourced date ar
 
 Rules worth testing, each of which must be tested on new held-out sites and not on these, because these sites have now been looked at:
 
-1. **A single-index rule or an "either index" rule.** Five misses had one clean break; requiring both to agree in time cost more than it saved.
+1. **A single-index rule or an "either index" rule.** {{misses_one_index}} misses had one index pass its threshold and {{misses_both_apart}} had both pass with fitted windows that did not overlap; requiring both to agree in time cost more than it saved.
 2. **A longer overlap window**, or testing the break dates instead of the fitted windows (the 92-day diagnostic above is the candidate).
 3. **A ring that excludes land under construction**, using the land-cover map's "built" class per year rather than once, so a neighbouring pad cannot drag the baseline.
 4. **Series that start earlier** for upper-bound controls, so that clearing before the record date is inside the window.

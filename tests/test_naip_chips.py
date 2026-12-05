@@ -108,3 +108,15 @@ def test_chip_entry_is_marked_incomplete_when_a_tile_failed_or_the_budget_stoppe
     assert naip_chips.chip_status({"tiles_offered": 2, "tiles_read": 2, "errors": [], "stopped": False}) == "ok"
     assert naip_chips.chip_status({"tiles_offered": 2, "tiles_read": 1, "errors": ["x"], "stopped": False}).startswith("incomplete")
     assert naip_chips.chip_status({"tiles_offered": 3, "tiles_read": 1, "errors": [], "stopped": True}).startswith("incomplete")
+
+
+def test_a_failure_after_the_read_is_a_chip_read_error_that_still_carries_the_bytes(geo):
+    _site, square = geo
+
+    @contextmanager
+    def opener(it):
+        yield FakeSrc()
+
+    with pytest.raises(naip_chips.ChipReadError) as e:
+        naip_chips.read_chip([Item(0)], square, "not a geometry", "EPSG:26917", over_budget=lambda: False, opener=opener)
+    assert e.value.rec is not None and "SECRETSIGNATURE" not in str(e.value)
