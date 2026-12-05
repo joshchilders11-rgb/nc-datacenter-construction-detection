@@ -340,6 +340,13 @@ def finish(text, names):
     return out
 
 
+def one_line(v):
+    """One sentence for the portfolio landing page, from the same numbers as the README."""
+    return (f"A rule fixed before any image was read found the clearing at {v['detected']} of {v['positives_scored']} sites with a "
+            f"construction date on the public record, against a target of 80 percent, with {v['false_alarms']} false alarms on "
+            f"{v['negatives_scored']} undeveloped parcels.")
+
+
 def build():
     import labels
     body = render(TEMPLATE.read_text(), values())
@@ -349,7 +356,11 @@ def build():
 def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--one-line", action="store_true", help="print the one-sentence result and stop")
     a = ap.parse_args(argv)
+    if a.one_line:
+        print(one_line(values()))
+        return 0
     text = build()
     if a.check:
         current = README.read_text() if README.exists() else ""

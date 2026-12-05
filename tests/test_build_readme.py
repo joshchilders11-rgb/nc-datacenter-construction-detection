@@ -192,3 +192,9 @@ def test_finish_refuses_british_spelling_in_public_text():
     names = labels.Labels([], {})
     with pytest.raises(ValueError):
         build_readme.finish("coloured by result", names)
+
+
+def test_one_line_result_is_one_sentence_with_numbers_from_the_confusion_table():
+    s = build_readme.one_line({"detected": 3, "positives_scored": 11, "false_alarms": 2, "negatives_scored": 30})
+    assert "3 of 11" in s and "2 false alarms on 30" in s
+    assert s.count(". ") == 0 and s.endswith(".")
