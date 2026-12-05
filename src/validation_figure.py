@@ -17,17 +17,23 @@ import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "style"))
+import palette  # noqa: E402  (fonts and colors: edit style/portfolio.mplstyle or style/palette.py)
 from detect_core import site_results  # noqa: E402
 from run_series import load_sites, random_rows  # noqa: E402
+import labels  # noqa: E402
+
+palette.use()
 
 PROJECT = Path(__file__).resolve().parents[1]
 RESULTS = PROJECT / "outputs" / "results"
 OUT = PROJECT / "outputs" / "figures" / "validation.png"
 THRESHOLDS = PROJECT / "data" / "thresholds.json"
 
-STYLE = {  # outcome -> (colour, marker)
-    "detected": ("#009E73", "^"), "missed": ("#D55E00", "^"), "uncertain positive": ("#E69F00", "^"),
-    "false alarm": ("#CC79A7", "v"), "uncertain negative": ("#E69F00", "v"), "correct no": ("#56B4E9", "v"),
+O = palette.OUTCOME
+STYLE = {  # outcome -> (color, marker)
+    "detected": (O["detected"], "^"), "missed": (O["missed"], "^"), "uncertain positive": (O["uncertain"], "^"),
+    "false alarm": (O["false alarm"], "v"), "uncertain negative": (O["uncertain"], "v"), "correct no": (O["correct no"], "v"),
 }
 
 
@@ -67,37 +73,43 @@ def main(argv):
     op = th["thresholds"][str(th["operating_percentile"])]
     t_ndvi, t_bsi = float(op["ndvi_drop"]), float(op["bsi_rise"])
     pts = points(rows, results, validation)
+    names = labels.for_site_table()
     fig, ax = plt.subplots(figsize=(9, 7))
     for outcome, (colour, marker) in STYLE.items():
         g = [p for p in pts if p["outcome"] == outcome]
         if not g:
             continue
         ax.scatter([p["ndvi_drop"] for p in g], [p["bsi_rise"] for p in g], marker=marker, s=70, c=colour,
-                   edgecolors="black", linewidths=0.6, label=f"{outcome} ({len(g)})", zorder=5)
-    for p in pts:
-        if p["group"] == "positive" or p["outcome"] == "false alarm":
-            ax.annotate(p["site_id"].replace("_", " "), (p["ndvi_drop"], p["bsi_rise"]), fontsize=6, xytext=(4, 3), textcoords="offset points")
-    ax.axvline(t_ndvi, color="#009E73", lw=1, ls="--")
-    ax.axhline(t_bsi, color="#D55E00", lw=1, ls="--")
-    ax.axvspan(t_ndvi, ax.get_xlim()[1] if ax.get_xlim()[1] > t_ndvi else t_ndvi + 0.1, ymin=0, ymax=1, color="#eeeeee", zorder=0)
-    ax.text(t_ndvi, ax.get_ylim()[1], f" NDVI drop threshold {t_ndvi:.4f}", fontsize=7, va="top", color="#009E73")
-    ax.text(ax.get_xlim()[0], t_bsi, f" BSI rise threshold {t_bsi:.4f}", fontsize=7, va="bottom", color="#D55E00")
-    ax.axhline(0, color="#999999", lw=0.5)
-    ax.axvline(0, color="#999999", lw=0.5)
+                   edgecolors=palette.INK, linewidths=0.6, label=f"{outcome} ({len(g)})", zorder=5)
+    placed = []  # direct labels for the positive controls only; a label that would sit on another goes to the left
+    for p in sorted((p for p in pts if p["group"] == "positive"), key=lambda p: -p["bsi_rise"]):
+        x, y = p["ndvi_drop"], p["bsi_rise"]
+        left = any(abs(y - py) < 0.02 and 0 <= x - px < 0.2 or abs(y - py) < 0.02 and 0 <= px - x < 0.2 and not pl for px, py, pl in placed)
+        placed.append((x, y, left))
+        ax.annotate(names.short(p["site_id"]), (x, y), fontsize=6.5, color=palette.MUTED, xytext=(-6, 3) if left else (5, 3),
+                    textcoords="offset points", ha="right" if left else "left")
+    ax.axvline(t_ndvi, color=palette.SERIES["ndvi"], lw=1, ls="--")
+    ax.axhline(t_bsi, color=palette.SERIES["bsi"], lw=1, ls="--")
+    ax.axvspan(t_ndvi, ax.get_xlim()[1] if ax.get_xlim()[1] > t_ndvi else t_ndvi + 0.1, ymin=0, ymax=1, color=palette.LAND, zorder=0)
+    ax.text(t_ndvi, ax.get_ylim()[1], f" NDVI drop threshold {t_ndvi:.4f}", fontsize=8, va="top", color=palette.MUTED)
+    ax.text(ax.get_xlim()[0], t_bsi, f" BSI rise threshold {t_bsi:.4f}", fontsize=8, va="bottom", color=palette.MUTED)
+    ax.axhline(0, color=palette.ZERO, lw=0.5)
+    ax.axvline(0, color=palette.ZERO, lw=0.5)
     ax.set_xlabel("Largest NDVI step, site minus ring (drop shown positive)")
     ax.set_ylabel("Largest bare-soil index step, site minus ring (rise positive)")
     c = validation["confusion"]
-    ax.set_title(f"Validation: positives and negatives against the frozen thresholds\n"
-                 f"detected {c['detected']} of {c['positives_scored']} positives ({c['detection_rate']:.0%}, target 80%); "
-                 f"false alarms {c['false_alarms']} of {c['negatives_scored']} negatives ({c['false_alarm_rate']:.0%}, target at most 10%)", fontsize=10)
-    ax.legend(fontsize=8, loc="lower right", title="headline outcome (memo Section 7)", title_fontsize=8)
+    ax.set_title(f"The rule found {c['detected']} of {c['positives_scored']} known construction sites", pad=26)
+    ax.text(0, 1.02, f"Detected {c['detected']} of {c['positives_scored']} ({c['detection_rate']:.0%}; target 80%). "
+            f"False alarms: {c['false_alarms']} of {c['negatives_scored']} undeveloped parcels ({c['false_alarm_rate']:.0%}; target at most 10%).",
+            transform=ax.transAxes, fontsize=9.5, color=palette.MUTED)
+    ax.legend(loc="lower right", title="Outcome", frameon=True, facecolor=palette.SURFACE, edgecolor=palette.GRID)
     fig.text(0.01, 0.01, "Passing both thresholds is necessary, not sufficient: the rule also needs the two break windows to overlap, "
              "so a point in the upper-right quadrant can still be a miss. Triangles up: positive controls; down: negatives and "
              "evaluation-half random parcels. Calibration-half parcels left out. Contains modified Copernicus Sentinel data 2016 to 2026.",
-             fontsize=7, color="#444444", wrap=True)
+             fontsize=7.5, color=palette.MUTED, wrap=True)
     fig.tight_layout(rect=(0, 0.05, 1, 1))
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(OUT, dpi=150)
+    fig.savefig(OUT)
     plt.close(fig)
     print(f"wrote {OUT}: {len(pts)} points; outcomes {dict((o, sum(1 for p in pts if p['outcome'] == o)) for o in STYLE)}")
     return 0

@@ -54,3 +54,9 @@ def test_region_views_group_site_bounds_by_state_with_nc_first():
 def test_region_buttons_call_fit_bounds_on_the_map_for_each_state():
     html = check_map.region_buttons("map_x", {"NC": [[35.0, -80.0], [36.1, -77.9]], "VA": [[39.0, -77.6], [39.1, -77.5]]})
     assert html.count("map_x.fitBounds(") == 2 and ">NC<" in html and ">VA<" in html
+
+
+def test_popup_leads_with_the_readable_name_when_one_is_given_and_escapes_it():
+    out = check_map.popup_html({**ROW, "site_id": "a_b"}, None, "not scored", title="Site <A> (Wake County)")
+    assert out.startswith("<b>Site &lt;A&gt; (Wake County)</b>")
+    assert "site code a_b" in out

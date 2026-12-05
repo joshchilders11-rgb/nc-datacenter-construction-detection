@@ -22,17 +22,22 @@ import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "style"))
+import palette  # noqa: E402  (fonts and colors: edit style/portfolio.mplstyle or style/palette.py)
 import validate  # noqa: E402
 from run_series import load_sites, random_rows  # noqa: E402
 from series_core import event_period  # noqa: E402
+import labels  # noqa: E402
+
+palette.use()
 
 PROJECT = Path(__file__).resolve().parents[1]
 SERIES = PROJECT / "outputs" / "series"
 RESULTS = PROJECT / "outputs" / "results"
 FIGURES = PROJECT / "outputs" / "figures" / "series"
 
-# Okabe-Ito, readable with colour-vision deficiency
-C_NDVI, C_BSI, C_VH, C_EVENT, C_BREAK = "#009E73", "#D55E00", "#0072B2", "#CC79A7", "#000000"
+C_NDVI, C_BSI, C_VH, C_EVENT, C_BREAK = (palette.SERIES[k] for k in ("ndvi", "bsi", "vh", "event", "break"))
+DECISION = {"yes": "clearing detected", "no": "not detected", "uncertain": "uncertain"}
 NOTICE = "Contains modified Copernicus Sentinel data 2016 to 2026"
 
 
@@ -40,7 +45,7 @@ def _d(s):
     return dt.date.fromisoformat(s) if s else None
 
 
-def plot_site(row, res, out):
+def plot_site(row, res, out, names=None):
     sid = row["site_id"]
     s2 = pd.read_csv(SERIES / f"{sid}_s2.csv", parse_dates=["date"])
     s2 = s2[s2["kept"] == True]  # noqa: E712
@@ -65,7 +70,7 @@ def plot_site(row, res, out):
             accept = None
     for ax, (col, label, colour, key) in zip(axes[:2], panels):
         ax.plot(s2["date"], s2[col], color=colour, lw=1, marker="o", ms=2.5, label=label)
-        ax.axhline(0, color="#999999", lw=0.6)
+        ax.axhline(0, color=palette.ZERO, lw=0.6)
         win = res.get(f"{key}_window")
         brk = res.get(f"{key}_break")
         if win:
@@ -77,7 +82,7 @@ def plot_site(row, res, out):
     if s1 is not None:
         ax = axes[2]
         ax.plot(s1["date"], s1["diff_vh"], color=C_VH, lw=1, marker="o", ms=2.5, label="Sentinel-1 VH (dB), site minus ring")
-        ax.axhline(0, color="#999999", lw=0.6)
+        ax.axhline(0, color=palette.ZERO, lw=0.6)
         vw = (res.get("s1") or {}).get("vh_window")
         if vw:
             ax.axvspan(_d(vw[0]), _d(vw[1]), color=C_VH, alpha=0.18, lw=0, label="fitted VH break window")
@@ -85,7 +90,7 @@ def plot_site(row, res, out):
         ax.tick_params(labelsize=8)
     for ax in axes:
         if accept:
-            ax.axvspan(accept[0], accept[1], color="#bbbbbb", alpha=0.25, lw=0, label="accept window (memo Section 7)")
+            ax.axvspan(accept[0], accept[1], color=palette.BAND, alpha=0.35, lw=0, label="accept window, set before scoring")
         if ev:
             ax.axvline(ev[0], color=C_EVENT, lw=1.4, label="sourced event date")
             if ev[1] != ev[0]:
@@ -100,14 +105,16 @@ def plot_site(row, res, out):
             if l not in labels:
                 handles.append(h)
                 labels.append(l)
-    fig.legend(handles, labels, loc="lower center", ncol=3, fontsize=8, frameon=False, bbox_to_anchor=(0.5, -0.01))
+    fig.legend(handles, labels, loc="lower center", ncol=3, fontsize=8, bbox_to_anchor=(0.5, -0.01))
     th = res.get("thresholds_used") or {}
     frag = "; fragile across the threshold band" if res.get("fragile") else ""
-    fig.suptitle(f"{sid} ({row['role'].replace('_', ' ')}, {row['county']} County, {row['state']}): {res.get('cleared')}, {res.get('reason')}{frag}\n"
-                 f"steps NDVI {res.get('ndvi_step'):+.3f} (threshold drop {th.get('ndvi_drop', 0):.3f}), BSI {res.get('bsi_step'):+.3f} (threshold rise {th.get('bsi_rise', 0):.3f}); "
-                 f"{res.get('kept_days')} kept days, plan {res.get('plan')}; Sentinel-1 {res.get('s1', {}).get('agreement')}\n{NOTICE}",
-                 fontsize=9)
-    fig.tight_layout(rect=(0, 0.07, 1, 0.92))
+    names = names or labels.for_site_table()
+    fig.suptitle(f"{names.full(sid)}: {DECISION.get(res.get('cleared'), res.get('cleared'))}", x=0.02, ha="left", y=0.985, fontsize=12)
+    fig.text(0.02, 0.945, f"{row['role'].replace('_', ' ').capitalize()}. Rule outcome: {res.get('reason')}{frag}.\n"
+                 f"Steps: NDVI {res.get('ndvi_step'):+.3f} (threshold drop {th.get('ndvi_drop', 0):.3f}), BSI {res.get('bsi_step'):+.3f} (threshold rise {th.get('bsi_rise', 0):.3f}); "
+                 f"{res.get('kept_days')} clear days kept, plan {res.get('plan')}; Sentinel-1 {res.get('s1', {}).get('agreement')}. {NOTICE}.",
+                 fontsize=8, color=palette.MUTED, va="top")
+    fig.tight_layout(rect=(0, 0.07, 1, 0.935))
     out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, dpi=110)
     plt.close(fig)
@@ -120,6 +127,7 @@ def main(argv):
     rows = load_sites()
     rows = rows + random_rows(rows)
     n = 0
+    names = labels.for_site_table()
     for row in rows:
         sid = row["site_id"]
         if a.site and sid not in a.site:
@@ -131,7 +139,7 @@ def main(argv):
         if res.get("status") != "ok":
             continue
         out = (FIGURES / "random" / f"{sid}.png") if row["role"] == "random_control" else (FIGURES / f"{sid}.png")
-        plot_site(row, res, out)
+        plot_site(row, res, out, names)
         n += 1
     print(f"wrote {n} figures under {FIGURES}")
     return 0

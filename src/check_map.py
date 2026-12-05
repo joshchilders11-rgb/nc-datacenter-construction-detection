@@ -30,7 +30,10 @@ import geopandas as gpd
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "style"))
+import palette  # noqa: E402  (colors: edit style/palette.py)
 from run_series import load_all_parcels, load_sites, random_rows, site_geometry  # noqa: E402
+import labels  # noqa: E402
 import validate  # noqa: E402
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -99,22 +102,14 @@ def region_views(bounds_by_site):
 
 def region_buttons(map_name, views):
     """A fixed box of buttons, one per state, each fitting the map to that state's sites."""
-    btns = "".join(f'<button style="margin:2px;font:12px sans-serif" onclick="{map_name}.fitBounds({json.dumps(b)})">{html.escape(st)}</button>'
+    btns = "".join(f'<button style="margin:2px;font:12px Helvetica Neue,Helvetica,Arial,sans-serif" onclick="{map_name}.fitBounds({json.dumps(b)})">{html.escape(st)}</button>'
                    for st, b in views.items())
-    return (f'<div style="position:fixed;top:10px;left:50px;z-index:9999;background:white;padding:6px 8px;border:1px solid #888;font:12px sans-serif">'
+    return (f'<div style="position:fixed;top:10px;left:50px;z-index:9999;background:white;padding:6px 8px;border:1px solid {palette.RULE};font:12px Helvetica Neue,Helvetica,Arial,sans-serif">'
             f'zoom to: {btns}</div>')
 
 
-COLOURS = {
-    "detected": "#009E73",
-    "missed": "#D55E00",
-    "false alarm": "#CC79A7",
-    "uncertain": "#E69F00",
-    "break found, unvalidated": "#0072B2",
-    "no break": "#56B4E9",
-    "not scored": "#999999",
-    "calibration half (not scored)": "#F0E442",
-}
+COLOURS = {k: palette.OUTCOME[k] for k in ("detected", "missed", "false alarm", "uncertain", "break found, unvalidated", "no break",
+                                         "not scored", "calibration half (not scored)")}
 ORDER = list(COLOURS)
 
 
@@ -136,7 +131,7 @@ def category(row, res, validation):
     return {"yes": "break found, unvalidated", "uncertain": "uncertain"}.get(cleared, "no break")
 
 
-def popup_html(row, res, cat, public=False):
+def popup_html(row, res, cat, public=False, title=None):
     """Popup text; every interpolated value is HTML-escaped. In public mode a failed or
     incomplete run is shown as a fixed label, never as the backend's error text."""
     def e(x):
@@ -144,7 +139,8 @@ def popup_html(row, res, cat, public=False):
 
     def f(x, nd=3):
         return "" if x is None else (f"{x:.{nd}f}" if isinstance(x, float) else e(x))
-    lines = [f"<b>{e(row['site_id'])}</b>", e(row.get('name', '')),
+    head = [f"<b>{e(title)}</b>", f"site code {e(row['site_id'])}"] if title else [f"<b>{e(row['site_id'])}</b>"]
+    lines = head + [e(row.get('name', '')),
              f"{e(row['role'].replace('_', ' '))}, {e(row['county'])} County, {e(row['state'])}", f"<b>{e(cat)}</b>"]
     if row["role"] == "random_control":
         lines.append(e(row.get("notes", "")))  # names the control site and the calibration or evaluation half
@@ -168,6 +164,7 @@ def popup_html(row, res, cat, public=False):
 
 def build(public=False):
     rows = load_sites()
+    names = labels.Labels(rows)
     rows = rows + random_rows(rows)
     parcels = load_all_parcels(rows)
     validation = json.loads((RESULTS / "validation.json").read_text()) if (RESULTS / "validation.json").exists() else {}
@@ -190,23 +187,23 @@ def build(public=False):
         epsg, site, poly, ring = site_geometry(row, parcels)
         g = gpd.GeoSeries([poly, ring], crs=epsg).to_crs(4326)
         colour = COLOURS[cat]
-        popup = folium.Popup(popup_html(row, res, cat, public=public), max_width=420)
+        popup = folium.Popup(popup_html(row, res, cat, public=public, title=names.full(sid)), max_width=420)
         if public and not publishable(row):
             # the layer's terms do not allow the polygon to be redistributed: a marker at the centroid,
             # whose location is already public through the site table's address or parcel number
             left_out.append(sid)
             c = g.iloc[0].centroid
             folium.CircleMarker([c.y, c.x], radius=9, color=colour, fill=True, fill_color=colour, fill_opacity=0.7,
-                                tooltip=f"{html.escape(sid)}: {cat} (polygon not redistributable)", popup=popup).add_to(groups[cat])
+                                tooltip=f"{html.escape(names.short(sid))}: {cat} (polygon not redistributable)", popup=popup).add_to(groups[cat])
             bounds[sid] = (row["state"], [[c.y - 0.005, c.x - 0.005], [c.y + 0.005, c.x + 0.005]])
             continue
         c = g.iloc[0].centroid  # a marker under the polygon so the site is visible at statewide zoom
         folium.CircleMarker([c.y, c.x], radius=9, color=colour, weight=1, fill=True, fill_color=colour, fill_opacity=0.6,
-                            tooltip=f"{html.escape(sid)}: {cat}").add_to(groups[cat])
+                            tooltip=f"{html.escape(names.short(sid))}: {cat}").add_to(groups[cat])
         folium.GeoJson(g.iloc[1].__geo_interface__, style_function=lambda _f, c=colour: {"color": c, "weight": 1, "dashArray": "4 4", "fill": False},
-                       tooltip=f"{html.escape(sid)}: control ring").add_to(groups[cat])
+                       tooltip=f"{html.escape(names.short(sid))}: control ring").add_to(groups[cat])
         folium.GeoJson(g.iloc[0].__geo_interface__, style_function=lambda _f, c=colour: {"color": c, "weight": 2, "fillColor": c, "fillOpacity": 0.45},
-                       tooltip=f"{html.escape(sid)}: {cat}", popup=popup).add_to(groups[cat])
+                       tooltip=f"{html.escape(names.short(sid))}: {cat}", popup=popup).add_to(groups[cat])
         b = g.iloc[1].bounds
         bounds[sid] = (row["state"], [[b[1], b[0]], [b[3], b[2]]])
     for c in ORDER:
@@ -218,13 +215,13 @@ def build(public=False):
         m.get_root().html.add_child(folium.Element(region_buttons(m.get_name(), views)))
     legend = "".join(f'<div><span style="display:inline-block;width:14px;height:14px;background:{COLOURS[c]};margin-right:6px;vertical-align:middle"></span>{c} ({counts[c]})</div>' for c in ORDER)
     note = ("Polygons only where the parcel layer's terms allow redistribution (NC OneMap, Loudoun County VA, York County SC); "
-            "elsewhere a marker at the parcel centroid. Calibration-half random parcels have their own colour: their decisions are not results." if public
+            "elsewhere a marker at the parcel centroid. Calibration-half random parcels have their own color: their decisions are not results." if public
             else "Check map, not for redistribution: includes parcels from layers whose terms do not allow it. "
-                 "Calibration-half random parcels have their own colour: their decisions are not results.")
+                 "Calibration-half random parcels have their own color: their decisions are not results.")
     m.get_root().html.add_child(folium.Element(
-        f'<div style="position:fixed;bottom:30px;left:10px;z-index:9999;background:white;padding:10px 12px;border:1px solid #888;font:13px sans-serif">'
+        f'<div style="position:fixed;bottom:30px;left:10px;z-index:9999;background:white;padding:10px 12px;border:1px solid {palette.RULE};font:13px Helvetica Neue,Helvetica,Arial,sans-serif">'
         f'<b>Data-center sites and controls, 2026-12-04</b><br>filled polygon = analysis parcel; dashed = control ring (100 to 500 m)<br>{legend}'
-        f'<div style="margin-top:6px;max-width:360px;color:#444">{note} {basemap["note"]}</div></div>'))
+        f'<div style="margin-top:6px;max-width:360px;color:{palette.MUTED}">{note} {basemap["note"]}</div></div>'))
     out = OUT_PUBLIC if public else OUT_ALL
     m.save(str(out))
     print(f"wrote {out}; basemap {[l['name'] for l in basemap['layers']]}; views {list(views)}; counts {counts}; left out {left_out}")

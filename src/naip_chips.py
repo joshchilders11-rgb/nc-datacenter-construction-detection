@@ -40,6 +40,10 @@ from rasterio.windows import from_bounds  # noqa: E402
 from shapely.geometry import box  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "style"))
+import palette  # noqa: E402  (fonts and colors: edit style/portfolio.mplstyle or style/palette.py)
+
+palette.use()
 import imagery  # noqa: E402
 import validate  # noqa: E402
 from run_series import (BUDGET_STOP_BYTES, CHIPS_MANIFEST, budget_total, bytes_record, load_all_parcels,  # noqa: E402
@@ -190,8 +194,8 @@ def draw_chip(rgb, bounds, outline, title, credit, out):
     geoms = getattr(outline, "geoms", [outline])
     for g in geoms:
         x, y = g.exterior.xy
-        ax.plot(x, y, color="black", lw=2.6)
-        ax.plot(x, y, color="#FFD700", lw=1.4)
+        ax.plot(x, y, color=palette.CHIP_OUTLINE_EDGE, lw=2.6)
+        ax.plot(x, y, color=palette.CHIP_OUTLINE, lw=1.4)
     side = bounds[2] - bounds[0]
     x0 = bounds[0] + 0.05 * side
     y0 = bounds[1] + 0.05 * side
@@ -203,7 +207,7 @@ def draw_chip(rgb, bounds, outline, title, credit, out):
     ax.set_ylim(bounds[1], bounds[3])
     ax.set_axis_off()
     ax.set_title(title, fontsize=9)
-    fig.text(0.5, 0.01, credit, ha="center", fontsize=7, color="#333333")
+    fig.text(0.5, 0.01, credit, ha="center", fontsize=7, color=palette.MUTED)
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     out.parent.mkdir(parents=True, exist_ok=True)
     buf = io.BytesIO()
