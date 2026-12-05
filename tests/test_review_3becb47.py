@@ -12,8 +12,10 @@ import validate
 from s2_harmonize import HarmonizationError, offsets_from_product_metadata, require_band_offsets
 
 
-def test_budget_stop_sits_under_the_40_gb_decision_with_room_for_one_site():
-    assert run_series.BUDGET_STOP_BYTES <= 46e9 - 0.5e9  # cap 46 GB from 20:35 on 2026-12-04 (memo Section 10, item 18)
+def test_budget_stop_sits_under_the_approved_cap_with_room_for_the_unchecked_burst():
+    assert run_series.BUDGET_CEILING_BYTES <= 46e9  # Josh: 40 GB, raised to 46 GB at 20:35 on 2026-12-04 (memo Section 10, item 18)
+    assert run_series.BUDGET_CEILING_BYTES - run_series.BUDGET_STOP_BYTES >= run_series.MAX_UNCHECKED_BURST_BYTES
+
     assert run_series.budget_reached(run_series.BUDGET_STOP_BYTES)  # >= not >
 
 
