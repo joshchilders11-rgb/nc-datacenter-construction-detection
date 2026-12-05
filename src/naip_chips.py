@@ -23,6 +23,7 @@ are interpretation aids for the post-hoc diagnosis in the README, not a rule.
 
 import argparse
 import datetime as dt
+import io
 import json
 import sys
 from pathlib import Path
@@ -32,6 +33,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
+from PIL import Image  # noqa: E402
 import rasterio  # noqa: E402
 from rasterio.enums import Resampling  # noqa: E402
 from rasterio.windows import from_bounds  # noqa: E402
@@ -41,7 +43,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import imagery  # noqa: E402
 import validate  # noqa: E402
 from run_series import (BUDGET_STOP_BYTES, CHIPS_MANIFEST, budget_total, bytes_record, load_all_parcels,  # noqa: E402
-                        load_sites, random_rows, site_geometry)
+                        load_sites, random_rows, redact, site_geometry)
 
 PROJECT = Path(__file__).resolve().parents[1]
 RESULTS = PROJECT / "outputs" / "results"
@@ -97,44 +99,76 @@ def chip_square(site_utm, epsg):
     return gpd.GeoSeries([box(cx - side / 2, cy - side / 2, cx + side / 2, cy + side / 2)], crs=epsg)
 
 
-def read_chip(items, square, site_utm, epsg):
-    """RGB mosaic (PX x PX x 3) of every same-date tile under the chip square, the square's
-    bounds in the first tile's CRS, the site outline in that CRS, and the bytes record.
+MAX_TILES = 9  # a chip square is under 3 km on a side; more same-year tiles than this is a search error
+
+
+class ChipReadError(RuntimeError):
+    """No tile of a chip could be read; carries the bytes record of the attempt."""
+
+    def __init__(self, msg, rec):
+        super().__init__(msg)
+        self.rec = rec
+
+
+def read_chip(items, square, site_utm, epsg, over_budget=None, opener=None):
+    """RGB mosaic (PX x PX x 3) of every same-year tile under the chip square, the square's
+    bounds in the first tile's CRS, the site outline in that CRS, the bytes record, and an
+    info dict (tiles_offered, tiles_read, errors, stopped).
     Each tile is a plain windowed read at the chip's resolution (so GDAL uses the overviews);
-    a boundless read would go through a VRT and pull full-resolution blocks."""
+    a boundless read would go through a VRT and pull full-resolution blocks. A tile that fails
+    is recorded with its error redacted and the mosaic goes on; the loop checks the streamed-read
+    budget before every tile after the first and reads at most MAX_TILES tiles. Bytes are
+    measured whether or not the read succeeds."""
+    if over_budget is None:
+        over_budget = lambda: budget_total() >= BUDGET_STOP_BYTES  # noqa: E731
+    if opener is None:
+        opener = lambda it: rasterio.open(it.assets["image"].href)  # noqa: E731
     signed = imagery.fresh_sign(items)
     canvas = np.zeros((PX, PX, 3), np.uint8)
-    crs0 = None
+    crs0 = sq = res = None
+    info = {"tiles_offered": len(items), "tiles_read": 0, "errors": [], "stopped": False}
     p0, m0 = imagery.process_received_bytes(), imagery.received_bytes()
-    with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR", GDAL_HTTP_MERGE_CONSECUTIVE_RANGES="YES"):
-        for it in signed:
-            with rasterio.open(it.assets["image"].href) as src:
-                if crs0 is None:
-                    crs0 = src.crs
-                    sq = square.to_crs(crs0).total_bounds
-                    res = (sq[2] - sq[0]) / PX
-                elif src.crs != crs0:
-                    continue
-                L, B, R, T = src.bounds
-                inter = (max(sq[0], L), max(sq[1], B), min(sq[2], R), min(sq[3], T))
-                if inter[0] >= inter[2] or inter[1] >= inter[3]:
-                    continue
-                c0, c1 = int(round((inter[0] - sq[0]) / res)), int(round((inter[2] - sq[0]) / res))
-                r0, r1 = int(round((sq[3] - inter[3]) / res)), int(round((sq[3] - inter[1]) / res))
-                c1, r1 = min(c1, PX), min(r1, PX)
-                if c1 - c0 <= 0 or r1 - r0 <= 0:
-                    continue
-                win = from_bounds(*inter, transform=src.transform)
-                data = src.read([1, 2, 3], window=win, out_shape=(3, r1 - r0, c1 - c0), resampling=Resampling.average)
-                if data.dtype != np.uint8:
-                    data = np.clip(data / max(1, np.percentile(data, 99.5)) * 255, 0, 255).astype(np.uint8)
-                tile = np.moveaxis(data, 0, -1)
-                keep = tile.sum(axis=2) > 0  # NAIP nodata is black; do not overwrite with it
-                canvas[r0:r1, c0:c1][keep] = tile[keep]
-    p1, m1 = imagery.process_received_bytes(), imagery.received_bytes()
-    rec = bytes_record(p0, p1, int(m1 - m0))
+    try:
+        with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR", GDAL_HTTP_MERGE_CONSECUTIVE_RANGES="YES"):
+            for it in signed[:MAX_TILES]:
+                if info["tiles_read"] and over_budget():
+                    info["stopped"] = True
+                    break
+                try:
+                    with opener(it) as src:
+                        if crs0 is None:
+                            crs0 = src.crs
+                            sq = square.to_crs(crs0).total_bounds
+                            res = (sq[2] - sq[0]) / PX
+                        elif src.crs != crs0:
+                            info["errors"].append(f"{it.id}: tile CRS differs from the first tile; skipped")
+                            continue
+                        L, B, R, T = src.bounds
+                        inter = (max(sq[0], L), max(sq[1], B), min(sq[2], R), min(sq[3], T))
+                        if inter[0] >= inter[2] or inter[1] >= inter[3]:
+                            continue
+                        c0, c1 = int(round((inter[0] - sq[0]) / res)), int(round((inter[2] - sq[0]) / res))
+                        r0, r1 = int(round((sq[3] - inter[3]) / res)), int(round((sq[3] - inter[1]) / res))
+                        c1, r1 = min(c1, PX), min(r1, PX)
+                        if c1 - c0 <= 0 or r1 - r0 <= 0:
+                            continue
+                        win = from_bounds(*inter, transform=src.transform)
+                        data = src.read([1, 2, 3], window=win, out_shape=(3, r1 - r0, c1 - c0), resampling=Resampling.average)
+                        if data.dtype != np.uint8:
+                            data = np.clip(data / max(1, np.percentile(data, 99.5)) * 255, 0, 255).astype(np.uint8)
+                        tile = np.moveaxis(data, 0, -1)
+                        keep = tile.sum(axis=2) > 0  # NAIP nodata is black; do not overwrite with it
+                        canvas[r0:r1, c0:c1][keep] = tile[keep]
+                        info["tiles_read"] += 1
+                except Exception as e:  # one bad tile must not lose the chip or leak its signed URL
+                    info["errors"].append(f"{getattr(it, 'id', '?')}: {redact(e)[:200]}")
+    finally:
+        p1, m1 = imagery.process_received_bytes(), imagery.received_bytes()
+        rec = bytes_record(p0, p1, int(m1 - m0))
+    if crs0 is None:
+        raise ChipReadError("no tile could be read: " + "; ".join(info["errors"]), rec)
     outline = gpd.GeoSeries([site_utm], crs=epsg).to_crs(crs0).iloc[0]
-    return canvas, tuple(sq), outline, str(crs0), rec
+    return canvas, tuple(sq), outline, str(crs0), rec, info
 
 
 def draw_chip(rgb, bounds, outline, title, credit, out):
@@ -159,8 +193,12 @@ def draw_chip(rgb, bounds, outline, title, credit, out):
     fig.text(0.5, 0.01, credit, ha="center", fontsize=7, color="#333333")
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     out.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out)
+    buf = io.BytesIO()
+    fig.savefig(buf, format="png")
     plt.close(fig)
+    buf.seek(0)
+    # 8-bit palette PNG: about a third of the size of the RGB PNG, so the chips can stay in git
+    Image.open(buf).convert("RGB").quantize(256, method=Image.Quantize.MEDIANCUT).save(out, optimize=True)
 
 
 def load_manifest():
@@ -214,14 +252,20 @@ def make_chip(man, row, res, kind, day, note, parcels, label):
         return key, "not read: streamed-read budget reached"
     epsg, site, poly, ring = site_geometry(row, parcels)
     square = chip_square(site, epsg)
-    rgb, bounds, outline, crs, rec = read_chip(items, square, site, epsg)
+    try:
+        rgb, bounds, outline, crs, rec, info = read_chip(items, square, site, epsg)
+    except ChipReadError as e:  # keep the bytes of the failed attempt in the manifest, like a failed series run
+        man["bytes_prior_runs"] = int(man.get("bytes_prior_runs", 0)) + int(e.rec.get("bytes_total", 0))
+        man.setdefault("failed", {})[key] = {"site_id": sid, "status": f"failed: {str(e)[:300]}", **e.rec, "at": dt.datetime.now().isoformat(timespec="seconds")}
+        save_manifest(man)
+        return key, f"failed: {str(e)[:120]}"
     flown = ", ".join(d.isoformat() for d in dates)
     title = f"{sid}: NAIP {year} ({kind}; flown {flown})\n{label}" + (f"\n{note}" if note else "")
     draw_chip(rgb, bounds, outline, title, f"USDA FSA NAIP {year}, public domain; parcel outline from the county parcel layer; chip CRS {crs}", out)
     if key in man["chips"]:
         man["bytes_prior_runs"] = int(man.get("bytes_prior_runs", 0)) + int(man["chips"][key].get("bytes_total", 0))
     man["chips"][key] = {"site_id": sid, "kind": kind, "item_ids": [i.id for i in items], "dates": [d.isoformat() for d in dates], "year": year,
-                         "mosaic": True, "note": note, "file": str(out.relative_to(PROJECT)), **rec,
+                         "mosaic": True, "note": note, "file": str(out.relative_to(PROJECT)), **rec, **{k: info[k] for k in ("tiles_offered", "tiles_read", "errors", "stopped")},
                          "read_at": dt.datetime.now().isoformat(timespec="seconds")}
     save_manifest(man)
     return key, f"{rec['bytes_total'] / 1e6:.1f} MB"
@@ -283,4 +327,8 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except Exception as e:  # never let a traceback carry a signed URL to the terminal or a log
+        print(f"naip_chips failed: {redact(e)[:300]}", file=sys.stderr)
+        sys.exit(1)

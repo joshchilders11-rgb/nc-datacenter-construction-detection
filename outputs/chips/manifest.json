@@ -1,0 +1,783 @@
+{
+ "chips": {
+  "amazon_richmond_2022": {
+   "site_id": "amazon_richmond",
+   "kind": "before",
+   "item_ids": [
+    "nc_m_3407911_nw_17_060_20220617"
+   ],
+   "dates": [
+    "2022-06-17"
+   ],
+   "year": 2022,
+   "mosaic": true,
+   "note": "",
+   "file": "outputs/chips/amazon_richmond_2022.png",
+   "bytes_machine_wide": 15228928,
+   "bytes_total": 3109826,
+   "bytes_method": "nettop, this process only",
+   "read_at": "2026-12-04T21:03:43"
+  },
+  "amazon_richmond_2025": {
+   "site_id": "amazon_richmond",
+   "kind": "after",
+   "item_ids": [
+    "nc_m_3407911_nw_17_030_20250603"
+   ],
+   "dates": [
+    "2025-06-03"
+   ],
+   "year": 2025,
+   "mosaic": true,
+   "note": "no NAIP acquisition after the event yet; latest available shown",
+   "file": "outputs/chips/amazon_richmond_2025.png",
+   "bytes_machine_wide": 13109248,
+   "bytes_total": 3043113,
+   "bytes_method": "nettop, this process only",
+   "read_at": "2026-12-04T21:03:54"
+  },
+  "microsoft_boyd_farms_2022": {
+   "site_id": "microsoft_boyd_farms",
+   "kind": "before",
+   "item_ids": [
+    "nc_m_3508131_nw_17_060_20220613"
+   ],
+   "dates": [
+    "2022-06-13"
+   ],
+   "year": 2022,
+   "mosaic": true,
+   "note": "",
+   "file": "outputs/chips/microsoft_boyd_farms_2022.png",
+   "bytes_machine_wide": 18131968,
+   "bytes_total": 4634908,
+   "bytes_method": "nettop, this process only",
+   "read_at": "2026-12-04T21:04:05"
+  },
+  "microsoft_boyd_farms_2025": {
+   "site_id": "microsoft_boyd_farms",
+   "kind": "after",
+   "item_ids": [
+    "nc_m_3508131_nw_17_030_20250611"
+   ],
+   "dates": [
+    "2025-06-11"
+   ],
+   "year": 2025,
+   "mosaic": true,
+   "note": "",
+   "file": "outputs/chips/microsoft_boyd_farms_2025.png",
+   "bytes_machine_wide": 15932416,
+   "bytes_total": 4388564,
+   "bytes_method": "nettop, this process only",
+   "read_at": "2026-12-04T21:04:16"
+  },
+  "microsoft_lyle_creek_2022": {
+   "site_id": "microsoft_lyle_creek",
+   "kind": "before",
+   "item_ids": [
+    "nc_m_3508123_nw_17_060_20220613"
+   ],
+   "dates": [
+    "2022-06-13"
+   ],
+   "year": 2022,
+   "mosaic": true,
+   "note": "",
+   "file": "outputs/chips/microsoft_lyle_creek_2022.png",
+   "bytes_machine_wide": 17670144,
+   "bytes_total": 6954701,
+   "bytes_method": "nettop, this process only",
+   "read_at": "2026-12-04T21:04:28"
+  },
+  "microsoft_lyle_creek_2025": {
+   "site_id": "microsoft_lyle_creek",
+   "kind": "after",
+   "item_ids": [
+    "nc_m_3508123_nw_17_030_20250624"
+   ],
+   "dates": [
+    "2025-06-24"
+   ],
+   "year": 2025,
+   "mosaic": true,
+   "note": "",
+   "file": "outputs/chips/microsoft_lyle_creek_2025.png",
+   "bytes_machine_wide": 12533760,
+   "bytes_total": 6248310,
+   "bytes_method": "nettop, this process only",
+   "read_at": "2026-12-04T21:04:39"
+  },
+  "dcblox_greenville_2019": {
+   "site_id": "dcblox_greenville",
+   "kind": "before",
+   "item_ids": [
+    "sc_m_3408214_sw_17_060_20190906_20191021",
+    "sc_m_3408214_nw_17_060_20190906_20191021"
+   ],
+   "dates": [
+    "2019-09-06"
+   ],
+   "year": 2019,
+   "mosaic": true,
+   "note": "",
+   "file": "outputs/chips/dcblox_greenville_2019.png",
+   "bytes_machine_wide": 15480832,
+   "bytes_total": 3557095,
+   "bytes_method": "nettop, this process only",
+   "read_at": "2026-12-04T21:04:51"
+  },
+  "dcblox_greenville_2023": {
+   "site_id": "dcblox_greenville",
+   "kind": "after",
+   "item_ids": [
+    "sc_m_3408214_sw_17_060_20230411_20230627"
+   ],
+   "dates": [
+    "2023-04-11"
+   ],
+   "year": 2023,
+   "mosaic": true,
+   "note": "",
+   "file": "outputs/chips/dcblox_greenville_2023.png",
+   "bytes_machine_wide": 13945856,
+   "bytes_total": 4637976,
+   "bytes_method": "nettop, this process only",
+   "read_at": "2026-12-04T21:05:02"
+  },
+  "iron_mountain_manassas_va2_2016": {
+   "site_id": "iron_mountain_manassas_va2",
+   "kind": "before",
+   "item_ids": [
+    "va_m_3807712_se_18_1_20160711_20160928"
+   ],
+   "dates": [
+    "2016-07-11"
+   ],
+   "year": 2016,
+   "mosaic": true,
+   "note": "",
+   "file": "outputs/chips/iron_mountain_manassas_va2_2016.png",
+   "bytes_machine_wide": 16513024,
+   "bytes_total": 3157426,
+   "bytes_method": "nettop, this process only",
+   "read_at": "2026-12-04T21:05:13"
+  },
+  "iron_mountain_manassas_va2_2021": {
+   "site_id": "iron_mountain_manassas_va2",
+   "kind": "after",
+   "item_ids": [
+    "va_m_3807712_se_18_060_20210903"
+   ],
+   "dates": [
+    "2021-09-03"
+   ],
+   "year": 2021,
+   "mosaic": true,
+   "note": "",
+   "file": "outputs/chips/iron_mountain_manassas_va2_2021.png",
+   "bytes_machine_wide": 21352448,
+   "bytes_total": 4734948,
+   "bytes_method": "nettop, this process only",
+   "read_at": "2026-12-04T21:05:24"
+  },
+  "switch_douglas_the_keep_2015": {
+   "site_id": "switch_douglas_the_keep",
+   "kind": "before",
+   "item_ids": [
+    "ga_m_3308420_nw_16_1_20150731_20151221",
+    "ga_m_3308412_sw_16_1_20150731_20151221"
+   ],
+   "dates": [
+    "2015-07-31"
+   ],
+   "year": 2015,
+   "mosaic": true,
+   "note": "",
+   "file": "outputs/chips/switch_douglas_the_keep_2015.png",
+   "bytes_machine_wide": 22606848,
+   "bytes_total": 4823837,
+   "bytes_method": "nettop, this process only",
+   "read_at": "2026-12-04T21:05:35"
+  },
+  "switch_douglas_the_keep_2019": {
+   "site_id": "switch_douglas_the_keep",
+   "kind": "after",
+   "item_ids": [
+    "ga_m_3308420_nw_16_060_20191004_20200102",
+    "ga_m_3308412_sw_16_060_20191004_20200102"
+   ],
+   "dates": [
+    "2019-10-04"
+   ],
+   "year": 2019,
+   "mosaic": true,
+   "note": "",
+   "file": "outputs/chips/switch_douglas_the_keep_2019.png",
+   "bytes_machine_wide": 33796096,
+   "bytes_total": 8076098,
+   "bytes_method": "nettop, this process only",
+   "read_at": "2026-12-04T21:05:47"
+  },
+  "microsoft_compass_creek_leesburg_2018": {
+   "site_id": "microsoft_compass_creek_leesburg",
+   "kind": "before",
+   "item_ids": [
+    "va_m_3907760_sw_18_060_20181111_20190211",
+    "va_m_3907760_se_18_060_20181111_20190211",
+    "va_m_3907760_nw_18_060_20181111_20190211",
+    "va_m_3907760_ne_18_060_20181111_20190211",
+    "md_m_3907760_ne_18_060_20181111_20190211"
+   ],
+   "dates": [
+    "2018-11-11"
+   ],
+   "year": 2018,
+   "mosaic": true,
+   "note": "",
+   "file": "outputs/chips/microsoft_compass_creek_leesburg_2018.png",
+   "bytes_machine_wide": 37507072,
+   "bytes_total": 13839727,
+   "bytes_method": "nettop, this process only",
+   "read_at": "2026-12-04T21:06:01"
+  },
+  "microsoft_compass_creek_leesburg_2021": {
+   "site_id": "microsoft_compass_creek_leesburg",
+   "kind": "after",
+   "item_ids": [
+    "md_m_3907760_ne_18_060_20210616",
+    "va_m_3907760_sw_18_060_20210903",
+    "va_m_3907760_se_18_060_20210903",
+    "va_m_3907760_nw_18_060_20210903",
+    "va_m_3907760_ne_18_060_20210903"
+   ],
+   "dates": [
+    "2021-06-16",
+    "2021-09-03"
+   ],
+   "year": 2021,
+   "mosaic": true,
+   "note": "",
+   "file": "outputs/chips/microsoft_compass_creek_leesburg_2021.png",
+   "bytes_machine_wide": 14226432,
+   "bytes_total": 13236396,
+   "bytes_method": "nettop, this process only",
+   "read_at": "2026-12-04T21:06:15"
+  },
+  "microsoft_arcola_business_park_2018": {
+   "site_id": "microsoft_arcola_business_park",
+   "kind": "before",
+   "item_ids": [
+    "va_m_3807704_nw_18_060_20181111_20190211",
+    "va_m_3807704_ne_18_060_20181111_20190211"
+   ],
+   "dates": [
+    "2018-11-11"
+   ],
+   "year": 2018,
+   "mosaic": true,
+   "note": "",
+   "file": "outputs/chips/microsoft_arcola_business_park_2018.png",
+   "bytes_machine_wide": 23187456,
+   "bytes_total": 9522824,
+   "bytes_method": "nettop, this process only",
+   "read_at": "2026-12-04T21:06:27"
+  },
+  "microsoft_arcola_business_park_2023": {
+   "site_id": "microsoft_arcola_business_park",
+   "kind": "after",
+   "item_ids": [
+    "va_m_3807704_nw_18_060_20231011_20240103",
+    "va_m_3807704_ne_18_060_20231011_20240103"
+   ],
+   "dates": [
+    "2023-10-11"
+   ],
+   "year": 2023,
+   "mosaic": true,
+   "note": "",
+   "file": "outputs/chips/microsoft_arcola_business_park_2023.png",
+   "bytes_machine_wide": 17344512,
+   "bytes_total": 8571450,
+   "bytes_method": "nettop, this process only",
+   "read_at": "2026-12-04T21:06:38"
+  },
+  "waterside_north_sterling_2018": {
+   "site_id": "waterside_north_sterling",
+   "kind": "before",
+   "item_ids": [
+    "va_m_3807705_ne_18_060_20181111_20190211"
+   ],
+   "dates": [
+    "2018-11-11"
+   ],
+   "year": 2018,
+   "mosaic": true,
+   "note": "",
+   "file": "outputs/chips/waterside_north_sterling_2018.png",
+   "bytes_machine_wide": 16777216,
+   "bytes_total": 5137185,
+   "bytes_method": "nettop, this process only",
+   "read_at": "2026-12-04T21:06:49"
+  },
+  "waterside_north_sterling_2021": {
+   "site_id": "waterside_north_sterling",
+   "kind": "after",
+   "item_ids": [
+    "va_m_3807705_ne_18_060_20210903"
+   ],
+   "dates": [
+    "2021-09-03"
+   ],
+   "year": 2021,
+   "mosaic": true,
+   "note": "",
+   "file": "outputs/chips/waterside_north_sterling_2021.png",
+   "bytes_machine_wide": 13292544,
+   "bytes_total": 4810159,
+   "bytes_method": "nettop, this process only",
+   "read_at": "2026-12-04T21:07:00"
+  },
+  "project_nova_sdc_ashburn_2018": {
+   "site_id": "project_nova_sdc_ashburn",
+   "kind": "before",
+   "item_ids": [
+    "va_m_3907761_sw_18_060_20181111_20190211",
+    "va_m_3807705_nw_18_060_20181111_20190211"
+   ],
+   "dates": [
+    "2018-11-11"
+   ],
+   "year": 2018,
+   "mosaic": true,
+   "note": "",
+   "file": "outputs/chips/project_nova_sdc_ashburn_2018.png",
+   "bytes_machine_wide": 27824128,
+   "bytes_total": 9216019,
+   "bytes_method": "nettop, this process only",
+   "read_at": "2026-12-04T21:07:13"
+  },
+  "project_nova_sdc_ashburn_2021": {
+   "site_id": "project_nova_sdc_ashburn",
+   "kind": "after",
+   "item_ids": [
+    "va_m_3907761_sw_18_060_20210903",
+    "va_m_3807705_nw_18_060_20210903"
+   ],
+   "dates": [
+    "2021-09-03"
+   ],
+   "year": 2021,
+   "mosaic": true,
+   "note": "",
+   "file": "outputs/chips/project_nova_sdc_ashburn_2021.png",
+   "bytes_machine_wide": 19544064,
+   "bytes_total": 8634285,
+   "bytes_method": "nettop, this process only",
+   "read_at": "2026-12-04T21:07:25"
+  },
+  "loudoun_gateway_amazon_iad214_2021": {
+   "site_id": "loudoun_gateway_amazon_iad214",
+   "kind": "before",
+   "item_ids": [
+    "va_m_3807705_nw_18_060_20210903",
+    "va_m_3807705_ne_18_060_20210903"
+   ],
+   "dates": [
+    "2021-09-03"
+   ],
+   "year": 2021,
+   "mosaic": true,
+   "note": "",
+   "file": "outputs/chips/loudoun_gateway_amazon_iad214_2021.png",
+   "bytes_machine_wide": 20457472,
+   "bytes_total": 5100371,
+   "bytes_method": "nettop, this process only",
+   "read_at": "2026-12-04T21:07:36"
+  },
+  "loudoun_gateway_amazon_iad214_2023": {
+   "site_id": "loudoun_gateway_amazon_iad214",
+   "kind": "after",
+   "item_ids": [
+    "va_m_3807705_nw_18_060_20231011_20240103",
+    "va_m_3807705_ne_18_060_20231011_20240103"
+   ],
+   "dates": [
+    "2023-10-11"
+   ],
+   "year": 2023,
+   "mosaic": true,
+   "note": "",
+   "file": "outputs/chips/loudoun_gateway_amazon_iad214_2023.png",
+   "bytes_machine_wide": 18576384,
+   "bytes_total": 4114950,
+   "bytes_method": "nettop, this process only",
+   "read_at": "2026-12-04T21:07:47"
+  },
+  "aligned_iad03_sterling_2021": {
+   "site_id": "aligned_iad03_sterling",
+   "kind": "before",
+   "item_ids": [
+    "va_m_3807705_nw_18_060_20210903",
+    "va_m_3807705_ne_18_060_20210903"
+   ],
+   "dates": [
+    "2021-09-03"
+   ],
+   "year": 2021,
+   "mosaic": true,
+   "note": "",
+   "file": "outputs/chips/aligned_iad03_sterling_2021.png",
+   "bytes_machine_wide": 16227328,
+   "bytes_total": 5557621,
+   "bytes_method": "nettop, this process only",
+   "read_at": "2026-12-04T21:08:00"
+  },
+  "aligned_iad03_sterling_2023": {
+   "site_id": "aligned_iad03_sterling",
+   "kind": "after",
+   "item_ids": [
+    "va_m_3807705_nw_18_060_20231011_20240103",
+    "va_m_3807705_ne_18_060_20231011_20240103"
+   ],
+   "dates": [
+    "2023-10-11"
+   ],
+   "year": 2023,
+   "mosaic": true,
+   "note": "",
+   "file": "outputs/chips/aligned_iad03_sterling_2023.png",
+   "bytes_machine_wide": 17928192,
+   "bytes_total": 6029802,
+   "bytes_method": "nettop, this process only",
+   "read_at": "2026-12-04T21:08:12"
+  },
+  "true_north_compass_leesburg_2018": {
+   "site_id": "true_north_compass_leesburg",
+   "kind": "before",
+   "item_ids": [
+    "va_m_3907760_se_18_060_20181111_20190211"
+   ],
+   "dates": [
+    "2018-11-11"
+   ],
+   "year": 2018,
+   "mosaic": true,
+   "note": "",
+   "file": "outputs/chips/true_north_compass_leesburg_2018.png",
+   "bytes_machine_wide": 15095808,
+   "bytes_total": 3316184,
+   "bytes_method": "nettop, this process only",
+   "read_at": "2026-12-04T21:08:23"
+  },
+  "true_north_compass_leesburg_2021": {
+   "site_id": "true_north_compass_leesburg",
+   "kind": "after",
+   "item_ids": [
+    "va_m_3907760_se_18_060_20210903"
+   ],
+   "dates": [
+    "2021-09-03"
+   ],
+   "year": 2021,
+   "mosaic": true,
+   "note": "",
+   "file": "outputs/chips/true_north_compass_leesburg_2021.png",
+   "bytes_machine_wide": 13394944,
+   "bytes_total": 3297245,
+   "bytes_method": "nettop, this process only",
+   "read_at": "2026-12-04T21:08:33"
+  },
+  "quarry_commerce_center_chantilly_2016": {
+   "site_id": "quarry_commerce_center_chantilly",
+   "kind": "before",
+   "item_ids": [
+    "va_m_3807705_sw_18_1_20160711_20160928"
+   ],
+   "dates": [
+    "2016-07-11"
+   ],
+   "year": 2016,
+   "mosaic": true,
+   "note": "",
+   "file": "outputs/chips/quarry_commerce_center_chantilly_2016.png",
+   "bytes_machine_wide": 22452224,
+   "bytes_total": 6349806,
+   "bytes_method": "nettop, this process only",
+   "read_at": "2026-12-04T21:08:44"
+  },
+  "quarry_commerce_center_chantilly_2021": {
+   "site_id": "quarry_commerce_center_chantilly",
+   "kind": "after",
+   "item_ids": [
+    "va_m_3807705_sw_18_060_20210903"
+   ],
+   "dates": [
+    "2021-09-03"
+   ],
+   "year": 2021,
+   "mosaic": true,
+   "note": "",
+   "file": "outputs/chips/quarry_commerce_center_chantilly_2021.png",
+   "bytes_machine_wide": 17945600,
+   "bytes_total": 4825952,
+   "bytes_method": "nettop, this process only",
+   "read_at": "2026-12-04T21:08:55"
+  },
+  "newhill_apex_r0_2022": {
+   "site_id": "newhill_apex_r0",
+   "kind": "before",
+   "item_ids": [
+    "nc_m_3507813_ne_17_060_20220927"
+   ],
+   "dates": [
+    "2022-09-27"
+   ],
+   "year": 2022,
+   "mosaic": true,
+   "note": "",
+   "file": "outputs/chips/newhill_apex_r0_2022.png",
+   "bytes_machine_wide": 23798784,
+   "bytes_total": 6762637,
+   "bytes_method": "nettop, this process only",
+   "read_at": "2026-12-04T21:09:07"
+  },
+  "newhill_apex_r0_2025": {
+   "site_id": "newhill_apex_r0",
+   "kind": "after",
+   "item_ids": [
+    "nc_m_3507813_ne_17_030_20250725"
+   ],
+   "dates": [
+    "2025-07-25"
+   ],
+   "year": 2025,
+   "mosaic": true,
+   "note": "",
+   "file": "outputs/chips/newhill_apex_r0_2025.png",
+   "bytes_machine_wide": 27437056,
+   "bytes_total": 6772376,
+   "bytes_method": "nettop, this process only",
+   "read_at": "2026-12-04T21:09:18"
+  },
+  "newhill_apex_r3_2016": {
+   "site_id": "newhill_apex_r3",
+   "kind": "before",
+   "item_ids": [
+    "nc_m_3507827_ne_17_1_20160516"
+   ],
+   "dates": [
+    "2016-05-16"
+   ],
+   "year": 2016,
+   "mosaic": true,
+   "note": "",
+   "file": "outputs/chips/newhill_apex_r3_2016.png",
+   "bytes_machine_wide": 5111808,
+   "bytes_total": 4556576,
+   "bytes_method": "nettop, this process only",
+   "read_at": "2026-12-04T21:09:30"
+  },
+  "newhill_apex_r3_2018": {
+   "site_id": "newhill_apex_r3",
+   "kind": "after",
+   "item_ids": [
+    "nc_m_3507827_ne_17_060_20181022_20190210"
+   ],
+   "dates": [
+    "2018-10-22"
+   ],
+   "year": 2018,
+   "mosaic": true,
+   "note": "",
+   "file": "outputs/chips/newhill_apex_r3_2018.png",
+   "bytes_machine_wide": 17178624,
+   "bytes_total": 3150904,
+   "bytes_method": "nettop, this process only",
+   "read_at": "2026-12-04T21:09:40"
+  },
+  "iron_mountain_manassas_va2_r2_2018": {
+   "site_id": "iron_mountain_manassas_va2_r2",
+   "kind": "before",
+   "item_ids": [
+    "va_m_3807730_se_18_060_20181025_20190211",
+    "va_m_3807730_ne_18_060_20181025_20190211",
+    "md_m_3807730_se_18_060_20181025_20190211",
+    "va_m_3807730_sw_18_060_20181111_20190212",
+    "va_m_3807730_nw_18_060_20181111_20190211"
+   ],
+   "dates": [
+    "2018-10-25",
+    "2018-11-11"
+   ],
+   "year": 2018,
+   "mosaic": true,
+   "note": "",
+   "file": "outputs/chips/iron_mountain_manassas_va2_r2_2018.png",
+   "bytes_machine_wide": 41163776,
+   "bytes_total": 11857484,
+   "bytes_method": "nettop, this process only",
+   "read_at": "2026-12-04T21:09:55"
+  },
+  "iron_mountain_manassas_va2_r2_2021": {
+   "site_id": "iron_mountain_manassas_va2_r2",
+   "kind": "after",
+   "item_ids": [
+    "md_m_3807730_se_18_060_20210617",
+    "va_m_3807730_sw_18_060_20210910",
+    "va_m_3807730_se_18_060_20210910",
+    "va_m_3807730_nw_18_060_20210910",
+    "va_m_3807730_ne_18_060_20210910"
+   ],
+   "dates": [
+    "2021-06-17",
+    "2021-09-10"
+   ],
+   "year": 2021,
+   "mosaic": true,
+   "note": "",
+   "file": "outputs/chips/iron_mountain_manassas_va2_r2_2021.png",
+   "bytes_machine_wide": 30653440,
+   "bytes_total": 11462832,
+   "bytes_method": "nettop, this process only",
+   "read_at": "2026-12-04T21:10:09"
+  },
+  "iron_mountain_manassas_va2_r3_2018": {
+   "site_id": "iron_mountain_manassas_va2_r3",
+   "kind": "before",
+   "item_ids": [
+    "va_m_3807720_sw_18_060_20181111_20190212",
+    "va_m_3807720_se_18_060_20181111_20190212",
+    "va_m_3807720_nw_18_060_20181111_20190212",
+    "va_m_3807720_ne_18_060_20181111_20190212"
+   ],
+   "dates": [
+    "2018-11-11"
+   ],
+   "year": 2018,
+   "mosaic": true,
+   "note": "",
+   "file": "outputs/chips/iron_mountain_manassas_va2_r3_2018.png",
+   "bytes_machine_wide": 34305024,
+   "bytes_total": 8807959,
+   "bytes_method": "nettop, this process only",
+   "read_at": "2026-12-04T21:10:22"
+  },
+  "iron_mountain_manassas_va2_r3_2021": {
+   "site_id": "iron_mountain_manassas_va2_r3",
+   "kind": "after",
+   "item_ids": [
+    "va_m_3807720_sw_18_060_20210903",
+    "va_m_3807720_se_18_060_20210903",
+    "va_m_3807720_nw_18_060_20210903",
+    "va_m_3807720_ne_18_060_20210903"
+   ],
+   "dates": [
+    "2021-09-03"
+   ],
+   "year": 2021,
+   "mosaic": true,
+   "note": "",
+   "file": "outputs/chips/iron_mountain_manassas_va2_r3_2021.png",
+   "bytes_machine_wide": 32440320,
+   "bytes_total": 7970460,
+   "bytes_method": "nettop, this process only",
+   "read_at": "2026-12-04T21:10:34"
+  },
+  "microsoft_boyd_farms_2012": {
+   "site_id": "microsoft_boyd_farms",
+   "kind": "frame",
+   "item_ids": [
+    "nc_m_3508131_nw_17_1_20120627_20121018"
+   ],
+   "dates": [
+    "2012-06-27"
+   ],
+   "year": 2012,
+   "mosaic": true,
+   "note": "",
+   "file": "outputs/chips/microsoft_boyd_farms_2012.png",
+   "bytes_machine_wide": 34313216,
+   "bytes_total": 7329129,
+   "bytes_method": "nettop, this process only",
+   "read_at": "2026-12-04T21:10:51"
+  },
+  "microsoft_boyd_farms_2014": {
+   "site_id": "microsoft_boyd_farms",
+   "kind": "frame",
+   "item_ids": [
+    "nc_m_3508131_nw_17_1_20140524_20141118"
+   ],
+   "dates": [
+    "2014-05-24"
+   ],
+   "year": 2014,
+   "mosaic": true,
+   "note": "",
+   "file": "outputs/chips/microsoft_boyd_farms_2014.png",
+   "bytes_machine_wide": 25335808,
+   "bytes_total": 6586334,
+   "bytes_method": "nettop, this process only",
+   "read_at": "2026-12-04T21:11:02"
+  },
+  "microsoft_boyd_farms_2016": {
+   "site_id": "microsoft_boyd_farms",
+   "kind": "frame",
+   "item_ids": [
+    "nc_m_3508131_nw_17_1_20160527"
+   ],
+   "dates": [
+    "2016-05-27"
+   ],
+   "year": 2016,
+   "mosaic": true,
+   "note": "",
+   "file": "outputs/chips/microsoft_boyd_farms_2016.png",
+   "bytes_machine_wide": 24884224,
+   "bytes_total": 6748763,
+   "bytes_method": "nettop, this process only",
+   "read_at": "2026-12-04T21:11:13"
+  },
+  "microsoft_boyd_farms_2018": {
+   "site_id": "microsoft_boyd_farms",
+   "kind": "frame",
+   "item_ids": [
+    "nc_m_3508131_nw_17_060_20181103_20190211"
+   ],
+   "dates": [
+    "2018-11-03"
+   ],
+   "year": 2018,
+   "mosaic": true,
+   "note": "",
+   "file": "outputs/chips/microsoft_boyd_farms_2018.png",
+   "bytes_machine_wide": 22099968,
+   "bytes_total": 3130699,
+   "bytes_method": "nettop, this process only",
+   "read_at": "2026-12-04T21:11:24"
+  },
+  "microsoft_boyd_farms_2020": {
+   "site_id": "microsoft_boyd_farms",
+   "kind": "frame",
+   "item_ids": [
+    "nc_m_3508131_nw_17_060_20200712"
+   ],
+   "dates": [
+    "2020-07-12"
+   ],
+   "year": 2020,
+   "mosaic": true,
+   "note": "",
+   "file": "outputs/chips/microsoft_boyd_farms_2020.png",
+   "bytes_machine_wide": 23332864,
+   "bytes_total": 3236210,
+   "bytes_method": "nettop, this process only",
+   "read_at": "2026-12-04T21:11:35"
+  }
+ },
+ "bytes_prior_runs": 331565447,
+ "bytes_total": 588864588,
+ "source": "Planetary Computer STAC collection naip, asset image; USDA FSA NAIP, public domain",
+ "note": "per-date chips of the first pass (2026-12-04 20:48 to 21:03) were replaced by per-year mosaics; their bytes are kept here as bytes_prior_runs",
+ "updated": "2026-12-04T21:11:35"
+}
