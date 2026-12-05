@@ -102,7 +102,7 @@ def region_views(bounds_by_site):
 
 def region_buttons(map_name, views):
     """A fixed box of buttons, one per state, each fitting the map to that state's sites."""
-    btns = "".join(f'<button style="margin:2px;font:12px Helvetica Neue,Helvetica,Arial,sans-serif" onclick="{map_name}.fitBounds({json.dumps(b)})">{html.escape(st)}</button>'
+    btns = "".join(f'<button style="margin:2px;font:12px Helvetica Neue,Helvetica,Arial,sans-serif" onclick="{map_name}.fitBounds({json.dumps(b)})">{safe(st)}</button>'
                    for st, b in views.items())
     return (f'<div style="position:fixed;top:10px;left:50px;z-index:9999;background:white;padding:6px 8px;border:1px solid {palette.RULE};font:12px Helvetica Neue,Helvetica,Arial,sans-serif">'
             f'zoom to: {btns}</div>')
@@ -131,11 +131,17 @@ def category(row, res, validation):
     return {"yes": "break found, unvalidated", "uncertain": "uncertain"}.get(cleared, "no break")
 
 
+def safe(x):
+    """Escape a value for a popup or tooltip. folium writes these inside JavaScript backtick
+    strings, so backticks and dollar signs are escaped as well as HTML characters."""
+    return html.escape("" if x is None else str(x)).replace("`", "&#96;").replace("$", "&#36;")
+
+
 def popup_html(row, res, cat, public=False, title=None):
     """Popup text; every interpolated value is HTML-escaped. In public mode a failed or
     incomplete run is shown as a fixed label, never as the backend's error text."""
     def e(x):
-        return html.escape("" if x is None else str(x))
+        return safe(x)
 
     def f(x, nd=3):
         return "" if x is None else (f"{x:.{nd}f}" if isinstance(x, float) else e(x))
@@ -194,16 +200,16 @@ def build(public=False):
             left_out.append(sid)
             c = g.iloc[0].centroid
             folium.CircleMarker([c.y, c.x], radius=9, color=colour, fill=True, fill_color=colour, fill_opacity=0.7,
-                                tooltip=f"{html.escape(names.short(sid))}: {cat} (polygon not redistributable)", popup=popup).add_to(groups[cat])
+                                tooltip=f"{safe(names.short(sid))}: {cat} (polygon not redistributable)", popup=popup).add_to(groups[cat])
             bounds[sid] = (row["state"], [[c.y - 0.005, c.x - 0.005], [c.y + 0.005, c.x + 0.005]])
             continue
         c = g.iloc[0].centroid  # a marker under the polygon so the site is visible at statewide zoom
         folium.CircleMarker([c.y, c.x], radius=9, color=colour, weight=1, fill=True, fill_color=colour, fill_opacity=0.6,
-                            tooltip=f"{html.escape(names.short(sid))}: {cat}").add_to(groups[cat])
+                            tooltip=f"{safe(names.short(sid))}: {cat}").add_to(groups[cat])
         folium.GeoJson(g.iloc[1].__geo_interface__, style_function=lambda _f, c=colour: {"color": c, "weight": 1, "dashArray": "4 4", "fill": False},
-                       tooltip=f"{html.escape(names.short(sid))}: control ring").add_to(groups[cat])
+                       tooltip=f"{safe(names.short(sid))}: control ring").add_to(groups[cat])
         folium.GeoJson(g.iloc[0].__geo_interface__, style_function=lambda _f, c=colour: {"color": c, "weight": 2, "fillColor": c, "fillOpacity": 0.45},
-                       tooltip=f"{html.escape(names.short(sid))}: {cat}", popup=popup).add_to(groups[cat])
+                       tooltip=f"{safe(names.short(sid))}: {cat}", popup=popup).add_to(groups[cat])
         b = g.iloc[1].bounds
         bounds[sid] = (row["state"], [[b[1], b[0]], [b[3], b[2]]])
     for c in ORDER:

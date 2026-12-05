@@ -60,3 +60,12 @@ def test_popup_leads_with_the_readable_name_when_one_is_given_and_escapes_it():
     out = check_map.popup_html({**ROW, "site_id": "a_b"}, None, "not scored", title="Site <A> (Wake County)")
     assert out.startswith("<b>Site &lt;A&gt; (Wake County)</b>")
     assert "site code a_b" in out
+
+
+def test_popup_and_tooltip_text_cannot_close_a_javascript_template_string():
+    """The map library writes popups and tooltips inside JavaScript backtick strings, so a
+    backtick or a dollar-brace in a value must not survive as typed."""
+    assert check_map.safe("a `b` ${c} <d>") == "a &#96;b&#96; &#36;{c} &lt;d&gt;"
+    row = dict(ROW, name="Site `x` ${alert(1)}")
+    out = check_map.popup_html(row, None, "not scored")
+    assert "`" not in out and "${" not in out
