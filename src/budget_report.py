@@ -66,6 +66,16 @@ def dir_bytes(path):
     return sum(p.stat().st_size for p in Path(path).rglob("*") if p.is_file())
 
 
+def extra_bytes():
+    """Bytes outside the series manifests that the runner's budget stop also counts: the
+    first-pass series set aside before the one-tile rule, and the NAIP chips of Step 5."""
+    from run_series import CHIPS_MANIFEST
+    fp = SERIES / "first_pass" / "README.json"
+    first_pass = int(json.loads(fp.read_text()).get("bytes_total_clamped") or 0) if fp.exists() else 0
+    chips = int(json.loads(CHIPS_MANIFEST.read_text()).get("bytes_total") or 0) if CHIPS_MANIFEST.exists() else 0
+    return {"first_pass_bytes": first_pass, "chips_bytes": chips}
+
+
 def main(argv):
     from run_series import load_sites, random_rows
     rows = load_sites()
@@ -81,11 +91,11 @@ def main(argv):
     print(f"| area step composites | | | | {gb(out['area_step_bytes'])} |")
     print(f"| failed or incomplete runs, bytes read before they stopped | {len(out['stopped_runs'])} | | | {gb(out['stopped_runs_bytes'])} |")
     print(f"| earlier attempts at sites later rerun with --force | | | | {gb(out['prior_runs_bytes'])} |")
-    fp = SERIES / "first_pass" / "README.json"
-    first_pass = int(json.loads(fp.read_text()).get("bytes_total_clamped") or 0) if fp.exists() else 0
-    out["first_pass_bytes"] = first_pass
-    print(f"| first-pass series read before the one-tile rule (replaced, bytes kept) | | | | {gb(first_pass)} |")
-    print(f"| all streamed reads (the total the runner's budget stop enforces) | | | | {gb(out['bytes_total'] + first_pass)} |")
+    extra = extra_bytes()
+    out.update(extra)
+    print(f"| first-pass series read before the one-tile rule (replaced, bytes kept) | | | | {gb(extra['first_pass_bytes'])} |")
+    print(f"| NAIP chips (Step 5, outputs/chips/manifest.json) | | | | {gb(extra['chips_bytes'])} |")
+    print(f"| all streamed reads (the total the runner's budget stop enforces) | | | | {gb(out['bytes_total'] + extra['first_pass_bytes'] + extra['chips_bytes'])} |")
     print()
     print("Stored on disk: " + "; ".join(f"{d} {gb(b)} GB" for d, b in out["stored_bytes"].items()))
     print(f"Bytes method counts: {out['bytes_method_counts']}; skipped (no reads): {out['skipped']}; "

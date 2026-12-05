@@ -105,10 +105,9 @@ def plot_site(row, res, out):
     frag = "; fragile across the threshold band" if res.get("fragile") else ""
     fig.suptitle(f"{sid} ({row['role'].replace('_', ' ')}, {row['county']} County, {row['state']}): {res.get('cleared')}, {res.get('reason')}{frag}\n"
                  f"steps NDVI {res.get('ndvi_step'):+.3f} (threshold drop {th.get('ndvi_drop', 0):.3f}), BSI {res.get('bsi_step'):+.3f} (threshold rise {th.get('bsi_rise', 0):.3f}); "
-                 f"{res.get('kept_days')} kept days, plan {res.get('plan')}; Sentinel-1 {res.get('s1', {}).get('agreement')}",
+                 f"{res.get('kept_days')} kept days, plan {res.get('plan')}; Sentinel-1 {res.get('s1', {}).get('agreement')}\n{NOTICE}",
                  fontsize=9)
-    fig.text(0.99, 0.005, NOTICE, ha="right", fontsize=7, color="#555555")
-    fig.tight_layout(rect=(0, 0.07, 1, 0.93))
+    fig.tight_layout(rect=(0, 0.07, 1, 0.92))
     out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, dpi=110)
     plt.close(fig)

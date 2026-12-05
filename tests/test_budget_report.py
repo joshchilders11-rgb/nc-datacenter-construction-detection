@@ -1,4 +1,5 @@
 from budget_report import summarize
+import budget_report  # noqa: E402
 
 
 def test_summarize_groups_bytes_by_role_and_counts_stored():
@@ -34,3 +35,15 @@ def test_summarize_keeps_bytes_of_stopped_runs_and_earlier_attempts():
     assert out["prior_runs_bytes"] == 40
     assert out["skipped"] == ["d"]
     assert out["bytes_total"] == 240
+
+
+def test_extra_bytes_counts_the_naip_chip_manifest(tmp_path, monkeypatch):
+    import json
+    import run_series
+    monkeypatch.setattr(run_series, "CHIPS_MANIFEST", tmp_path / "chips" / "manifest.json")
+    (tmp_path / "chips").mkdir()
+    (tmp_path / "chips" / "manifest.json").write_text(json.dumps({"chips": {}, "bytes_total": 7}))
+    monkeypatch.setattr(budget_report, "SERIES", tmp_path / "series")
+    extra = budget_report.extra_bytes()
+    assert extra["chips_bytes"] == 7
+    assert extra["first_pass_bytes"] == 0

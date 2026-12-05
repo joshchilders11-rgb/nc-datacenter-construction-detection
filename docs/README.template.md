@@ -1,0 +1,101 @@
+# 04. Can free satellite data confirm when North Carolina's announced data-center sites were cleared?
+
+**The short answer: not reliably, with the rules fixed in advance.** Against sites with a documented construction date, the method found clearing in {{detected}} of {{positives_scored}} ({{detection_pct}} percent). The target set before any imagery was read was 80 percent. It did meet the false-alarm target: {{false_alarms}} of {{negatives_scored}} undeveloped parcels ({{false_alarm_pct}} percent) were wrongly called cleared, against a ceiling of 10 percent. When the method does fire, it is close on timing: the one day-precision detection was {{date_error_values}} days from the recorded groundbreaking. The misses are diagnosed below from aerial photographs, and most of them are failures of the rule's timing test, not failures to see the clearing.
+
+![North Carolina sites by result](outputs/figures/statewide_map.png)
+
+## The question and why it matters
+
+North Carolina has dozens of announced data-center projects. Announcements, rezonings and permits say what is planned; they do not say whether ground has been broken. Free satellite imagery (Sentinel-2 optical at 10 m every few days, Sentinel-1 radar, and USDA aerial photographs as a reference) could in principle show when a site was cleared. This project asks how often that call is right, and answers with a confusion table against sites whose construction dates are on the public record, not with a single number.
+
+## Data
+
+- **Site table** (`data/sites.csv`): {{n_sites}} rows, {{n_nc}} in North Carolina plus {{n_va}} Virginia, {{n_sc}} South Carolina and {{n_ga}} Georgia sites used as controls. Roles: {{n_positive}} positive controls (a sourced construction date), {{n_negative}} negative controls (denied or withdrawn), {{n_announced}} announced North Carolina sites, {{n_watch}} watch sites (parcel known, no usable date) and {{n_not_analyzable}} sites with only a town- or county-level location. Every value comes from a record that was opened (county, state, court or SEC record, permit portal, or the developer's own page); news was a lead, never a source. Dates carry only the precision the record gives and are blank where it is silent.
+- **Random parcels** (`data/random_parcels.json`): {{n_random}} undeveloped parcels drawn at random near the controls (seed 20261204), split in half: a calibration half that set the thresholds and an evaluation half that was scored as negatives.
+- **Parcel geometry** from county parcel layers (NC OneMap, Loudoun, Prince William, Greenville, York, Dorchester, Douglas, Rockdale, Fulton). Raw layers stay out of the repository; the committed interactive map shows polygons only where a layer's terms allow redistribution.
+- **Imagery** read as windows from the Microsoft Planetary Computer STAC catalogue, never downloaded whole: Sentinel-2 L2A (with the January 2022 reflectance offset applied once, per scene, from each scene's metadata), Sentinel-1 RTC, and NAIP for the reference chips. Contains modified Copernicus Sentinel data 2016 to 2026. Sentinel-1 RTC is processed by Catalyst (CC-BY-4.0); ring land cover is Impact Observatory's 10 m annual map (CC-BY-4.0); NAIP is public domain (USDA FSA).
+
+## Method
+
+For each site with parcel geometry, every clear Sentinel-2 day is read for the parcel and for a ring of comparable land 100 to 500 m around it, and the parcel median minus the ring median is kept for two indices: NDVI (falls when vegetation is removed) and a bare-soil index (rises when soil is exposed). Subtracting the ring removes season and weather, which affect both alike. A single-step search finds the largest step in each series and a 95 percent window around its date. The decision rule, written before any result (memo Section 6):
+
+- **yes**: both steps pass their thresholds and the two windows overlap;
+- **uncertain**: one index passes, or both pass but the windows do not overlap;
+- **no**: otherwise.
+
+The thresholds are the 95th percentile of the largest step seen on the {{n_calibration_series}} calibration-half random parcels that have a series (NDVI drop {{ndvi_threshold}}, bare-soil rise {{bsi_threshold}}), frozen on {{thresholds_frozen_at}} before any control was scored. The 90th and 97.5th percentiles ({{ndvi_threshold_90}}/{{bsi_threshold_90}} and {{ndvi_threshold_975}}/{{bsi_threshold_975}}) form a sensitivity band; a decision that changes across the band is marked fragile. No control or announced site entered the threshold calculation.
+
+## The validation plan, set before results
+
+Memo Section 7 fixed, before any series was read: the accept window for each positive control (30 days before to 12 months after a permit date; a 92-day window around a groundbreaking date; up to the record date for an upper bound), the two targets above, a date-error target (median within 45 days, 80 percent within 92 days) and a cleared-area target (within 25 percent for two thirds of digitized sites). The thresholds came from random parcels only; the controls were held out; there was no leave-one-out. Everything that deviated from the plan is logged in memo Section 10 with the time it happened.
+
+## Results
+
+Scored on {{scored_at}}. Headline rates are on the pre-registered rule; nothing was tuned after the first score.
+
+| Quantity | Result | Target | Met? |
+|---|---|---|---|
+| Detection rate on positive controls | {{detected}} of {{positives_scored}} ({{detection_pct}} percent) | at least 80 percent | {{meets_detection}} |
+| False-alarm rate on negatives | {{false_alarms}} of {{negatives_scored}} ({{false_alarm_pct}} percent), {{negatives_uncertain}} uncertain | at most 10 percent | {{meets_false_alarm}} |
+| Date error, day-precision detections (n = {{date_error_n}}, indicative) | median {{date_error_median}} days; {{date_error_within_pct}} percent within 92 days | median at most 45 days; 80 percent within 92 days | yes, on one site |
+| Cleared area | not scored | within 25 percent for two thirds | not scored |
+
+![Validation figure](outputs/figures/validation.png)
+
+The negatives are {{negatives_withdrawn_n}} withdrawn or denied site and {{negatives_random_n}} random parcels from the evaluation half; the {{calibration_excluded}} calibration parcels were excluded. The false alarms are {{false_alarm_sites}}.
+
+Per positive control:
+
+{{positive_table}}
+
+Not scored ({{not_scored_n}}), and why:
+
+{{not_scored_list}}
+
+A post-hoc diagnostic, which is not a result and changed no rule: relaxing the overlap test to "break dates within 92 days of each other" would count {{relaxed_detected}} of {{positives_scored}} positives, with {{relaxed_false_alarms}} false alarms. It is reported because it says where the rule fails; it cannot be adopted on these sites (see version 2 below).
+
+## What the misses look like in aerial photographs (Step 5, post-hoc)
+
+For every positive control and every false alarm, NAIP photographs from the years that bracket the event were cut to the parcel ({{chips_n}} chips over {{chips_sites_n}} sites in `outputs/chips/`, credit USDA FSA NAIP, public domain). This is diagnosis after the fact, not a new rule.
+
+{{miss_table}}
+
+In short: the clearing is visible in the photographs at every miss that has a photograph after the event. The method missed them for three reasons: the two indices broke at different times (the overlap test), the clearing happened before the series began (upper-bound controls), or the control ring was itself under construction and moved more than the site.
+
+![Microsoft Boyd Farms, NAIP 2012 to 2025](outputs/figures/microsoft_boyd_farms_naip.gif)
+
+## The announced North Carolina sites
+
+These calls are not validated: a method that found {{detected}} of {{positives_scored}} known sites says little with a "no", and no "yes" below has been checked against a photograph.
+
+- Announced sites ({{n_announced}}): {{announced_text}}
+- Watch sites ({{n_watch}}): {{watch_text}}
+
+Per-site figures with the two series, the fitted windows and the sourced date are in `outputs/figures/series/`. The interactive map `outputs/results_map.html` shows every site and ring coloured by result, with parcel polygons where the county's terms allow and a centroid marker elsewhere.
+
+## Limits
+
+- **Sample size.** {{positives_scored}} scored positives and one day-precision detection; the rates have wide uncertainty and the date error is a single number.
+- **Controls are not North Carolina.** Most dated controls are in Loudoun County, Virginia, where data-center pads sit next to other data-center pads; the ring-contamination misses come from there. The three NC positives behave differently from the Virginia ones.
+- **Upper-bound dates.** Two controls have only a "construction under way by" date, and the series start too late to see their clearing.
+- **Streamed-read budget.** {{total_gb}} GB were read against a {{cap_gb}} GB cap ({{stopped_gb}} GB in {{stopped_n}} runs that failed or stopped, {{prior_gb}} GB in earlier attempts, {{first_pass_gb}} GB in a first pass replaced by the one-tile rule, {{chips_gb}} GB in NAIP chips); {{machine_wide_n}} of {{manifests_n}} series manifests measured bytes machine-wide and are upper bounds. The cleared-area step was dropped because its pixel thresholds could not be calibrated within the cap; an area from an uncalibrated threshold is not reported.
+- **Sentinel-1** was read only for the controls and used as a flag (agree/disagree), never in the decision.
+
+## What I would change in a version 2
+
+Rules worth testing, each of which must be tested on new held-out sites and not on these, because these sites have now been looked at:
+
+1. **A single-index rule or an "either index" rule.** Five misses had one clean break; requiring both to agree in time cost more than it saved.
+2. **A longer overlap window**, or testing the break dates instead of the fitted windows (the 92-day diagnostic above is the candidate).
+3. **A ring that excludes land under construction**, using the land-cover map's "built" class per year rather than once, so a neighbouring pad cannot drag the baseline.
+4. **Series that start earlier** for upper-bound controls, so that clearing before the record date is inside the window.
+5. **More North Carolina controls** as the current announced sites acquire dates, so the validation is in the geography the question is about.
+6. **A calibrated cleared-area step** with its pixel thresholds frozen from the calibration half before any site is digitized.
+
+## Reproducing
+
+`requirements.txt` pins the environment. `python -m pytest tests -q` runs {{test_count}} tests; each names the fault it catches and the site-table checks are also run on a copy with one fault planted. The pipeline, in order: `build_sites.py`, `sample_random_parcels.py`, `run_series.py`, `calibrate.py`, `detect.py`, `score.py`, `naip_chips.py`, `plots.py`, `statewide_map.py`, `validation_figure.py`, `check_map.py --public`, `build_readme.py`. `docs/SCOPING_MEMO.md` holds the plan, the validation rules, the measured sizes and licences, every blocked source and every deviation.
+
+## What is not here
+
+Raw imagery and parcel layers (`data/raw/` is ignored by git), owner names from parcel records, anything from commercial listing services or from a source that returned 403 or an interstitial (memo Section 9), the full check map that includes non-redistributable polygons, a cleared area for any site, and any rule tuned after the results were seen.
