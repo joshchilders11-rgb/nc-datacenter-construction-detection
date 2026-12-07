@@ -120,3 +120,21 @@ def test_a_failure_after_the_read_is_a_chip_read_error_that_still_carries_the_by
     with pytest.raises(naip_chips.ChipReadError) as e:
         naip_chips.read_chip([Item(0)], square, "not a geometry", "EPSG:26917", over_budget=lambda: False, opener=opener)
     assert e.value.rec is not None and "SECRETSIGNATURE" not in str(e.value)
+
+
+def test_chip_title_uses_the_readable_name_and_plain_role_words():
+    import labels
+    names = labels.Labels([{"site_id": "x_site", "county": "Catawba", "state": "NC"}], names={"x_site": "Acme, Mill Road"})
+    t = naip_chips.chip_title(names, "x_site", 2022, "before", "2022-06-27", "positive_control; window 2023 to 2024", "")
+    assert t.splitlines()[0] == "Acme, Mill Road (Catawba County): NAIP 2022 (before; flown 2022-06-27)"
+    assert "x_site" not in t and "positive_control" not in t and "positive control" in t
+    t2 = naip_chips.chip_title(names, "x_site_r2", 2022, "after", "2022-06-27", "negative_control", "latest available")
+    assert t2.startswith("random parcel 2 near Acme, Mill Road") and t2.endswith("latest available")
+
+
+def test_a_chip_drawn_with_the_old_code_title_is_not_kept():
+    old = {"status": "ok"}
+    new = {"status": "ok", "title_style": naip_chips.TITLE_STYLE}
+    assert not naip_chips.is_current(old)
+    assert naip_chips.is_current(new)
+    assert not naip_chips.is_current({"status": "incomplete: x", "title_style": naip_chips.TITLE_STYLE})

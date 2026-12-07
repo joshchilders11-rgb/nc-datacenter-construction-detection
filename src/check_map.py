@@ -131,6 +131,24 @@ def category(row, res, validation):
     return {"yes": "break found, unvalidated", "uncertain": "uncertain"}.get(cleared, "no break")
 
 
+INTEGRITY = PROJECT / "data" / "cdn_integrity.json"
+UNUSED = ("awesome", "fontawesome")   # marker-icon libraries folium adds by default; this map draws no icons
+
+
+def pin(page, table):
+    """Add an integrity hash to every script and style sheet loaded from another site, so the
+    browser refuses a file that is not byte for byte the one recorded. No hash on file: error."""
+    import re
+
+    def sub(m):
+        tag, url = m.group(0), m.group(1)
+        if url not in table:
+            raise ValueError(f"no integrity hash on file for {url}; add it to data/cdn_integrity.json")
+        extra = f' integrity="{table[url]}" crossorigin="anonymous"'
+        return tag[:-2] + extra + "/>" if tag.endswith("/>") else tag[:-1] + extra + ">"
+    return re.sub(r'<(?:script|link)[^>]*(?:src|href)="(https?://[^"]+)"[^>]*>', sub, page)
+
+
 def safe(x):
     """Escape a value for a popup or tooltip. folium writes these inside JavaScript backtick
     strings, so backticks and dollar signs are escaped as well as HTML characters."""
@@ -176,6 +194,8 @@ def build(public=False):
     validation = json.loads((RESULTS / "validation.json").read_text()) if (RESULTS / "validation.json").exists() else {}
     basemap = choose_basemap()
     m = folium.Map(tiles=None, control_scale=True)
+    m.default_js = [(n, u) for n, u in m.default_js if not any(w in u for w in UNUSED)]
+    m.default_css = [(n, u) for n, u in m.default_css if not any(w in u for w in UNUSED)]
     for i, layer in enumerate(basemap["layers"]):
         folium.TileLayer(tiles=layer["url"], attr=layer["attr"], name=layer["name"], show=(i == 0), max_zoom=16).add_to(m)
     groups = {c: folium.FeatureGroup(name=c, show=True) for c in ORDER}
@@ -229,7 +249,8 @@ def build(public=False):
         f'<b>Data-center sites and controls, 2026-12-04</b><br>filled polygon = analysis parcel; dashed = control ring (100 to 500 m)<br>{legend}'
         f'<div style="margin-top:6px;max-width:360px;color:{palette.MUTED}">{note} {basemap["note"]}</div></div>'))
     out = OUT_PUBLIC if public else OUT_ALL
-    m.save(str(out))
+    table = {k: v for k, v in json.loads(INTEGRITY.read_text()).items() if not k.startswith("_")}
+    Path(out).write_text(pin(m.get_root().render(), table))
     print(f"wrote {out}; basemap {[l['name'] for l in basemap['layers']]}; views {list(views)}; counts {counts}; left out {left_out}")
     return out
 

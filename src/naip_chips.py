@@ -42,6 +42,7 @@ from shapely.geometry import box  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "style"))
 import palette  # noqa: E402  (fonts and colors: edit style/portfolio.mplstyle or style/palette.py)
+import labels  # noqa: E402
 
 palette.use()
 import imagery  # noqa: E402
@@ -256,14 +257,27 @@ def targets(rows):
     return out
 
 
-def make_chip(man, row, res, kind, day, note, parcels, label):
+TITLE_STYLE = "names"   # chips drawn before 2026-12-07 carried site codes in their titles and lack this mark
+
+
+def chip_title(names, sid, year, kind, flown, label, note):
+    """Chip title: readable site name with county, never the site code."""
+    return f"{names.full(sid)}: NAIP {year} ({kind}; flown {flown})\n{label.replace('_', ' ')}" + (f"\n{note}" if note else "")
+
+
+def is_current(entry):
+    """A chip on file is kept only if it read completely and was drawn with the readable title."""
+    return entry.get("status") == "ok" and entry.get("title_style") == TITLE_STYLE
+
+
+def make_chip(man, row, res, kind, day, note, parcels, label, names=None):
     sid = row["site_id"]
     year, items = day
     dates = dates_of(day)
     date = dates[-1]
     key = f"{sid}_{year}"
     out = CHIPS / f"{key}.png"
-    if key in man["chips"] and out.exists() and man["chips"][key].get("status") == "ok":
+    if key in man["chips"] and out.exists() and is_current(man["chips"][key]):
         return key, "kept"
     if budget_total() >= BUDGET_STOP_BYTES:
         return key, "not read: streamed-read budget reached"
@@ -277,12 +291,12 @@ def make_chip(man, row, res, kind, day, note, parcels, label):
         save_manifest(man)
         return key, f"failed: {str(e)[:120]}"
     flown = ", ".join(d.isoformat() for d in dates)
-    title = f"{sid}: NAIP {year} ({kind}; flown {flown})\n{label}" + (f"\n{note}" if note else "")
+    title = chip_title(names or labels.for_site_table(), sid, year, kind, flown, label, note)
     draw_chip(rgb, bounds, outline, title, f"USDA FSA NAIP {year}, public domain; parcel outline from the county parcel layer; chip CRS {crs}", out)
     if key in man["chips"]:
         man["bytes_prior_runs"] = int(man.get("bytes_prior_runs", 0)) + int(man["chips"][key].get("bytes_total", 0))
     man["chips"][key] = {"site_id": sid, "kind": kind, "item_ids": [i.id for i in items], "dates": [d.isoformat() for d in dates], "year": year,
-                         "mosaic": True, "status": chip_status(info), "note": note, "file": str(out.relative_to(PROJECT)), **rec,
+                         "mosaic": True, "status": chip_status(info), "title_style": TITLE_STYLE, "note": note, "file": str(out.relative_to(PROJECT)), **rec,
                          **{k: info[k] for k in ("tiles_offered", "tiles_read", "errors", "stopped")},
                          "read_at": dt.datetime.now().isoformat(timespec="seconds")}
     save_manifest(man)

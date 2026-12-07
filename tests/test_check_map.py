@@ -69,3 +69,25 @@ def test_popup_and_tooltip_text_cannot_close_a_javascript_template_string():
     row = dict(ROW, name="Site `x` ${alert(1)}")
     out = check_map.popup_html(row, None, "not scored")
     assert "`" not in out and "${" not in out
+
+
+def test_outside_scripts_and_style_sheets_are_pinned_with_integrity_hashes():
+    page = ('<script src="https://cdn.example/a.js"></script>\n'
+            '<link rel="stylesheet" href="https://cdn.example/a.css"/>\n<script>var x = 1;</script>')
+    out = check_map.pin(page, {"https://cdn.example/a.js": "sha384-AAA", "https://cdn.example/a.css": "sha384-BBB"})
+    assert '<script src="https://cdn.example/a.js" integrity="sha384-AAA" crossorigin="anonymous"></script>' in out
+    assert '<link rel="stylesheet" href="https://cdn.example/a.css" integrity="sha384-BBB" crossorigin="anonymous"/>' in out
+    assert "<script>var x = 1;</script>" in out
+
+
+def test_an_outside_file_with_no_recorded_hash_is_an_error():
+    import pytest
+    with pytest.raises(ValueError, match="b.js"):
+        check_map.pin('<script src="https://cdn.example/b.js"></script>', {})
+
+
+def test_the_public_map_on_file_loads_nothing_from_outside_without_a_hash():
+    import re
+    page = check_map.OUT_PUBLIC.read_text()
+    tags = re.findall(r'<(?:script|link)[^>]*(?:src|href)="https?://[^"]+"[^>]*>', page)
+    assert tags and all('integrity="sha384-' in t for t in tags)
