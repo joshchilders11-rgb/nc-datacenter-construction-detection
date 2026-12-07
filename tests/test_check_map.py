@@ -91,3 +91,22 @@ def test_the_public_map_on_file_loads_nothing_from_outside_without_a_hash():
     page = check_map.OUT_PUBLIC.read_text()
     tags = re.findall(r'<(?:script|link)[^>]*(?:src|href)="https?://[^"]+"[^>]*>', page)
     assert tags and all('integrity="sha384-' in t for t in tags)
+
+
+def test_unpinned_outside_files_are_found_by_a_real_parser_in_every_spelling():
+    page = ("<script src='https://cdn.example/a.js'></script><SCRIPT SRC=//cdn.example/b.js></SCRIPT>"
+            '<link href="https://cdn.example/c.css" rel="stylesheet">'
+            '<script src="https://cdn.example/ok.js" integrity="sha384-AAA" crossorigin="anonymous"></script>'
+            "<style>@font-face{src:url('https://cdn.example/f.woff')}</style><script src=\"local.js\"></script>")
+    assert check_map.outside_unpinned(page) == ["https://cdn.example/a.js", "//cdn.example/b.js", "https://cdn.example/c.css",
+                                                "https://cdn.example/f.woff"]
+
+
+def test_the_unused_icon_font_block_is_removed():
+    page = "<style>@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.example/g.eot');}\n.x{color:red}</style>"
+    out = check_map.drop_icon_fonts(page)
+    assert "@font-face" not in out and ".x{color:red}" in out
+
+
+def test_the_public_map_on_file_has_no_unpinned_outside_file():
+    assert check_map.outside_unpinned(check_map.OUT_PUBLIC.read_text()) == []

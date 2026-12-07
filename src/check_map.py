@@ -149,6 +149,52 @@ def pin(page, table):
     return re.sub(r'<(?:script|link)[^>]*(?:src|href)="(https?://[^"]+)"[^>]*>', sub, page)
 
 
+def drop_icon_fonts(page):
+    """Remove the @font-face rule for the marker-icon font, which this map never uses and
+    which would otherwise name font files on a CDN that cannot carry an integrity hash."""
+    import re
+    return re.sub(r"@font-face\s*\{[^}]*\}", "", page)
+
+
+def outside_unpinned(page):
+    """Every file the page would load from another site without an integrity hash: scripts and
+    style sheets (read with a real HTML parser, any quoting or case) and url(...) in styles.
+    Map tiles are fetched by the map code at run time and are images, not code; they are not listed."""
+    import re
+    from html.parser import HTMLParser
+    found = []
+
+    def outside(u):
+        return bool(u) and u.strip().lower().startswith(("http://", "https://", "//"))
+
+    class P(HTMLParser):
+        in_style = False
+
+        def handle_starttag(self, tag, attrs):
+            a = dict(attrs)
+            self.in_style = tag == "style"
+            url = a.get("src") if tag == "script" else a.get("href") if tag == "link" else None
+            if outside(url) and not str(a.get("integrity") or "").startswith("sha"):
+                found.append(url)
+            if a.get("style"):
+                self.css(a["style"])
+
+        def handle_endtag(self, tag):
+            if tag == "style":
+                self.in_style = False
+
+        def handle_data(self, data):
+            if self.in_style:
+                self.css(data)
+
+        def css(self, text):
+            found.extend(u for u in re.findall(r"url\(\s*['\"]?([^'\")\s]+)", text) if outside(u))
+            found.extend(u for u in re.findall(r"@import\s+['\"]([^'\"]+)", text) if outside(u))
+
+    P().feed(page)
+    return found
+
+
 def safe(x):
     """Escape a value for a popup or tooltip. folium writes these inside JavaScript backtick
     strings, so backticks and dollar signs are escaped as well as HTML characters."""
@@ -250,7 +296,11 @@ def build(public=False):
         f'<div style="margin-top:6px;max-width:360px;color:{palette.MUTED}">{note} {basemap["note"]}</div></div>'))
     out = OUT_PUBLIC if public else OUT_ALL
     table = {k: v for k, v in json.loads(INTEGRITY.read_text()).items() if not k.startswith("_")}
-    Path(out).write_text(pin(m.get_root().render(), table))
+    page = pin(drop_icon_fonts(m.get_root().render()), table)
+    left = outside_unpinned(page)
+    if left:
+        raise ValueError(f"the map would load files from another site with no integrity hash: {left}")
+    Path(out).write_text(page)
     print(f"wrote {out}; basemap {[l['name'] for l in basemap['layers']]}; views {list(views)}; counts {counts}; left out {left_out}")
     return out
 
