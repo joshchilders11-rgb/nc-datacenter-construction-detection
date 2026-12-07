@@ -98,7 +98,7 @@ def test_unpinned_outside_files_are_found_by_a_real_parser_in_every_spelling():
             '<link href="https://cdn.example/c.css" rel="stylesheet">'
             '<script src="https://cdn.example/ok.js" integrity="sha384-AAA" crossorigin="anonymous"></script>'
             "<style>@font-face{src:url('https://cdn.example/f.woff')}</style><script src=\"local.js\"></script>")
-    assert check_map.outside_unpinned(page) == ["https://cdn.example/a.js", "//cdn.example/b.js", "https://cdn.example/c.css",
+    assert check_map.outside_unpinned(page) == ["https://cdn.example/a.js", "//cdn.example/b.js", "https://cdn.example/c.css", "https://cdn.example/ok.js",
                                                 "https://cdn.example/f.woff"]
 
 
@@ -110,3 +110,10 @@ def test_the_unused_icon_font_block_is_removed():
 
 def test_the_public_map_on_file_has_no_unpinned_outside_file():
     assert check_map.outside_unpinned(check_map.OUT_PUBLIC.read_text()) == []
+
+
+def test_a_malformed_integrity_value_does_not_count_as_pinned():
+    bad = '<script src="https://cdn.example/a.js" integrity="sha" crossorigin="anonymous"></script>'
+    nocors = '<script src="https://cdn.example/b.js" integrity="sha384-' + "A" * 64 + '"></script>'
+    good = '<script src="https://cdn.example/c.js" integrity="sha384-' + "A" * 64 + '" crossorigin="anonymous"></script>'
+    assert check_map.outside_unpinned(bad + nocors + good) == ["https://cdn.example/a.js", "https://cdn.example/b.js"]

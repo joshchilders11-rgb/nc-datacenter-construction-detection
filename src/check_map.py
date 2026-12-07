@@ -174,7 +174,8 @@ def outside_unpinned(page):
             a = dict(attrs)
             self.in_style = tag == "style"
             url = a.get("src") if tag == "script" else a.get("href") if tag == "link" else None
-            if outside(url) and not str(a.get("integrity") or "").startswith("sha"):
+            pinned = re.fullmatch(r"sha(256|384|512)-[A-Za-z0-9+/]{43,}={0,2}", str(a.get("integrity") or "")) and a.get("crossorigin") == "anonymous"
+            if outside(url) and not pinned:
                 found.append(url)
             if a.get("style"):
                 self.css(a["style"])
