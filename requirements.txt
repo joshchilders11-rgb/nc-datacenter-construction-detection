@@ -1,11 +1,13 @@
 # Pinned from the project venv on 2026-12-04 (Python 3.12.13, created with uv). Install: python -m pip install -r requirements.txt
 branca==0.8.2
 dask==2026.11.0
+defusedxml==0.7.1
 folium==1.0.0
 geopandas==1.2.1
 ImageIO==2.38.2
 matplotlib==3.11.2
 numpy==2.5.5
+odc-geo==0.5.4
 odc-stac==0.5.3
 pandas==2.3.3
 pillow==13.0.0
