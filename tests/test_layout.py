@@ -47,3 +47,27 @@ def test_index_takes_its_colors_from_the_shared_palette_only():
     build_pages.main([])
     assert (ROOT / "docs" / "assets" / "palette.css").read_text() == build_css.css_variables()
     assert not re.findall(r"#[0-9a-fA-F]{6}\b", (ROOT / "style" / "site.css").read_text())
+
+
+def test_readme_says_how_to_reproduce_and_names_each_outside_data_source():
+    text = (ROOT / "README.md").read_text()
+    how = text.split("## How to reproduce")[1].split("\n## ")[0]
+    for needed in ("Python 3.12", "requirements.txt", "data/raw/boundaries", "data/raw/parcels", "python -m pytest"):
+        assert needed in how, needed
+    order = [how.index(f"`{s}`") for s in ("build_sites.py", "run_series.py", "calibrate.py", "detect.py", "score.py", "build_readme.py", "build_pages.py")]
+    assert order == sorted(order)
+    lic = text.split("## Data sources and licenses")[1].split("\n## ")[0]
+    for needed in ("LICENSE", "LICENSE-data", "Copernicus Sentinel", "NAIP", "Impact Observatory", "Census", "NC OneMap",
+                   "Loudoun", "Prince William", "Greenville", "York", "Dorchester", "Douglas", "Rockdale", "Fulton", "keeps its own terms"):
+        assert needed in lic, needed
+
+
+def test_readme_explains_the_commit_hashes_in_result_manifests():
+    text = (ROOT / "README.md").read_text()
+    assert "code_commit" in text and "combined repository" in text
+
+
+def test_license_files_are_mit_for_code_and_cc_by_for_my_data():
+    assert (ROOT / "LICENSE").read_text().startswith("MIT License")
+    data = (ROOT / "LICENSE-data").read_text()
+    assert "Attribution 4.0 International" in data and "third-party data, which keeps its own terms" in data

@@ -102,9 +102,45 @@ Rules worth testing, each of which must be tested on new held-out sites and not 
 5. **More North Carolina controls** as the current announced sites acquire dates, so the validation is in the geography the question is about.
 6. **A calibrated cleared-area step** with its pixel thresholds frozen from the calibration half before any site is digitized.
 
-## Reproducing
+## How to reproduce
 
-`requirements.txt` pins the environment. `python -m pytest tests -q` runs {{test_count}} tests; each names the fault it catches and the site-table checks are also run on a copy with one fault planted. The pipeline, in order: `build_sites.py`, `sample_random_parcels.py`, `run_series.py`, `calibrate.py`, `detect.py`, `score.py`, `naip_chips.py`, `plots.py`, `statewide_map.py`, `validation_figure.py`, `check_map.py --public`, `build_readme.py`. `docs/SCOPING_MEMO.md` holds the plan, the validation rules, the measured sizes and licenses, every blocked source and every deviation.
+Python 3.12 (the results here were made with 3.12.13).
+
+```bash
+python -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+python -m pytest tests -q
+```
+
+`python -m pytest tests -q` runs {{test_count}} tests. None of them needs the raw data or a connection, so all of them run on a fresh clone. Each names the fault it catches, and the site-table checks are also run on a copy with one fault planted.
+
+A fresh clone has the code, the site table, every measured series, the frozen thresholds, the result tables and the figures. It does not have two folders that git ignores:
+
+| Put here | What | Where to get it |
+|---|---|---|
+| `data/raw/boundaries/cb_2024_us_state_20m/` and `data/raw/boundaries/cb_2024_us_county_5m/` | Census cartographic boundary files for 2024, unzipped; used only by `statewide_map.py` | `https://www2.census.gov/geo/tiger/GENZ2024/shp/` |
+| `data/raw/parcels/<state>/<site>.geojson` | One parcel outline file per site, saved from the county parcel layers named under Data | The layer address and the exact query for every site are logged in `docs/geometry_2026-12-04/`. There is no single script that fetches them all again |
+| `data/raw/parcels/random/` | Outlines of the random undeveloped parcels | `sample_random_parcels.py` draws and saves them from the same layers (seed 20261204) |
+
+The pipeline, in order: `build_sites.py`, `sample_random_parcels.py`, `run_series.py`, `calibrate.py`, `detect.py`, `score.py`, `naip_chips.py`, `plots.py`, `statewide_map.py`, `validation_figure.py`, `check_map.py --public`, `build_readme.py`, `build_pages.py`. Three things to know before running it end to end:
+
+- `run_series.py` and `naip_chips.py` read imagery over the network from the Microsoft Planetary Computer and need the parcel outlines. The full run read {{total_gb}} GB against a {{cap_gb}} GB cap, so a second full run would go past the cap recorded in `outputs/series/budget.json`.
+- `calibrate.py` refuses to overwrite the frozen thresholds in `data/thresholds.json`. That is on purpose: the rule was fixed before the results were seen.
+- `detect.py`, `score.py`, `plots.py`, `validation_figure.py`, `build_readme.py` and `build_pages.py` work from the committed series and result files alone. `detect.py` stamps each result file with the time it ran, so rerunning it changes that one line in every file.
+
+The series and result manifests carry a `code_commit` value. Those are commit hashes from the earlier combined repository this one was split from, so they do not match any commit here; the table of old and new hashes is kept in that repository. `docs/SCOPING_MEMO.md` holds the plan, the validation rules, the measured sizes and licenses, every blocked source and every deviation. `maintenance/count_signed_urls.sh` checks that no signed storage address is in the history outside the test files.
+
+## Data sources and licenses
+
+The code is under the MIT License (`LICENSE`). The site table, result tables, series, figures, maps and notes I made are under CC BY 4.0 (`LICENSE-data`). Third-party data keeps its own terms and is not relicensed here:
+
+- **Copernicus Sentinel-2 and Sentinel-1** (European Space Agency), read through the Microsoft Planetary Computer under the Copernicus Sentinel data terms. The figures contain modified Copernicus Sentinel data 2016 to 2026. The Sentinel-1 RTC product is processed by Catalyst (CC-BY-4.0).
+- **NAIP aerial photographs** (USDA Farm Service Agency), public domain; the chips in `outputs/chips/` and the animation are cut from them.
+- **Impact Observatory 10 m annual land cover** (CC-BY-4.0), used for the land cover of the comparison rings.
+- **County and state parcel layers**: NC OneMap statewide parcels (free and unrestricted use policy) and the county layers of Loudoun, Prince William, Greenville, York, Dorchester, Douglas, Rockdale and Fulton. Their terms differ, the raw layers are not in the repository, and the interactive map shows a polygon only where the layer's terms allow it.
+- **U.S. Census Bureau cartographic boundary files**, used for the state and county lines on the statewide map.
+- **USGS The National Map** base maps in the interactive map, loaded from USGS when the map is opened.
+- **Public records** quoted in the site table (county, state, court and SEC records, permit portals, developer pages) belong to the bodies that issued them; each row links to its source.
 
 ## What is not here
 
