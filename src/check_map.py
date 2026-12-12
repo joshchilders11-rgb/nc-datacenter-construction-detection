@@ -30,7 +30,7 @@ import geopandas as gpd
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "style"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "style"))
 import palette  # noqa: E402  (colors: edit style/palette.py)
 from run_series import load_all_parcels, load_sites, random_rows, site_geometry  # noqa: E402
 import labels  # noqa: E402

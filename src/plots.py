@@ -22,7 +22,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "style"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "style"))
 import palette  # noqa: E402  (fonts and colors: edit style/portfolio.mplstyle or style/palette.py)
 import validate  # noqa: E402
 from run_series import load_sites, random_rows  # noqa: E402

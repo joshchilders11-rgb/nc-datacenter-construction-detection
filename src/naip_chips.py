@@ -40,7 +40,7 @@ from rasterio.windows import from_bounds  # noqa: E402
 from shapely.geometry import box  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "style"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "style"))
 import palette  # noqa: E402  (fonts and colors: edit style/portfolio.mplstyle or style/palette.py)
 import labels  # noqa: E402
 

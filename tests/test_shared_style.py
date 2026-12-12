@@ -5,7 +5,7 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 SRC = Path(__file__).resolve().parents[1] / "src"
 FIGURE_SCRIPTS = ("plots.py", "statewide_map.py", "validation_figure.py", "naip_chips.py", "check_map.py")
 sys.path.insert(0, str(ROOT / "style"))

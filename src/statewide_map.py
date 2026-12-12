@@ -24,7 +24,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "style"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "style"))
 import palette  # noqa: E402
 from run_series import load_all_parcels, load_sites  # noqa: E402
 

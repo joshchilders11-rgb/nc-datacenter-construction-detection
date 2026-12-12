@@ -8,7 +8,7 @@
 - **The answer.** Not reliably. A rule fixed before any image was read found the clearing at {{detected}} of {{positives_scored}} sites with a construction date on the public record ({{detection_pct}} percent; the target was 80). It did stay quiet where nothing was built: {{false_alarms}} false alarms on {{negatives_scored}} undeveloped parcels ({{false_alarm_pct}} percent; the ceiling was 10).
 - **Why it matters.** North Carolina has dozens of announced projects, and permits say what is planned, not whether ground has been broken. A method that misses most known sites cannot be used to say a site is untouched, so a "not detected" on the map above is not evidence of no construction.
 
-[Read the details](#the-answer-in-more-detail), look at the [validation figure](#results), or open the interactive map (`outputs/results_map.html`, also on the project site under `docs/`).
+[Read the details](#the-answer-in-more-detail), look at the [validation figure](#results), or open the interactive map (`outputs/results_map.html`; a copy with a short index page is in `docs/`, laid out for GitHub Pages).
 
 ## The answer in more detail
 
@@ -109,3 +109,11 @@ Rules worth testing, each of which must be tested on new held-out sites and not 
 ## What is not here
 
 Raw imagery and parcel layers (`data/raw/` is ignored by git), owner names from parcel records, anything from commercial listing services or from a source that returned 403 or an interstitial (memo Section 9), the full check map that includes non-redistributable polygons, a cleared area for any site, and any rule tuned after the results were seen.
+
+## Related repositories
+
+- [nc-datacenter-tracker](https://github.com/joshchilders11-rgb/nc-datacenter-tracker): a tracker of announced North Carolina data-center sites that reuses this site table and imagery code (in progress).
+- [nc-data-center-moratoria](https://github.com/joshchilders11-rgb/nc-data-center-moratoria): what North Carolina local governments have decided about new data centers.
+- [nc-coal-plant-proximity](https://github.com/joshchilders11-rgb/nc-coal-plant-proximity): how many people live near North Carolina's coal-capable plants. It shares this repository's figure style (`style/`).
+
+This repository was split from a combined portfolio repository on 2026-12-12 with its history kept.

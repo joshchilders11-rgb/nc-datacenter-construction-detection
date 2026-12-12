@@ -1,0 +1,35 @@
+/* Layout and type for the docs/ pages. No colors here: every color is a variable from
+   docs/assets/palette.css, which src/build_pages.py writes from style/palette.py. */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--surface); line-height: 1.55; font-size: 17px; }
+main, header.site, footer.site { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+header.site { padding-top: 28px; padding-bottom: 14px; border-bottom: 1px solid var(--grid); display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+header.site a.home { font-weight: 700; color: var(--ink); text-decoration: none; font-size: 18px; }
+header.site nav a { margin-left: 18px; color: var(--muted); text-decoration: none; font-size: 15px; }
+header.site nav a:hover, header.site nav a[aria-current] { color: var(--ink); }
+a { color: var(--blue); }
+h1 { font-size: 34px; line-height: 1.2; margin: 40px 0 10px; text-wrap: balance; }
+h2 { font-size: 22px; margin: 44px 0 12px; }
+p.lede { font-size: 20px; color: var(--muted); margin: 0 0 28px; max-width: 46em; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; margin: 26px 0; padding: 0; list-style: none; }
+.card { border: 1px solid var(--grid); border-radius: 8px; overflow: hidden; background: var(--surface); display: flex; flex-direction: column; }
+.card .thumb { position: relative; overflow: hidden; aspect-ratio: 16 / 10; background: var(--land); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 14px; border-bottom: 1px solid var(--grid); }
+.card .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+.card .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.card h3 { margin: 0; font-size: 18px; }
+.card p { margin: 0; font-size: 15px; }
+.card p.todo { color: var(--muted); font-style: italic; }
+.card a.open { margin-top: auto; font-size: 15px; font-weight: 600; text-decoration: none; }
+.tag { display: inline-block; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--rule); border-radius: 999px; padding: 1px 9px; }
+ul.short { padding-left: 20px; max-width: 46em; }
+ul.short li { margin-bottom: 10px; }
+figure { margin: 26px 0; }
+figure img { max-width: 100%; height: auto; border: 1px solid var(--grid); border-radius: 6px; display: block; }
+figcaption { color: var(--muted); font-size: 14px; margin-top: 6px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+.gallery figure { margin: 0; }
+.gallery.wide { grid-template-columns: 1fr; }
+a.button { display: inline-block; border: 1px solid var(--ink); color: var(--ink); border-radius: 6px; padding: 8px 16px; text-decoration: none; font-weight: 600; font-size: 15px; }
+a.button:hover { background: var(--land); }
+code { background: var(--land-faint); border: 1px solid var(--grid); border-radius: 4px; padding: 0 4px; font-size: 0.9em; }
+footer.site { margin-top: 56px; padding-top: 16px; padding-bottom: 40px; border-top: 1px solid var(--grid); color: var(--muted); font-size: 14px; }
