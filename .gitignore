@@ -12,3 +12,5 @@ outputs/check_map.html
 outputs/series/logs/
 outputs/chips/superseded_per_date/
 outputs/chips/*.log
+# v2 raw inputs (county layer downloads, parcel outlines)
+v2/data/raw/

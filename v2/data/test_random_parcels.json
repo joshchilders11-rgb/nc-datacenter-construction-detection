@@ -1,0 +1,681 @@
+{
+ "rules": {
+  "n_per_site": 2,
+  "seed": 20261214,
+  "area_factor": 2.0,
+  "acreage_screen_factors": [
+   0.4,
+   2.5
+  ],
+  "min_distance_m": 600.0,
+  "land_cover": "io-lulc-annual-v02 dominant class, year before the event, nodata ignored",
+  "kept_away_from": "development site parcels, development random parcels, test positives, negatives already drawn",
+  "skipped": "parcels in a county data-center inventory",
+  "order": "test positives in table order; candidates in the seeded permutation of the layer's object ids",
+  "halves": "none; every accepted parcel is a test negative"
+ },
+ "sites": {
+  "t_lou_030292034000": {
+   "site_id": "t_lou_030292034000",
+   "status": "ok",
+   "state": "VA",
+   "county": "Loudoun",
+   "layer": "https://logis.loudoun.gov/gis/rest/services/COL/LandRecords/MapServer/5",
+   "ids_in_layer": 132925,
+   "ids_fetched": "2026-12-04T13:18:47",
+   "seed": 20261214,
+   "site_area_ha": 3.894,
+   "site_lulc_class": 7,
+   "lulc_year": 2023,
+   "epsg": 32618,
+   "counters": {
+    "examined": 2000,
+    "null_acreage": 0,
+    "passed_acreage_screen": 155,
+    "land_cover_reads": 2,
+    "skipped_inventory": 1
+   },
+   "rejected_by_reason": {
+    "area": 1
+   },
+   "accepted": [
+    {
+     "random_id": "t_lou_030292034000_n0",
+     "parcel_id": "007492101000",
+     "oid": 470,
+     "county_acres": 5.719,
+     "area_ha": 2.331,
+     "lulc_class": 7,
+     "centroid_lonlat": [
+      -77.35082,
+      39.03643
+     ]
+    },
+    {
+     "random_id": "t_lou_030292034000_n1",
+     "parcel_id": "117391602000",
+     "oid": 1966,
+     "county_acres": 13.706,
+     "area_ha": 5.613,
+     "lulc_class": 7,
+     "centroid_lonlat": [
+      -77.49913,
+      39.03579
+     ]
+    }
+   ],
+   "layer_bytes": 611566,
+   "layer_requests": 2,
+   "finished": "2026-12-14T16:21:58",
+   "land_cover_bytes": 439296
+  },
+  "t_lou_030296913000": {
+   "site_id": "t_lou_030296913000",
+   "status": "ok",
+   "state": "VA",
+   "county": "Loudoun",
+   "layer": "https://logis.loudoun.gov/gis/rest/services/COL/LandRecords/MapServer/5",
+   "ids_in_layer": 132925,
+   "ids_fetched": "2026-12-04T13:18:47",
+   "seed": 20261214,
+   "site_area_ha": 3.933,
+   "site_lulc_class": 7,
+   "lulc_year": 2017,
+   "epsg": 32618,
+   "counters": {
+    "examined": 2000,
+    "null_acreage": 0,
+    "passed_acreage_screen": 155,
+    "land_cover_reads": 17,
+    "skipped_inventory": 1
+   },
+   "rejected_by_reason": {
+    "area": 6,
+    "distance": 3,
+    "land_cover": 15
+   },
+   "accepted": [
+    {
+     "random_id": "t_lou_030296913000_n0",
+     "parcel_id": "156288456000",
+     "oid": 32017,
+     "county_acres": 8.768,
+     "area_ha": 3.55,
+     "lulc_class": 7,
+     "centroid_lonlat": [
+      -77.52182,
+      39.01308
+     ]
+    },
+    {
+     "random_id": "t_lou_030296913000_n1",
+     "parcel_id": "097151457000",
+     "oid": 34095,
+     "county_acres": 5.29,
+     "area_ha": 2.142,
+     "lulc_class": 7,
+     "centroid_lonlat": [
+      -77.494,
+      38.91249
+     ]
+    }
+   ],
+   "layer_bytes": 611398,
+   "layer_requests": 2,
+   "finished": "2026-12-14T16:22:14",
+   "land_cover_bytes": 1799168
+  },
+  "t_lou_043171795000": {
+   "site_id": "t_lou_043171795000",
+   "status": "ok",
+   "state": "VA",
+   "county": "Loudoun",
+   "layer": "https://logis.loudoun.gov/gis/rest/services/COL/LandRecords/MapServer/5",
+   "ids_in_layer": 132925,
+   "ids_fetched": "2026-12-04T13:18:47",
+   "seed": 20261214,
+   "site_area_ha": 6.08,
+   "site_lulc_class": 7,
+   "lulc_year": 2023,
+   "epsg": 32618,
+   "counters": {
+    "examined": 2000,
+    "null_acreage": 0,
+    "passed_acreage_screen": 108,
+    "land_cover_reads": 15,
+    "skipped_inventory": 1
+   },
+   "rejected_by_reason": {
+    "distance": 3,
+    "land_cover": 13,
+    "area": 2
+   },
+   "accepted": [
+    {
+     "random_id": "t_lou_043171795000_n0",
+     "parcel_id": "559206193000",
+     "oid": 12779,
+     "county_acres": 13.079,
+     "area_ha": 5.264,
+     "lulc_class": 7,
+     "centroid_lonlat": [
+      -77.74704,
+      39.09202
+     ]
+    },
+    {
+     "random_id": "t_lou_043171795000_n1",
+     "parcel_id": "123357790000",
+     "oid": 37579,
+     "county_acres": 29.914,
+     "area_ha": 12.112,
+     "lulc_class": 7,
+     "centroid_lonlat": [
+      -77.51217,
+      38.9702
+     ]
+    }
+   ],
+   "layer_bytes": 394741,
+   "layer_requests": 2,
+   "finished": "2026-12-14T16:22:23",
+   "land_cover_bytes": 1506304
+  },
+  "t_lou_043176560000": {
+   "site_id": "t_lou_043176560000",
+   "status": "ok",
+   "state": "VA",
+   "county": "Loudoun",
+   "layer": "https://logis.loudoun.gov/gis/rest/services/COL/LandRecords/MapServer/5",
+   "ids_in_layer": 132925,
+   "ids_fetched": "2026-12-04T13:18:47",
+   "seed": 20261214,
+   "site_area_ha": 5.375,
+   "site_lulc_class": 2,
+   "lulc_year": 2023,
+   "epsg": 32618,
+   "counters": {
+    "examined": 2000,
+    "null_acreage": 0,
+    "passed_acreage_screen": 115,
+    "land_cover_reads": 3,
+    "skipped_inventory": 1
+   },
+   "rejected_by_reason": {
+    "area": 2,
+    "distance": 2,
+    "land_cover": 1
+   },
+   "accepted": [
+    {
+     "random_id": "t_lou_043176560000_n0",
+     "parcel_id": "465494968000",
+     "oid": 3257,
+     "county_acres": 10.359,
+     "area_ha": 4.195,
+     "lulc_class": 2,
+     "centroid_lonlat": [
+      -77.68893,
+      39.0092
+     ]
+    },
+    {
+     "random_id": "t_lou_043176560000_n1",
+     "parcel_id": "524272158000",
+     "oid": 5073,
+     "county_acres": 19.219,
+     "area_ha": 7.795,
+     "lulc_class": 2,
+     "centroid_lonlat": [
+      -77.73769,
+      39.12385
+     ]
+    }
+   ],
+   "layer_bytes": 417704,
+   "layer_requests": 2,
+   "finished": "2026-12-14T16:22:25",
+   "land_cover_bytes": 313344
+  },
+  "t_lou_044155625000": {
+   "site_id": "t_lou_044155625000",
+   "status": "ok",
+   "state": "VA",
+   "county": "Loudoun",
+   "layer": "https://logis.loudoun.gov/gis/rest/services/COL/LandRecords/MapServer/5",
+   "ids_in_layer": 132925,
+   "ids_fetched": "2026-12-04T13:18:47",
+   "seed": 20261214,
+   "site_area_ha": 2.938,
+   "site_lulc_class": 7,
+   "lulc_year": 2023,
+   "epsg": 32618,
+   "counters": {
+    "examined": 2000,
+    "null_acreage": 0,
+    "passed_acreage_screen": 230,
+    "land_cover_reads": 7,
+    "skipped_inventory": 1
+   },
+   "rejected_by_reason": {
+    "distance": 4,
+    "area": 5,
+    "land_cover": 5
+   },
+   "accepted": [
+    {
+     "random_id": "t_lou_044155625000_n0",
+     "parcel_id": "098391171000",
+     "oid": 27,
+     "county_acres": 4.59,
+     "area_ha": 1.858,
+     "lulc_class": 7,
+     "centroid_lonlat": [
+      -77.4805,
+      38.90489
+     ]
+    },
+    {
+     "random_id": "t_lou_044155625000_n1",
+     "parcel_id": "263403156000",
+     "oid": 10038,
+     "county_acres": 5.206,
+     "area_ha": 2.102,
+     "lulc_class": 7,
+     "centroid_lonlat": [
+      -77.57761,
+      39.20528
+     ]
+    }
+   ],
+   "layer_bytes": 679091,
+   "layer_requests": 3,
+   "finished": "2026-12-14T16:22:30",
+   "land_cover_bytes": 663552
+  },
+  "t_lou_044461959000": {
+   "site_id": "t_lou_044461959000",
+   "status": "ok",
+   "state": "VA",
+   "county": "Loudoun",
+   "layer": "https://logis.loudoun.gov/gis/rest/services/COL/LandRecords/MapServer/5",
+   "ids_in_layer": 132925,
+   "ids_fetched": "2026-12-04T13:18:47",
+   "seed": 20261214,
+   "site_area_ha": 17.441,
+   "site_lulc_class": 7,
+   "lulc_year": 2023,
+   "epsg": 32618,
+   "counters": {
+    "examined": 4000,
+    "null_acreage": 0,
+    "passed_acreage_screen": 90,
+    "land_cover_reads": 49,
+    "skipped_inventory": 0
+   },
+   "rejected_by_reason": {
+    "area": 14,
+    "land_cover": 47,
+    "distance": 7
+   },
+   "accepted": [
+    {
+     "random_id": "t_lou_044461959000_n0",
+     "parcel_id": "230170159000",
+     "oid": 109547,
+     "county_acres": 21.77,
+     "area_ha": 8.835,
+     "lulc_class": 7,
+     "centroid_lonlat": [
+      -77.56907,
+      39.11992
+     ]
+    },
+    {
+     "random_id": "t_lou_044461959000_n1",
+     "parcel_id": "168203421000",
+     "oid": 83033,
+     "county_acres": 25.852,
+     "area_ha": 11.681,
+     "lulc_class": 7,
+     "centroid_lonlat": [
+      -77.51839,
+      38.88054
+     ]
+    }
+   ],
+   "layer_bytes": 504199,
+   "layer_requests": 4,
+   "finished": "2026-12-14T16:23:01",
+   "land_cover_bytes": 3062784
+  },
+  "t_lou_061285496000": {
+   "site_id": "t_lou_061285496000",
+   "status": "ok",
+   "state": "VA",
+   "county": "Loudoun",
+   "layer": "https://logis.loudoun.gov/gis/rest/services/COL/LandRecords/MapServer/5",
+   "ids_in_layer": 132925,
+   "ids_fetched": "2026-12-04T13:18:47",
+   "seed": 20261214,
+   "site_area_ha": 6.218,
+   "site_lulc_class": 7,
+   "lulc_year": 2020,
+   "epsg": 32618,
+   "counters": {
+    "examined": 2000,
+    "null_acreage": 0,
+    "passed_acreage_screen": 109,
+    "land_cover_reads": 25,
+    "skipped_inventory": 1
+   },
+   "rejected_by_reason": {
+    "distance": 9,
+    "land_cover": 23,
+    "area": 5
+   },
+   "accepted": [
+    {
+     "random_id": "t_lou_061285496000_n0",
+     "parcel_id": "158492983000",
+     "oid": 52731,
+     "county_acres": 9.159,
+     "area_ha": 3.67,
+     "lulc_class": 7,
+     "centroid_lonlat": [
+      -77.51955,
+      38.99657
+     ]
+    },
+    {
+     "random_id": "t_lou_061285496000_n1",
+     "parcel_id": "014270306000",
+     "oid": 58371,
+     "county_acres": 8.97,
+     "area_ha": 3.622,
+     "lulc_class": 7,
+     "centroid_lonlat": [
+      -77.38005,
+      39.00968
+     ]
+    }
+   ],
+   "layer_bytes": 395264,
+   "layer_requests": 2,
+   "finished": "2026-12-14T16:23:18",
+   "land_cover_bytes": 2057216
+  },
+  "t_lou_063494014000": {
+   "site_id": "t_lou_063494014000",
+   "status": "ok",
+   "state": "VA",
+   "county": "Loudoun",
+   "layer": "https://logis.loudoun.gov/gis/rest/services/COL/LandRecords/MapServer/5",
+   "ids_in_layer": 132925,
+   "ids_fetched": "2026-12-04T13:18:47",
+   "seed": 20261214,
+   "site_area_ha": 9.499,
+   "site_lulc_class": 11,
+   "lulc_year": 2020,
+   "epsg": 32618,
+   "counters": {
+    "examined": 2000,
+    "null_acreage": 0,
+    "passed_acreage_screen": 92,
+    "land_cover_reads": 2,
+    "skipped_inventory": 0
+   },
+   "rejected_by_reason": {
+    "distance": 3,
+    "area": 5
+   },
+   "accepted": [
+    {
+     "random_id": "t_lou_063494014000_n0",
+     "parcel_id": "596206551000",
+     "oid": 14877,
+     "county_acres": 13.399,
+     "area_ha": 5.293,
+     "lulc_class": 11,
+     "centroid_lonlat": [
+      -77.76835,
+      39.00355
+     ]
+    },
+    {
+     "random_id": "t_lou_063494014000_n1",
+     "parcel_id": "074306111000",
+     "oid": 23987,
+     "county_acres": 22.5,
+     "area_ha": 9.214,
+     "lulc_class": 11,
+     "centroid_lonlat": [
+      -77.47033,
+      39.22216
+     ]
+    }
+   ],
+   "layer_bytes": 310992,
+   "layer_requests": 2,
+   "finished": "2026-12-14T16:23:20",
+   "land_cover_bytes": 258048
+  },
+  "t_lou_193281883000": {
+   "site_id": "t_lou_193281883000",
+   "status": "ok",
+   "state": "VA",
+   "county": "Loudoun",
+   "layer": "https://logis.loudoun.gov/gis/rest/services/COL/LandRecords/MapServer/5",
+   "ids_in_layer": 132925,
+   "ids_fetched": "2026-12-04T13:18:47",
+   "seed": 20261214,
+   "site_area_ha": 4.001,
+   "site_lulc_class": 2,
+   "lulc_year": 2023,
+   "epsg": 32618,
+   "counters": {
+    "examined": 2000,
+    "null_acreage": 0,
+    "passed_acreage_screen": 152,
+    "land_cover_reads": 9,
+    "skipped_inventory": 1
+   },
+   "rejected_by_reason": {
+    "area": 6,
+    "distance": 13,
+    "land_cover": 7
+   },
+   "accepted": [
+    {
+     "random_id": "t_lou_193281883000_n0",
+     "parcel_id": "580268121000",
+     "oid": 3950,
+     "county_acres": 6.495,
+     "area_ha": 2.631,
+     "lulc_class": 2,
+     "centroid_lonlat": [
+      -77.78063,
+      39.17828
+     ]
+    },
+    {
+     "random_id": "t_lou_193281883000_n1",
+     "parcel_id": "225383940000",
+     "oid": 37184,
+     "county_acres": 12.039,
+     "area_ha": 4.874,
+     "lulc_class": 2,
+     "centroid_lonlat": [
+      -77.56348,
+      39.1807
+     ]
+    }
+   ],
+   "layer_bytes": 608193,
+   "layer_requests": 2,
+   "finished": "2026-12-14T16:23:26",
+   "land_cover_bytes": 740352
+  },
+  "t_pw_corscale_gainesville_crossing_1": {
+   "site_id": "t_pw_corscale_gainesville_crossing_1",
+   "status": "ok",
+   "state": "VA",
+   "county": "Prince William",
+   "layer": "https://gisweb.pwcva.gov/arcgis/rest/services/GTS/Cadastral/MapServer/2",
+   "ids_in_layer": 160161,
+   "ids_fetched": "2026-12-04T13:18:35",
+   "seed": 20261214,
+   "site_area_ha": 11.378,
+   "site_lulc_class": 2,
+   "lulc_year": 2021,
+   "epsg": 32618,
+   "counters": {
+    "examined": 2000,
+    "null_acreage": 24,
+    "passed_acreage_screen": 23,
+    "land_cover_reads": 2,
+    "skipped_inventory": 0
+   },
+   "rejected_by_reason": {},
+   "accepted": [
+    {
+     "random_id": "t_pw_corscale_gainesville_crossing_1_n0",
+     "parcel_id": "7100-93-9277",
+     "oid": 1710,
+     "county_acres": 25.92136,
+     "area_ha": 10.525,
+     "lulc_class": 2,
+     "centroid_lonlat": [
+      -77.66775,
+      38.87689
+     ]
+    },
+    {
+     "random_id": "t_pw_corscale_gainesville_crossing_1_n1",
+     "parcel_id": "7497-98-9285",
+     "oid": 7233,
+     "county_acres": 17.4882,
+     "area_ha": 6.998,
+     "lulc_class": 2,
+     "centroid_lonlat": [
+      -77.5604,
+      38.80816
+     ]
+    }
+   ],
+   "layer_bytes": 267428,
+   "layer_requests": 2,
+   "finished": "2026-12-14T16:23:29",
+   "land_cover_bytes": 264192
+  },
+  "t_pw_microsoft_hansen_farm": {
+   "site_id": "t_pw_microsoft_hansen_farm",
+   "status": "ok",
+   "state": "VA",
+   "county": "Prince William",
+   "layer": "https://gisweb.pwcva.gov/arcgis/rest/services/GTS/Cadastral/MapServer/2",
+   "ids_in_layer": 160161,
+   "ids_fetched": "2026-12-04T13:18:35",
+   "seed": 20261214,
+   "site_area_ha": 33.668,
+   "site_lulc_class": 2,
+   "lulc_year": 2023,
+   "epsg": 32618,
+   "counters": {
+    "examined": 2000,
+    "null_acreage": 24,
+    "passed_acreage_screen": 6,
+    "land_cover_reads": 2,
+    "skipped_inventory": 0
+   },
+   "rejected_by_reason": {
+    "area": 1
+   },
+   "accepted": [
+    {
+     "random_id": "t_pw_microsoft_hansen_farm_n0",
+     "parcel_id": "7200-72-0650",
+     "oid": 123466,
+     "county_acres": 82.5652,
+     "area_ha": 33.407,
+     "lulc_class": 2,
+     "centroid_lonlat": [
+      -77.64251,
+      38.87982
+     ]
+    },
+    {
+     "random_id": "t_pw_microsoft_hansen_farm_n1",
+     "parcel_id": "7493-35-9065",
+     "oid": 33303,
+     "county_acres": 80.1682,
+     "area_ha": 32.467,
+     "lulc_class": 2,
+     "centroid_lonlat": [
+      -77.58563,
+      38.69007
+     ]
+    }
+   ],
+   "layer_bytes": 227361,
+   "layer_requests": 2,
+   "finished": "2026-12-14T16:23:31",
+   "land_cover_bytes": 273408
+  },
+  "t_nc_microsoft_stover_clt17": {
+   "site_id": "t_nc_microsoft_stover_clt17",
+   "status": "ok",
+   "state": "NC",
+   "county": "Catawba",
+   "layer": "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/1",
+   "ids_in_layer": 93505,
+   "ids_fetched": "2026-12-04T13:18:18",
+   "seed": 20261214,
+   "site_area_ha": 63.874,
+   "site_lulc_class": 11,
+   "lulc_year": 2023,
+   "epsg": 32617,
+   "counters": {
+    "examined": 6000,
+    "null_acreage": 0,
+    "passed_acreage_screen": 20,
+    "land_cover_reads": 10,
+    "skipped_inventory": 0
+   },
+   "rejected_by_reason": {
+    "area": 9,
+    "land_cover": 8
+   },
+   "accepted": [
+    {
+     "random_id": "t_nc_microsoft_stover_clt17_n0",
+     "parcel_id": "367702558657",
+     "oid": 30402331,
+     "county_acres": 96.63,
+     "area_ha": 39.081,
+     "lulc_class": 11,
+     "centroid_lonlat": [
+      -81.10013,
+      35.58839
+     ]
+    },
+    {
+     "random_id": "t_nc_microsoft_stover_clt17_n1",
+     "parcel_id": "376503418482",
+     "oid": 30419888,
+     "county_acres": 252.97,
+     "area_ha": 102.31,
+     "lulc_class": 11,
+     "centroid_lonlat": [
+      -81.1425,
+      35.79575
+     ]
+    }
+   ],
+   "layer_bytes": 625920,
+   "layer_requests": 6,
+   "finished": "2026-12-14T16:23:38",
+   "land_cover_bytes": 944128
+  }
+ }
+}

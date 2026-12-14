@@ -149,7 +149,41 @@ before its total reads pass 30 GB. The running total is kept in `v2/results/budg
 
 ## 9. Deviations
 
-None yet.
+Listed in the order they happened. Items 1 to 6 were decided while the test set was being
+built, after county records were read and before any satellite or aerial image of a test
+site was opened and before any version 2 method was run. Each of items 1 to 4 can only
+remove sites; none adds one.
+
+1. **Twelve months of record after the event.** A site is left out if its event is after
+   2025-12-14, because the permit-type scoring window runs 12 months past the date.
+   Section 3 did not say this.
+2. **An earlier new-building permit removes the parcel.** Section 3, rule 4, said the
+   earliest grading or new-building record "is the event". A building permit does not
+   date clearing, so a parcel whose first new commercial building permit comes before its
+   first clearing record is left out instead (3 parcels).
+3. **A record filed under another main parcel removes the parcel.** The portal lists some
+   land disturbance permits under a parcel while showing a different main parcel. If that
+   is the earliest clearing record, it cannot date this parcel's clearing and cannot be
+   ruled out, so the parcel is left out (17 parcels; 9 of them have such a record dated
+   2014 or later, so at most 9 more parcels could have entered under the literal rule).
+4. **Portal lookups were limited to parcels that pass the distance rule.** 49 inventory
+   parcels within 600 m of a development parcel were not evaluated.
+5. **"Share the same dated record" was read as "have the same event record".** Two
+   touching parcels are one site only if the record that sets their date is the same
+   record. One pair was merged. Other test sites touch or sit close to each other
+   (six pairs under 600 m apart) and stay separate sites with their own dates.
+6. **The test set is smaller than asked.** 12 positives, all Sentinel-era, none in the
+   early group, against the 30 or more asked for. With 12 sites a perfect score has a 95
+   percent Wilson interval of 76 to 100 percent, so the test set cannot show with
+   confidence that an 80 percent target is met. No site has a day-precision
+   groundbreaking date, so the date-error row of Section 7 has no sites under version 1's
+   definition; 9 sites have a day-precision permit-type date, which version 1 scores as a
+   lower bound.
+7. **Tests written after the code, in two places.** `skip_inventory` was first written
+   before its test; it was removed, the tests were written and seen failing, and it was
+   written again. The network drivers (`sample_test_negatives.py` outside that function,
+   `fetch_inventory_parcels.py`, the `main` of `build_test_set.py`) have no unit tests,
+   as in version 1; the committed table is checked by `v2/tests/test_test_set_table.py`.
 
 ## 10. Reviews and limits of this memo
 
