@@ -144,7 +144,7 @@ before its total reads pass 30 GB. The running total is kept in `v2/results/budg
 | Item | Commit | Date |
 |---|---|---|
 | This memo (pre-registration) | the commit that adds this file | 2026-12-14 |
-| Test set (positives and negatives) | to be recorded when Step 1 ends | |
+| Test set (positives and negatives) | `f8bf649` | 2026-12-14 |
 | Final detector, rule and thresholds | to be recorded before the test run | |
 
 ## 9. Deviations
