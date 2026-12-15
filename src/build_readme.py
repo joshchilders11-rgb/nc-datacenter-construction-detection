@@ -73,7 +73,8 @@ def miss_table():
 
 
 def test_count():
-    out = subprocess.run([sys.executable, "-m", "pytest", "--co", "-q"], cwd=PROJECT, capture_output=True, text=True).stdout
+    # Counts tests/ only, the folder the README sentence names; v2/tests is counted in the v2 section.
+    out = subprocess.run([sys.executable, "-m", "pytest", "--co", "-q", "tests"], cwd=PROJECT, capture_output=True, text=True).stdout
     m = re.search(r"(\d+) tests? collected", out)
     return int(m.group(1)) if m else "unknown"
 

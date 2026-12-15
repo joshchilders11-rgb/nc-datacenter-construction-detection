@@ -148,7 +148,7 @@ Raw imagery and parcel layers (`data/raw/` is ignored by git), owner names from 
 
 ## Related repositories
 
-- [nc-datacenter-tracker](https://github.com/joshchilders11-rgb/nc-datacenter-tracker): a tracker of announced North Carolina data-center sites that reuses this site table and imagery code (in progress).
+- NC data-center site tracker (in progress, not yet public): a tracker of announced North Carolina data-center sites that reuses this site table and imagery code.
 - [nc-data-center-moratoria](https://github.com/joshchilders11-rgb/nc-data-center-moratoria): what North Carolina local governments have decided about new data centers.
 - [nc-coal-plant-proximity](https://github.com/joshchilders11-rgb/nc-coal-plant-proximity): how many people live near North Carolina's coal-capable plants. It shares this repository's figure style (`style/`).
 

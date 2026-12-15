@@ -22,6 +22,13 @@ def test_readme_and_template_do_not_link_out_of_the_repository():
         assert not re.search(r"\]\(\.\./|src=\"\.\./|\]\(0[145]-[a-z-]+/", f.read_text()), f.name
 
 
+def test_no_public_file_links_to_the_private_tracker_repository():
+    # The tracker repo is private, so a link to it gives visitors a 404. It is named in plain text.
+    for f in (ROOT / "README.md", ROOT / "docs" / "README.template.md", *ROOT.glob("docs/*.html")):
+        assert "github.com/joshchilders11-rgb/nc-datacenter-tracker" not in f.read_text(), f.name
+    assert "(in progress, not yet public)" in (ROOT / "README.md").read_text()
+
+
 def test_pages_folder_has_the_map_and_an_index_whose_links_all_resolve():
     import build_pages
     build_pages.main([])

@@ -198,3 +198,13 @@ def test_one_line_result_is_one_sentence_with_numbers_from_the_confusion_table()
     s = build_readme.one_line({"detected": 3, "positives_scored": 11, "false_alarms": 2, "negatives_scored": 30})
     assert "3 of 11" in s and "2 false alarms on 30" in s
     assert s.count(". ") == 0 and s.endswith(".")
+
+
+def test_readme_test_count_is_the_count_for_the_command_the_sentence_names():
+    # The sentence says "python -m pytest tests -q", so the number must count tests/ only,
+    # not v2/tests. Fault caught: a count that silently grows when v2 adds tests.
+    import subprocess, sys, re
+    out = subprocess.run([sys.executable, "-m", "pytest", "--co", "-q", "tests"], cwd=build_readme.PROJECT,
+                         capture_output=True, text=True).stdout
+    expected = int(re.search(r"(\d+) tests? collected", out).group(1))
+    assert build_readme.test_count() == expected
